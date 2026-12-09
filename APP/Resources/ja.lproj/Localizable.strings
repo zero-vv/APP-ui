@@ -285,7 +285,7 @@
 "install_manual_started" = "✅ 手動インストールを開始しました";
 "install_manual_failed" = "❌ 手動インストール失敗: ";
 "retry_install" = "インストールを再試行";
-"view_source_code" = "👉ソースコードを見る";
+"view_source_code" = "ソースコードを見る";
 "file_size_x" = "ファイルサイズ: %@";
 "file_saved_to" = "ファイルの保存先:";
 "preparing" = "準備中...";

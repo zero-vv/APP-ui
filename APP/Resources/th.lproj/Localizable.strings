@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ เริ่มการติดตั้งด้วยตนเองแล้ว";
 "install_manual_failed" = "❌ การติดตั้งด้วยตนเองล้มเหลว: ";
 "retry_install" = "ลองติดตั้งใหม่";
-"view_source_code" = "👉 ดูซอร์สโค้ด";
+"view_source_code" = "ดูซอร์สโค้ด";
 "file_size_x" = "ขนาดไฟล์: %@";
 "file_saved_to" = "บันทึกไฟล์ไว้ที่:";
 "preparing" = "กำลังเตรียม...";

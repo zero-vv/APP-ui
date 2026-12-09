@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Handmatige installatie gestart";
 "install_manual_failed" = "❌ Handmatige installatie mislukt: ";
 "retry_install" = "Installatie opnieuw proberen";
-"view_source_code" = "👉 Broncode bekijken";
+"view_source_code" = "Broncode bekijken";
 "file_size_x" = "Bestandsgrootte: %@";
 "file_saved_to" = "Bestand opgeslagen in:";
 "preparing" = "Voorbereiden...";

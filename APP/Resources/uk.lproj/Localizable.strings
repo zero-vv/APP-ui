@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Ручне встановлення запущено";
 "install_manual_failed" = "❌ Ручне встановлення не вдалося: ";
 "retry_install" = "Повторити встановлення";
-"view_source_code" = "👉 Переглянути вихідний код";
+"view_source_code" = "Переглянути вихідний код";
 "file_size_x" = "Розмір файлу: %@";
 "file_saved_to" = "Файл збережено в:";
 "preparing" = "Підготовка...";

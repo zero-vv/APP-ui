@@ -14,7 +14,7 @@ struct SigningExtensionCard: SwiftUI.View {
     var body: some SwiftUI.View {
         SigningSectionCard(
             title: title,
-            icon: "puzzlepiece.extension.fill",
+            icon: "puzzlepiece.extension",
             count: injections.count,
             accent: accent,
             action: onAdd
@@ -30,106 +30,103 @@ struct SigningExtensionCard: SwiftUI.View {
                     action: onAdd
                 )
             } else {
-                VStack(spacing: 7) {
+                VStack(spacing: Spacing.sm) {
                     ForEach(injections) { injection in
                         row(for: injection)
                     }
-                    HStack(spacing: 5) {
+                    HStack(alignment: .top, spacing: Spacing.sm) {
                         Image(systemName: "info.circle")
-                            .font(.system(size: 8))
+                            .font(.system(size: 12))
                         Text("sign_injection_weak_hint".localized)
-                            .font(.app(size: 8.5))
+                            .font(.app(size: AppType.caption))
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                     }
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 1)
+                    .foregroundStyle(themeManager.textTertiary)
+                    .padding(.top, Spacing.xxs)
                 }
             }
         }
     }
 
     private func row(for injection: SigningInjection) -> some SwiftUI.View {
-        HStack(spacing: 9) {
-            Image(systemName: injection.isFramework ? "shippingbox.fill" : "link")
-                .font(.system(size: 14, weight: .semibold))
+        HStack(spacing: Spacing.md) {
+            Image(systemName: injection.isFramework ? "shippingbox" : "link")
+                .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(accent)
-                .frame(width: 30, height: 30)
+                .frame(width: 32, height: 32)
                 .background(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                         .fill(accent.opacity(0.10))
                 )
 
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                HStack(spacing: Spacing.sm) {
                     Text(injection.name)
-                        .font(.app(size: 11.5, weight: .semibold))
+                        .font(.app(size: AppType.body, weight: .medium))
+                        .foregroundStyle(themeManager.textPrimary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                     if injection.name == "内购破解.dylib" {
                         Text("sign_injection_builtin".localized)
-                            .font(.app(size: 6.5, weight: .bold))
-                            .foregroundStyle(.cyan)
-                            .padding(.horizontal, 4)
-                            .padding(.vertical, 1)
-                            .background(Capsule().fill(Color.cyan.opacity(0.12)))
+                            .font(.app(size: AppType.micro, weight: .medium))
+                            .foregroundStyle(accent)
                     }
                 }
-                HStack(spacing: 5) {
+                HStack(spacing: Spacing.md) {
                     Text(injection.isFramework ? "sign_injection_framework_type".localized : "sign_injection_dylib_type".localized)
-                        .font(.system(size: 8.5, design: .monospaced))
-                        .foregroundStyle(.secondary)
+                        .font(.system(size: AppType.micro, design: .monospaced))
+                        .foregroundStyle(themeManager.textTertiary)
                     Button {
                         onEditTargets(injection)
                     } label: {
-                        HStack(spacing: 2) {
+                        HStack(spacing: Spacing.xxs) {
                             Image(systemName: "scope")
-                                .font(.system(size: 7, weight: .bold))
+                                .font(.system(size: 11, weight: .medium))
                             Text(targetSummary(injection))
-                                .font(.app(size: 8, weight: .semibold))
+                                .font(.app(size: AppType.caption, weight: .medium))
                                 .lineLimit(1)
                             Image(systemName: "chevron.right")
-                                .font(.system(size: 6, weight: .bold))
+                                .font(.system(size: 9, weight: .medium))
                         }
                         .foregroundStyle(accent)
-                        .padding(.horizontal, 5)
-                        .padding(.vertical, 1.5)
-                        .background(Capsule().fill(accent.opacity(0.10)))
+                        .padding(.vertical, 2)
                     }
                     .buttonStyle(.plain)
                 }
             }
 
-            Spacer(minLength: 4)
+            Spacer(minLength: Spacing.sm)
 
-            VStack(spacing: 1) {
+            VStack(spacing: Spacing.xxs) {
                 Toggle("", isOn: Binding(
                     get: { injection.weak },
                     set: { onToggleWeak(injection.id, $0) }
                 ))
                 .labelsHidden()
-                .scaleEffect(0.75)
+                .scaleEffect(0.8)
                 .tint(accent)
                 Text("sign_injection_weak".localized)
-                    .font(.app(size: 7.5))
-                    .foregroundStyle(.secondary)
+                    .font(.app(size: AppType.micro))
+                    .foregroundStyle(themeManager.textTertiary)
+                    .lineLimit(1)
             }
 
             Button {
                 onRemove(injection.id)
             } label: {
                 Image(systemName: "trash")
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(.red.opacity(0.8))
-                    .frame(width: 26, height: 26)
-                    .background(Circle().fill(Color.red.opacity(0.08)))
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(Color.red.opacity(0.85))
+                    .frame(width: 32, height: 32)
+                    .contentShape(Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("delete".localized)
         }
-        .padding(9)
+        .padding(Spacing.md)
         .background(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
                 .fill(themeManager.subtleFill(colorScheme == .dark ? 0.05 : 0.03))
         )
     }

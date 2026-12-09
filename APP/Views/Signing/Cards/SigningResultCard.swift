@@ -15,8 +15,8 @@ struct SigningResultCard: SwiftUI.View {
     }
 
     var body: some SwiftUI.View {
-        VStack(alignment: .leading, spacing: 9) {
-            HStack(spacing: 7) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            HStack(spacing: Spacing.sm) {
                 TelegramRadialProgress(
                     progress: 1,
                     outcome: .completed,
@@ -25,80 +25,83 @@ struct SigningResultCard: SwiftUI.View {
                     lineWidth: 2.2
                 )
                 Text("sign_result_title".localized)
-                    .font(.app(size: 13, weight: .bold))
+                    .font(.app(size: AppType.body, weight: .semibold))
+                    .foregroundStyle(themeManager.textPrimary)
                 Spacer()
                 Text(info?.sizeText ?? "")
-                    .font(.system(size: 8.5, design: .monospaced))
-                    .foregroundStyle(themeManager.textSecondary)
+                    .font(.system(size: AppType.micro, design: .monospaced))
+                    .monospacedDigit()
+                    .foregroundStyle(themeManager.textTertiary)
             }
 
             if let info {
-                HStack(spacing: 6) {
-                    chip("sign_result_bundle_id".localized, info.bundleIdentifier, color: isSelf ? .red : .secondary)
-                    chip("sign_version".localized, info.version, color: .secondary)
+                HStack(spacing: Spacing.md) {
+                    meta("sign_result_bundle_id".localized, info.bundleIdentifier, tint: isSelf ? .red : themeManager.textSecondary)
+                    meta("sign_version".localized, info.version, tint: themeManager.textSecondary)
                 }
             }
 
             if isSelf {
-                HStack(alignment: .top, spacing: 5) {
-                    Image(systemName: "exclamationmark.triangle.fill")
-                        .font(.system(size: 9))
+                HStack(alignment: .top, spacing: Spacing.sm) {
+                    Image(systemName: "exclamationmark.triangle")
+                        .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(.red)
                     Text("sign_result_same_warning".localized)
-                        .font(.app(size: 9.5))
+                        .font(.app(size: AppType.caption))
                         .foregroundStyle(.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
 
-            HStack(spacing: 8) {
-                Button(action: onShare) {
-                    Label("sign_share".localized, systemImage: "square.and.arrow.up")
-                        .font(.app(size: 10, weight: .semibold))
-                        .foregroundStyle(.cyan)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 6)
-                        .background(Capsule().fill(Color.cyan.opacity(0.12)))
+            HStack(spacing: Spacing.sm) {
+                Button(action: onInstall) {
+                    Label("sign_install".localized, systemImage: "arrow.down.app")
+                        .font(.app(size: AppType.caption, weight: .semibold))
+                        .foregroundStyle(themeManager.accentColor.isLight ? Color(hex: "#0B1220") : .white)
+                        .padding(.horizontal, Spacing.md)
+                        .padding(.vertical, Spacing.sm)
+                        .background(
+                            Capsule().fill(themeManager.accentColor)
+                        )
                 }
                 .buttonStyle(.plain)
 
-                Button(action: onInstall) {
-                    Label("sign_install".localized, systemImage: "arrow.down.app.fill")
-                        .font(.app(size: 10, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 6)
-                        .background(Capsule().fill(LinearGradient(colors: [.cyan, .blue], startPoint: .leading, endPoint: .trailing)))
+                Button(action: onShare) {
+                    Label("sign_share".localized, systemImage: "square.and.arrow.up")
+                        .font(.app(size: AppType.caption, weight: .medium))
+                        .foregroundStyle(themeManager.textSecondary)
+                        .padding(.horizontal, Spacing.md)
+                        .padding(.vertical, Spacing.sm)
+                        .overlay(
+                            Capsule().strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
+                        )
                 }
                 .buttonStyle(.plain)
 
                 Spacer()
             }
         }
-        .padding(12)
+        .padding(Spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(14), style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
                 .fill(themeManager.surfacePrimary)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: AppCorner.r(14), style: .continuous)
-                .strokeBorder(isSelf ? Color.red.opacity(0.25) : themeManager.subtleFill(0.06), lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
+                .strokeBorder(isSelf ? Color.red.opacity(0.24) : themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
         )
     }
 
-    private func chip(_ title: String, _ value: String, color: Color) -> some SwiftUI.View {
-        HStack(spacing: 3) {
+    private func meta(_ title: String, _ value: String, tint: Color) -> some SwiftUI.View {
+        HStack(spacing: Spacing.xs) {
             Text(title)
-                .font(.app(size: 7.5))
-                .foregroundStyle(themeManager.textSecondary)
+                .font(.app(size: AppType.micro))
+                .foregroundStyle(themeManager.textTertiary)
             Text(value)
-                .font(.system(size: 8.5, weight: .semibold, design: .monospaced))
-                .foregroundStyle(color)
+                .font(.system(size: AppType.micro, weight: .medium, design: .monospaced))
+                .foregroundStyle(tint)
                 .lineLimit(1)
                 .truncationMode(.middle)
         }
-        .padding(.horizontal, 6)
-        .padding(.vertical, 3)
-        .background(Capsule().fill(themeManager.subtleFill(0.04)))
     }
 }

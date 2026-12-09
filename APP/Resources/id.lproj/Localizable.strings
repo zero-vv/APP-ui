@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Instalasi manual dimulai";
 "install_manual_failed" = "❌ Instalasi manual gagal: ";
 "retry_install" = "Coba Instal Lagi";
-"view_source_code" = "👉 Lihat Kode Sumber";
+"view_source_code" = "Lihat Kode Sumber";
 "file_size_x" = "Ukuran Berkas: %@";
 "file_saved_to" = "Berkas disimpan ke:";
 "preparing" = "Menyiapkan...";

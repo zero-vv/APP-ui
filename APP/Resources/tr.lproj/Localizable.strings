@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Manuel kurulum başlatıldı";
 "install_manual_failed" = "❌ Manuel kurulum başarısız: ";
 "retry_install" = "Kurulumu Tekrar Dene";
-"view_source_code" = "👉 Kaynak Kodu Görüntüle";
+"view_source_code" = "Kaynak Kodu Görüntüle";
 "file_size_x" = "Dosya Boyutu: %@";
 "file_saved_to" = "Dosya şuraya kaydedildi:";
 "preparing" = "Hazırlanıyor...";

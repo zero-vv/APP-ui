@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Ručna instalacija je pokrenuta";
 "install_manual_failed" = "❌ Ručna instalacija nije uspjela: ";
 "retry_install" = "Ponovi instalaciju";
-"view_source_code" = "👉 Prikaži izvorni kod";
+"view_source_code" = "Prikaži izvorni kod";
 "file_size_x" = "Veličina datoteke: %@";
 "file_saved_to" = "Datoteka spremljena u:";
 "preparing" = "Priprema...";

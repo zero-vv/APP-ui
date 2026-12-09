@@ -57,7 +57,7 @@ struct SigningIdentityCard: SwiftUI.View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(certificateName)
-                        .font(.app(size: 12.5, weight: .semibold))
+                        .font(.app(size: AppType.body, weight: .semibold))
                         .foregroundStyle(.primary)
                         .lineLimit(1)
                         .truncationMode(.middle)
@@ -65,7 +65,7 @@ struct SigningIdentityCard: SwiftUI.View {
                 }
 
                 Text(subtitle)
-                    .font(.system(size: 9.5, design: .monospaced))
+                    .font(.system(size: AppType.micro, design: .monospaced))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
@@ -111,9 +111,9 @@ struct SigningIdentityCard: SwiftUI.View {
                 }
             }
         }
-        .padding(11)
+        .padding(Spacing.md)
         .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
                 .fill(themeManager.subtleFill(colorScheme == .dark ? 0.05 : 0.03))
         )
     }
@@ -174,15 +174,15 @@ struct SigningIdentityCard: SwiftUI.View {
 
         return HStack(spacing: 5) {
             Image(systemName: icon)
-                .font(.system(size: 9, weight: .bold))
+                .font(.system(size: AppType.micro, weight: .medium))
             Text(text)
-                .font(.app(size: 9, weight: .semibold))
+                .font(.app(size: AppType.micro, weight: .semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
         .foregroundStyle(color)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 3)
+        .padding(.horizontal, Spacing.sm)
+        .padding(.vertical, Spacing.xs)
         .background(Capsule().fill(color.opacity(0.10)))
     }
 

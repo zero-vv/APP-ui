@@ -225,7 +225,7 @@ struct ModernCard<Content: SwiftUI.View>: SwiftUI.View {
     var body: some SwiftUI.View {
         content
             .padding(16)
-            .themedGlassCard(cornerRadius: 12)
+            .themedGlassCard(cornerRadius: AppCorner.r(Radius.md))
     }
 }
 
@@ -1108,7 +1108,7 @@ struct DownloadView: SwiftUI.View {
             Color.black.opacity(0.3)
                 .ignoresSafeArea()
                 .onTapGesture {
-                    withAnimation(.spring(response: 0.38, dampingFraction: 0.78)) {
+                    withAnimation(Motion.base) {
                         showFloatingDecryptMenu = false
                     }
                 }
@@ -1116,10 +1116,11 @@ struct DownloadView: SwiftUI.View {
             VStack(spacing: 0) {
                 Spacer()
 
-                HStack(spacing: Spacing.xl) {
+                HStack(alignment: .center, spacing: Spacing.md) {
                     decryptOptionCard(
                         title: "decrypted_files_title".localized,
                         badge: decryptedCount,
+                        wide: true,
                         preview: { decryptedFilesPreview },
                         action: {
                             showFloatingDecryptMenu = false
@@ -1144,7 +1145,22 @@ struct DownloadView: SwiftUI.View {
         .transition(.opacity)
     }
 
+    private func decryptPreviewTile<Content: SwiftUI.View>(@ViewBuilder content: () -> Content) -> some SwiftUI.View {
+        content()
+            .frame(width: 88, height: 60)
+            .background(
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
+                    .fill(themeManager.fillSecondary)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
+                    .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous))
+    }
+
     private func decryptOptionCard<Preview: SwiftUI.View>(title: String, badge: Int,
+                                                          wide: Bool = false,
                                                           @ViewBuilder preview: () -> Preview,
                                                           action: @escaping () -> Void) -> some SwiftUI.View {
         Button {
@@ -1152,68 +1168,49 @@ struct DownloadView: SwiftUI.View {
             action()
         } label: {
             ZStack(alignment: .topTrailing) {
-                VStack(spacing: 10) {
-                    preview()
-                        .frame(width: 88, height: 60)
-                        .background(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(
-                                    LinearGradient(
-                                        colors: [
-                                            themeManager.accentColor.opacity(0.16),
-                                            themeManager.accentColor.opacity(0.05)
-                                        ],
-                                        startPoint: .top,
-                                        endPoint: .bottom
-                                    )
-                                )
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .strokeBorder(themeManager.accentColor.opacity(0.22), lineWidth: 1)
-                        )
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                Group {
+                    if wide {
+                        HStack(spacing: Spacing.md) {
+                            decryptPreviewTile { preview() }
 
-                    Text(title)
-                        .font(.app(size: 12, weight: .semibold))
-                        .foregroundStyle(themeManager.textPrimary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
+                            Text(title)
+                                .font(.app(size: AppType.footnote, weight: .semibold))
+                                .foregroundStyle(themeManager.textPrimary)
+                                .lineLimit(2)
+                                .multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
+
+                            Spacer(minLength: 0)
+                        }
+                    } else {
+                        VStack(spacing: Spacing.sm) {
+                            decryptPreviewTile { preview() }
+
+                            Text(title)
+                                .font(.app(size: AppType.footnote, weight: .semibold))
+                                .foregroundStyle(themeManager.textPrimary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.75)
+                        }
+                    }
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 14)
-                .frame(width: 112)
+                .padding(.horizontal, Spacing.md)
+                .padding(.vertical, Spacing.lg)
+                .frame(maxWidth: wide ? .infinity : 112, minHeight: 116)
                 .background(
-                    RoundedRectangle(cornerRadius: AppCorner.r(20), style: .continuous)
-                        .fill(
-                            LinearGradient(
-                                colors: [themeManager.surfacePrimary, themeManager.surfaceSecondary],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.xl), style: .continuous)
+                        .fill(themeManager.surfacePrimary)
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: AppCorner.r(20), style: .continuous)
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: [
-                                    themeManager.accentColor,
-                                    themeManager.accentColor.opacity(0.15)
-                                ],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            ),
-                            lineWidth: 2
-                        )
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.xl), style: .continuous)
+                        .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
                 )
-                .shadow(color: themeManager.accentColor.hdrGlow.opacity(0.35), radius: 14, x: 0, y: 8)
 
                 if badge > 0 {
                     Text(badge > 99 ? "99+" : "\(badge)")
-                        .font(.system(size: 10, weight: .bold, design: .rounded))
+                        .font(.system(size: AppType.micro, weight: .semibold, design: .rounded))
                         .foregroundStyle(.white)
-                        .padding(.horizontal, 5)
+                        .padding(.horizontal, Spacing.xs)
                         .frame(minWidth: 20, minHeight: 20)
                         .background(
                             Capsule()
@@ -1233,7 +1230,7 @@ struct DownloadView: SwiftUI.View {
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(0..<3, id: \.self) { index in
                     HStack(spacing: 4) {
-                        RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        RoundedRectangle(cornerRadius: AppCorner.r(3), style: .continuous)
                             .fill(themeManager.accentColor.opacity(0.55))
                             .frame(width: 11, height: 11)
                         VStack(alignment: .leading, spacing: 2) {
@@ -1249,15 +1246,15 @@ struct DownloadView: SwiftUI.View {
                 }
             }
             .padding(.leading, 8)
-            .padding(.vertical, 7)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
             Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 16, weight: .bold))
+                .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(Color.green)
                 .background(Circle().fill(themeManager.backgroundPrimary).frame(width: 14, height: 14))
-                .padding(.trailing, 6)
-                .padding(.bottom, 5)
+                .padding(.trailing, Spacing.sm)
+                .padding(.bottom, Spacing.xs)
         }
     }
 
@@ -1270,34 +1267,22 @@ struct DownloadView: SwiftUI.View {
                         .frame(width: index == 3 ? 26 : 40 - CGFloat(index) * 5, height: 3)
                 }
             }
-            .padding(.leading, 9)
+            .padding(.leading, Spacing.sm)
             .frame(maxWidth: .infinity, alignment: .leading)
 
             Image(systemName: "lock.open.fill")
                 .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 36, height: 36)
-                .background(
-                    Circle().fill(
-                        LinearGradient(
-                            colors: [
-                                themeManager.accentColor,
-                                themeManager.accentColor.opacity(0.65)
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                )
-                .shadow(color: themeManager.accentColor.hdrGlow.opacity(0.45), radius: 6, x: 0, y: 2)
-                .padding(.trailing, 7)
+                .background(Circle().fill(themeManager.accentColor))
+                .padding(.trailing, Spacing.sm)
         }
     }
 
     private var decryptedFilesButton: some SwiftUI.View {
         Button {
             SoundEffects.play(.pop)
-            withAnimation(.spring(response: 0.38, dampingFraction: 0.78)) {
+            withAnimation(Motion.base) {
                 showFloatingDecryptMenu.toggle()
             }
         } label: {
@@ -1310,7 +1295,7 @@ struct DownloadView: SwiftUI.View {
 
                 if decryptedCount > 0 {
                     Text(decryptedCount > 99 ? "99+" : "\(decryptedCount)")
-                        .font(.system(size: 10, weight: .bold, design: .rounded))
+                        .font(.system(size: AppType.micro, weight: .semibold, design: .rounded))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 4)
                         .frame(minWidth: 19, minHeight: 19)
@@ -1337,7 +1322,7 @@ struct DownloadView: SwiftUI.View {
             )) ?? []
             let count = urls.filter { $0.pathExtension.lowercased() == "ipa" }.count
             await MainActor.run {
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                withAnimation(Motion.base) {
                     decryptedCount = count
                 }
             }
@@ -1357,28 +1342,26 @@ struct DownloadView: SwiftUI.View {
             Group {
                 if vm.downloadRequests.isEmpty {
                     emptyStateView
-                        .scaleEffect(animateCards ? 1 : 0.9)
                         .opacity(animateCards ? 1 : 0)
-                        .animation(.spring().delay(0.1), value: animateCards)
+                        .animation(Motion.base, value: animateCards)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
                         .listRowSeparator(.hidden)
                         .padding(.top, 40)
                 } else {
-                    ForEach(Array(vm.sortedDownloadRequests.enumerated()), id: \.element.id) { index, request in
+                    ForEach(Array(vm.sortedDownloadRequests.enumerated()), id: \.element.id) { _, request in
                         DownloadCardView(
                             request: request,
                             expandedRequestIDs: $expandedRequestIDs,
                             onOpenDetails: { openDetails(for: request) },
                             onShare: { presentShare($0) }
                         )
-                        .scaleEffect(animateCards ? 1 : 0.9)
                         .opacity(animateCards ? 1 : 0)
-                        .animation(Animation.spring().delay(Double(index) * 0.1), value: animateCards)
+                        .animation(Motion.base, value: animateCards)
                         .animation(nil, value: scrollTracker.isFast)
                         .id(request.id)
                         .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             if !expandedRequestIDs.contains(request.id) {
                                 if request.runtime.status == .completed,
@@ -1417,15 +1400,15 @@ struct DownloadView: SwiftUI.View {
     }
 
     private var emptyStateView: some SwiftUI.View {
-        VStack(spacing: 18) {
+        VStack(spacing: Spacing.lg) {
             Image("AppLogo")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 100, height: 100)
-                .cornerRadius(24)
+                .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous))
 
             Text("no_downloads".localized)
-                .font(.app(size: 20, weight: .semibold))
+                .font(.app(size: AppType.headline, weight: .semibold))
                 .foregroundColor(themeManager.textPrimary)
 
             Button {
@@ -1564,14 +1547,14 @@ struct DownloadCardView: SwiftUI.View {
                             },
                             onCollapse: {
                                 SoundEffects.play(.bloom)
-                                withAnimation(.spring(response: 0.42, dampingFraction: 0.88)) {
+                                withAnimation(Motion.base) {
                                     isConsoleCollapsed = true
                                 }
                             }
                         )
                         .transition(
                             .asymmetric(
-                                insertion: .opacity.combined(with: .move(edge: .top)).combined(with: .scale(scale: 0.98, anchor: .top)),
+                                insertion: .opacity.combined(with: .move(edge: .top)),
                                 removal: .opacity
                             )
                         )
@@ -1600,18 +1583,17 @@ struct DownloadCardView: SwiftUI.View {
                 }
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.horizontal, Spacing.lg)
+        .padding(.vertical, Spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(14), style: .continuous)
+            // The decrypt console inside uses Radius.lg, so the card corner sits one step above it:
+            // Radius.inner(Radius.xl, inset: Spacing.xs) == Radius.lg.
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.xl), style: .continuous)
                 .fill(themeManager.subtleFill(colorScheme == .dark ? 0.05 : 0.03))
         )
         .overlay(
-            RoundedRectangle(cornerRadius: AppCorner.r(14), style: .continuous)
-                .strokeBorder(
-                    themeManager.subtleFill(colorScheme == .dark ? 0.07 : 0.05),
-                    lineWidth: 0.5
-                )
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.xl), style: .continuous)
+                .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
                 .allowsHitTesting(false)
         )
         .onAppear {
@@ -1656,13 +1638,13 @@ struct DownloadCardView: SwiftUI.View {
     private var collapsedConsoleBar: some SwiftUI.View {
         Button {
             SoundEffects.play(.bloom)
-            withAnimation(.spring(response: 0.42, dampingFraction: 0.88)) {
+            withAnimation(Motion.base) {
                 isConsoleCollapsed = false
             }
         } label: {
-            HStack(spacing: 7) {
+            HStack(spacing: Spacing.sm) {
                 Image(systemName: decryptOutcome == .completed ? "checkmark.shield.fill" : "lock.open.fill")
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.system(size: 11, weight: .semibold))
                     .symbolSwapTransition()
                     .foregroundStyle(decryptOutcome == .completed ? Color.green : themeManager.accentColor)
 
@@ -1677,13 +1659,13 @@ struct DownloadCardView: SwiftUI.View {
                 Spacer(minLength: 4)
 
                 Image(systemName: "chevron.down")
-                    .font(.system(size: 9, weight: .bold))
+                    .font(.system(size: AppType.micro, weight: .semibold))
                     .foregroundStyle(themeManager.textSecondary)
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
             .background(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.control), style: .continuous)
                     .fill(themeManager.subtleFill(colorScheme == .dark ? 0.07 : 0.05))
             )
             .contentShape(Rectangle())
@@ -1849,13 +1831,13 @@ struct DownloadCardView: SwiftUI.View {
                     contentMode: .fill
                 )
                 .frame(width: 52, height: 52)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
                         .strokeBorder(themeManager.subtleFill(0.08), lineWidth: 0.5)
                 )
             } else {
-                RoundedRectangle(cornerRadius: 12)
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.md))
                     .fill(themeManager.fillSecondary)
                     .overlay(
                         Image(systemName: "app.fill")
@@ -1903,12 +1885,11 @@ struct DownloadCardView: SwiftUI.View {
         }
     }
 
-    private var decryptGradient: [Color] {
+    private var decryptFill: Color {
         if isDecrypting {
-            return [Color(red: 0.95, green: 0.31, blue: 0.28),
-                    Color(red: 0.82, green: 0.18, blue: 0.20)]
+            return Color(red: 0.95, green: 0.31, blue: 0.28)
         }
-        return [themeManager.accentColor, themeManager.accentColor.opacity(0.85)]
+        return themeManager.accentColor
     }
 
     private var decryptButton: some SwiftUI.View {
@@ -1919,25 +1900,21 @@ struct DownloadCardView: SwiftUI.View {
             }
             startDecrypt()
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: isDecrypting
                       ? "xmark.circle.fill"
                       : (decryptedURL != nil ? "checkmark.circle.fill" : "lock.open.fill"))
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(size: 14, weight: .semibold))
                     .symbolSwapTransition()
 
                 Text(isDecrypting ? "dc_cancel".localized : "dc_action".localized)
-                    .font(.app(size: 13, weight: .bold))
+                    .font(.app(size: AppType.body, weight: .semibold))
                     .lineLimit(1)
             }
-            .foregroundColor(.white)
+            .foregroundColor(isDecrypting ? .white : themeManager.onAccent)
             .frame(width: 88, height: 34)
-            .background(
-                LinearGradient(colors: decryptGradient,
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
-            )
+            .background(decryptFill)
             .clipShape(Capsule())
-            .shadow(color: decryptGradient[1].opacity(0.35), radius: 6, x: 0, y: 3)
         }
         .buttonStyle(.plain)
         .disabled(DecryptCoordinator.shared.isBusy
@@ -1949,7 +1926,7 @@ struct DownloadCardView: SwiftUI.View {
         guard FairPlayDecryptor.isAvailable else {
             let report = AppGroupDiagnostics.inspect()
             decryptMessage = report.headline + "\n" + report.facts
-            withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
+            withAnimation(Motion.base) {
                 decryptOutcome = .failed
             }
             decryptLog.reset(title: "NOGROUP")
@@ -1965,7 +1942,7 @@ struct DownloadCardView: SwiftUI.View {
             return
         }
 
-        withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
+        withAnimation(Motion.base) {
             isConsoleCollapsed = false
             isDecrypting = true
             decryptOutcome = .running
@@ -1994,7 +1971,7 @@ struct DownloadCardView: SwiftUI.View {
                             UIApplication.shared.endBackgroundTask(backgroundTask)
                         }
                         decryptMessage = "dc_err_tf_no_sinf".localized
-                        withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
+                        withAnimation(Motion.base) {
                             isDecrypting = false
                             decryptOutcome = .failed
                         }
@@ -2020,7 +1997,7 @@ struct DownloadCardView: SwiftUI.View {
                 } else {
                     finalOutcome = .failed
                 }
-                withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
+                withAnimation(Motion.base) {
                     isDecrypting = false
                     decryptOutcome = finalOutcome
                 }
@@ -2071,11 +2048,11 @@ struct DownloadCardView: SwiftUI.View {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 UnifiedDownloadManager.shared.pauseDownload(request: request)
             } label: {
-                HStack(spacing: 5) {
+                HStack(spacing: Spacing.xs) {
                     Image(systemName: "pause.fill")
-                        .font(.system(size: 12, weight: .bold))
+                        .font(.system(size: 14, weight: .semibold))
                     Text("download_pause".localized)
-                        .font(.app(size: 13, weight: .semibold))
+                        .font(.app(size: AppType.body, weight: .semibold))
                 }
                 .foregroundColor(themeManager.accentColor)
                 .frame(width: 76, height: 32)
@@ -2092,11 +2069,11 @@ struct DownloadCardView: SwiftUI.View {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 UnifiedDownloadManager.shared.resumeDownload(request: request)
             } label: {
-                HStack(spacing: 5) {
+                HStack(spacing: Spacing.xs) {
                     Image(systemName: "play.fill")
-                        .font(.system(size: 12, weight: .bold))
+                        .font(.system(size: 14, weight: .semibold))
                     Text("download_resume".localized)
-                        .font(.app(size: 13, weight: .semibold))
+                        .font(.app(size: AppType.body, weight: .semibold))
                 }
                 .foregroundColor(themeManager.accentColor)
                 .frame(width: 76, height: 32)
@@ -2116,11 +2093,11 @@ struct DownloadCardView: SwiftUI.View {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 retryDownload()
             } label: {
-                HStack(spacing: 5) {
+                HStack(spacing: Spacing.xs) {
                     Image(systemName: "arrow.clockwise")
-                        .font(.system(size: 12, weight: .bold))
+                        .font(.system(size: 14, weight: .semibold))
                     Text("retry".localized)
-                        .font(.app(size: 13, weight: .semibold))
+                        .font(.app(size: AppType.body, weight: .semibold))
                 }
                 .foregroundColor(.orange)
                 .frame(width: 76, height: 32)
@@ -2141,29 +2118,22 @@ struct DownloadCardView: SwiftUI.View {
                     UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                     startInstallation(for: request)
                 } label: {
-                    HStack(spacing: 4) {
+                    HStack(spacing: Spacing.xs) {
                         if isInstalling {
                             ProgressView()
-                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                                .progressViewStyle(CircularProgressViewStyle(tint: themeManager.onAccent))
                                 .scaleEffect(0.7)
                         } else {
                             Image(systemName: "arrow.down.forward.app.fill")
                                 .font(.system(size: 14, weight: .semibold))
                         }
                         Text(isInstalling ? "installing".localized : "install".localized)
-                            .font(.app(size: 13, weight: .bold))
+                            .font(.app(size: AppType.body, weight: .semibold))
                     }
-                    .foregroundColor(.white)
+                    .foregroundColor(themeManager.onAccent)
                     .frame(width: 84, height: 34)
-                    .background(
-                        LinearGradient(
-                            colors: [themeManager.accentColor, themeManager.accentColor.opacity(0.85)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                    .background(themeManager.accentColor)
                     .clipShape(Capsule())
-                    .shadow(color: themeManager.accentColor.hdrGlow.opacity(0.4), radius: 6, x: 0, y: 3)
                     .opacity(isInstalling ? 0.85 : 1.0)
                 }
                 .buttonStyle(ScaleButtonStyle())
@@ -2180,7 +2150,7 @@ struct DownloadCardView: SwiftUI.View {
 
     private var completedStatusView: some SwiftUI.View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 5) {
+            HStack(spacing: Spacing.xs) {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(.green)

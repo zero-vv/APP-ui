@@ -688,35 +688,38 @@ struct SignView: SwiftUI.View {
     private var heroCard: some SwiftUI.View {
         HStack(spacing: 12) {
             ZStack {
-                RoundedRectangle(cornerRadius: 13, style: .continuous)
-                    .fill(LinearGradient(colors: [accent, accent.opacity(0.60)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
+                    .fill(accent.opacity(0.16))
                     .frame(width: 46, height: 46)
-                    .shadow(color: accent.hdrGlow.opacity(0.40), radius: 8, y: 3)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
+                            .strokeBorder(accent.opacity(0.20), lineWidth: Hairline.width)
+                    }
                 Image(systemName: "signature")
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(.white)
+                    .font(.system(size: 20, weight: .medium))
+                    .foregroundStyle(accent)
             }
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("sign_title".localized)
-                    .font(.app(size: 18, weight: .bold))
+                    .font(.app(size: AppType.title, weight: .semibold))
                     .foregroundStyle(themeManager.textPrimary)
                 Text("sign_subtitle".localized)
-                    .font(.app(size: 10))
+                    .font(.app(size: AppType.caption))
                     .foregroundStyle(themeManager.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            Spacer(minLength: 4)
+            Spacer(minLength: Spacing.xs)
 
             VStack(alignment: .trailing, spacing: 4) {
                 countPill(value: store.certificates.count, title: "sign_cert_section".localized)
                 countPill(value: store.profiles.count, title: "sign_profile_section".localized)
             }
         }
-        .padding(14)
+        .padding(Spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(18), style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
                 .fill(themeManager.surfacePrimary)
         )
         .overlay(
@@ -726,15 +729,16 @@ struct SignView: SwiftUI.View {
     }
 
     private func countPill(value: Int, title: String) -> some SwiftUI.View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             Text("\(value)")
-                .font(.system(size: 11, weight: .bold, design: .monospaced))
+                .font(.system(size: AppType.caption, weight: .medium, design: .monospaced))
+                .monospacedDigit()
             Text(title)
-                .font(.app(size: 8.5))
+                .font(.app(size: AppType.micro))
         }
-        .foregroundStyle(themeManager.textSecondary)
-        .padding(.horizontal, 7)
-        .padding(.vertical, 3)
+        .foregroundStyle(themeManager.textTertiary)
+        .padding(.horizontal, Spacing.sm)
+        .padding(.vertical, Spacing.xs)
         .background(Capsule().fill(themeManager.subtleFill(colorScheme == .dark ? 0.08 : 0.05)))
     }
 
@@ -1695,31 +1699,29 @@ struct SignView: SwiftUI.View {
         action: (() -> Void)?,
         @ViewBuilder content: () -> Content
     ) -> AnyView {
-        AnyView(VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 6) {
+        AnyView(VStack(alignment: .leading, spacing: Spacing.md) {
+            HStack(spacing: Spacing.sm) {
                 Image(systemName: icon)
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(themeManager.textSecondary)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(themeManager.textTertiary)
+                    .frame(width: 16)
                 Text(title)
-                    .font(.app(size: 10.5, weight: .bold))
-                    .tracking(0.55)
-                    .textCase(.uppercase)
+                    .font(.app(size: AppType.footnote, weight: .medium))
                     .foregroundStyle(themeManager.textSecondary)
+                    .lineLimit(1)
                 if let count, count > 0 {
                     Text("\(count)")
-                        .font(.system(size: 8.5, weight: .bold, design: .monospaced))
-                        .foregroundStyle(themeManager.textSecondary)
-                        .padding(.horizontal, 5)
-                        .padding(.vertical, 1.5)
-                        .background(Capsule().fill(themeManager.subtleFill(0.06)))
+                        .font(.system(size: AppType.micro, design: .monospaced))
+                        .monospacedDigit()
+                        .foregroundStyle(themeManager.textTertiary)
                 }
                 Spacer()
                 if let action {
                     Button(action: action) {
                         Image(systemName: "plus")
-                            .font(.system(size: 10, weight: .bold))
+                            .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(accent)
-                            .frame(width: 24, height: 24)
+                            .frame(width: 28, height: 28)
                             .background(Circle().fill(accent.opacity(0.10)))
                     }
                     .buttonStyle(.plain)
@@ -1727,51 +1729,51 @@ struct SignView: SwiftUI.View {
             }
 
             Rectangle()
-                .fill(themeManager.subtleFill(0.06))
-                .frame(height: 0.5)
+                .fill(themeManager.hairline(Hairline.opacity))
+                .frame(height: Hairline.width)
 
             content()
         }
-        .padding(13)
+        .padding(Spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
                 .fill(themeManager.surfacePrimary)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous)
-                .strokeBorder(themeManager.subtleFill(0.06), lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
+                .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
         ))
     }
 
     private func emptyRow(icon: String, title: String, hint: String, actionTitle: String, action: @escaping () -> Void) -> some SwiftUI.View {
         Button(action: action) {
-            HStack(spacing: 10) {
+            HStack(spacing: Spacing.md) {
                 Image(systemName: icon)
-                    .font(.system(size: 18, weight: .medium))
-                    .foregroundStyle(accent.opacity(0.8))
-                    .frame(width: 34, height: 34)
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundStyle(accent)
+                    .frame(width: 32, height: 32)
                     .background(
-                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                             .fill(accent.opacity(0.10))
                     )
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(title)
-                        .font(.app(size: 12, weight: .semibold))
+                        .font(.app(size: AppType.body, weight: .medium))
                         .foregroundStyle(themeManager.textPrimary)
                     Text(hint)
-                        .font(.app(size: 9))
+                        .font(.app(size: AppType.caption))
                         .foregroundStyle(themeManager.textSecondary)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 4)
+                Spacer(minLength: Spacing.sm)
                 Text(actionTitle)
-                    .font(.app(size: 10, weight: .semibold))
+                    .font(.app(size: AppType.caption, weight: .medium))
                     .foregroundStyle(accent)
             }
-            .padding(10)
+            .padding(Spacing.md)
             .background(
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                     .fill(themeManager.subtleFill(colorScheme == .dark ? 0.05 : 0.03))
             )
         }

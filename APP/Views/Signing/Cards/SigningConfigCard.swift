@@ -192,12 +192,12 @@ struct SigningConfigCard: SwiftUI.View {
                     .frame(width: 13)
 
                 Text(item.title)
-                    .font(.app(size: 11.5, weight: .bold))
+                    .font(.app(size: AppType.footnote, weight: .semibold))
                     .foregroundStyle(themeManager.textPrimary)
 
                 if count > 0 {
                     Text("\(count)")
-                        .font(.system(size: 8.5, weight: .bold, design: .monospaced))
+                        .font(.system(size: AppType.micro, weight: .medium, design: .monospaced))
                         .foregroundStyle(accent)
                         .padding(.horizontal, 5)
                         .padding(.vertical, 1.5)
@@ -207,7 +207,7 @@ struct SigningConfigCard: SwiftUI.View {
                 Spacer(minLength: 4)
 
                 Image(systemName: "chevron.down")
-                    .font(.system(size: 9, weight: .bold))
+                    .font(.system(size: AppType.caption, weight: .medium))
                     .foregroundStyle(themeManager.textTertiary)
                     .rotationEffect(.degrees(expanded ? 0 : -90))
             }
@@ -228,7 +228,7 @@ struct SigningConfigCard: SwiftUI.View {
 
             HStack(spacing: 6) {
                 Text("sign_certificate_id_hint".localized)
-                    .font(.app(size: 9))
+                    .font(.app(size: AppType.caption))
                     .foregroundStyle(themeManager.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
 
@@ -267,7 +267,7 @@ struct SigningConfigCard: SwiftUI.View {
             entitlementsModeRow
 
             Text("sign_ent_tuning".localized)
-                .font(.app(size: 9, weight: .semibold))
+                .font(.app(size: AppType.caption, weight: .medium))
                 .foregroundStyle(themeManager.textTertiary)
                 .padding(.top, 2)
 
@@ -316,7 +316,7 @@ struct SigningConfigCard: SwiftUI.View {
     private var advancedContent: some SwiftUI.View {
         VStack(alignment: .leading, spacing: 10) {
             Text("sign_config_advanced_hint".localized)
-                .font(.app(size: 9))
+                .font(.app(size: AppType.caption))
                 .foregroundStyle(themeManager.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -334,7 +334,7 @@ struct SigningConfigCard: SwiftUI.View {
             ForEach(validationIssues) { issue in
                 HStack(alignment: .top, spacing: 5) {
                     Image(systemName: issue.isError ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
-                        .font(.system(size: 9))
+                        .font(.system(size: AppType.caption))
                         .foregroundStyle(issue.isError ? .red : .orange)
                         .padding(.top, 1)
                     Text(issue.text)
@@ -355,12 +355,12 @@ struct SigningConfigCard: SwiftUI.View {
     private var extensionIDOverride: some SwiftUI.View {
         VStack(alignment: .leading, spacing: 5) {
             Text("sign_extension_follow_hint".localized)
-                .font(.app(size: 9))
+                .font(.app(size: AppType.caption))
                 .foregroundStyle(themeManager.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text("sign_extension_ids".localized)
-                .font(.app(size: 9, weight: .semibold))
+                .font(.app(size: AppType.caption, weight: .medium))
                 .foregroundStyle(themeManager.textSecondary)
 
             ForEach(targets.filter { target in
@@ -369,14 +369,14 @@ struct SigningConfigCard: SwiftUI.View {
             }.prefix(4)) { target in
                 HStack(spacing: 6) {
                     Image(systemName: target.kind.icon)
-                        .font(.system(size: 9, weight: .semibold))
+                        .font(.system(size: AppType.caption, weight: .medium))
                         .foregroundStyle(accent)
                     Text(target.kind.title)
                         .font(.app(size: 10, weight: .medium))
                         .foregroundStyle(themeManager.textSecondary)
                     Spacer(minLength: 4)
                     Text(effectiveExtensionID(target))
-                        .font(.system(size: 9, design: .monospaced))
+                        .font(.system(size: AppType.micro, design: .monospaced))
                         .foregroundStyle(themeManager.textSecondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -385,7 +385,7 @@ struct SigningConfigCard: SwiftUI.View {
         }
         .padding(9)
         .background(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                 .fill(themeManager.subtleFill(colorScheme == .dark ? 0.05 : 0.03))
         )
     }
@@ -403,7 +403,7 @@ struct SigningConfigCard: SwiftUI.View {
                         .font(.app(size: 12, weight: .medium))
                         .foregroundStyle(themeManager.textPrimary)
                     Text("sign_extension_credentials_hint".localized)
-                        .font(.app(size: 9))
+                        .font(.app(size: AppType.caption))
                         .foregroundStyle(themeManager.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -412,7 +412,7 @@ struct SigningConfigCard: SwiftUI.View {
 
                 if extensionChoicesCount > 0 {
                     Text("\(extensionChoicesCount)")
-                        .font(.app(size: 10, weight: .bold))
+                        .font(.app(size: AppType.caption, weight: .semibold))
                         .foregroundStyle(accent)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
@@ -425,7 +425,7 @@ struct SigningConfigCard: SwiftUI.View {
             }
             .padding(9)
             .background(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                     .fill(themeManager.subtleFill(colorScheme == .dark ? 0.05 : 0.03))
             )
             .contentShape(Rectangle())
@@ -455,7 +455,7 @@ struct SigningConfigCard: SwiftUI.View {
                 }
                 Spacer(minLength: 4)
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 8, weight: .bold))
+                    .font(.system(size: AppType.micro, weight: .medium))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(.vertical, 2)
@@ -475,14 +475,14 @@ struct SigningConfigCard: SwiftUI.View {
                         .font(.app(size: 12, weight: .medium))
                         .foregroundStyle(themeManager.textPrimary)
                     Text(entitlementsMode.title + " · " + entitlementsMode.hint)
-                        .font(.app(size: 9))
+                        .font(.app(size: AppType.caption))
                         .foregroundStyle(themeManager.textSecondary)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 4)
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 8, weight: .bold))
+                    .font(.system(size: AppType.micro, weight: .medium))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(.vertical, 2)
@@ -528,7 +528,7 @@ struct SigningConfigCard: SwiftUI.View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                         .fill(accent.opacity(0.10))
                     if let iconPreview {
                         Image(uiImage: iconPreview)
@@ -541,14 +541,14 @@ struct SigningConfigCard: SwiftUI.View {
                     }
                 }
                 .frame(width: 44, height: 44)
-                .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous))
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("sign_customize_icon".localized)
                         .font(.app(size: 12, weight: .medium))
                         .foregroundStyle(themeManager.textPrimary)
                     Text("sign_customize_icon_hint".localized)
-                        .font(.app(size: 9))
+                        .font(.app(size: AppType.caption))
                         .foregroundStyle(themeManager.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -611,9 +611,9 @@ struct SigningConfigCard: SwiftUI.View {
     private func chip(icon: String, title: String) -> some SwiftUI.View {
         HStack(spacing: 4) {
             Image(systemName: icon)
-                .font(.system(size: 9, weight: .bold))
+                .font(.system(size: AppType.caption, weight: .medium))
             Text(title)
-                .font(.app(size: 10, weight: .semibold))
+                .font(.app(size: AppType.caption, weight: .semibold))
         }
         .foregroundStyle(accent)
         .padding(.horizontal, 9)

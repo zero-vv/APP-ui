@@ -301,6 +301,9 @@ struct SearchView: SwiftUI.View {
     @EnvironmentObject var appStore: AppStore
     @StateObject private var sessionManager = SessionManager.shared
     @State var searching = false
+    /// Drives the spinner; flipped on appear so the ring only turns while a
+    /// search is actually in flight (the indicator exists only then).
+    @State private var spinnerTurns = false
 
     @State var showLoginSheet = false
     @State var showAccountSheet = false
@@ -643,7 +646,7 @@ struct SearchView: SwiftUI.View {
         VStack(spacing: 16) {
             HStack {
                 Text("legacy_apps_delisted".localized)
-                    .font(.title3.bold())
+                    .font(.app(size: AppType.callout, weight: .semibold))
                     .foregroundColor(themeManager.textPrimary)
                 Spacer()
                 Text("\(legacyResults.count)")
@@ -974,123 +977,118 @@ struct SearchView: SwiftUI.View {
     }
 
     var searchingIndicator: some SwiftUI.View {
-        VStack(spacing: 24) {
+        VStack(spacing: Spacing.lg) {
             ZStack {
                 Circle()
-                    .stroke(themeManager.accentColor.opacity(0.2), lineWidth: 4)
-                    .frame(width: 60, height: 60)
+                    .stroke(themeManager.hairline(0.16), lineWidth: 3)
+                    .frame(width: 56, height: 56)
                 Circle()
                     .trim(from: 0, to: 0.7)
                     .stroke(
-                        LinearGradient(
-                            colors: [themeManager.accentColor, Color(.systemGray4)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        style: StrokeStyle(lineWidth: 4, lineCap: .round)
+                        themeManager.textSecondary,
+                        style: StrokeStyle(lineWidth: 3, lineCap: .round)
                     )
-                    .frame(width: 60, height: 60)
-                    .rotationEffect(.degrees(searching ? 360 : 0))
+                    .frame(width: 56, height: 56)
+                    .rotationEffect(.degrees(spinnerTurns ? 360 : 0))
                     .animation(
-                        .linear(duration: 1.5).repeatForever(autoreverses: false),
-                        value: searching
+                        spinnerTurns ? .linear(duration: 1.2).repeatForever(autoreverses: false) : nil,
+                        value: spinnerTurns
                     )
+                    .onAppear { spinnerTurns = true }
             }
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.sm) {
                 Text("searching".localized)
-                    .font(.app(.title2))
+                    .font(.app(size: AppType.title, weight: .medium))
                     .foregroundColor(themeManager.textPrimary)
                 Text("finding_best_results".localized)
-                    .font(.app(.body))
+                    .font(.app(size: AppType.body))
                     .foregroundColor(themeManager.textSecondary)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 32)
+        .padding(.vertical, Spacing.xxl)
     }
 
     var emptyStateView: some SwiftUI.View {
-        VStack(spacing: 24) {
+        VStack(spacing: Spacing.lg) {
+
             Image("AppLogo")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 120, height: 120)
-                .cornerRadius(24)
-            VStack(spacing: 8) {
+                .frame(width: 64, height: 64)
+                .cornerRadius(AppCorner.r(Radius.lg))
+            VStack(spacing: Spacing.sm) {
                 Text("app_downgrade".localized)
-                    .font(.app(.title))
+                    .font(.app(size: AppType.title))
                     .foregroundColor(themeManager.textPrimary)
-                    .font(.app(.body))
-                    .foregroundColor(themeManager.textSecondary)
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
             }
 
             if !searchHistory.isEmpty {
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
+                    HStack(spacing: Spacing.sm) {
                         Text("search_history".localized)
-                            .font(.app(.subheadline))
+                            .font(.app(size: AppType.footnote, weight: .medium))
                             .foregroundColor(themeManager.textSecondary)
 
                         Text("\(searchHistory.count)")
-                            .font(.caption2.bold())
+                            .font(.app(size: AppType.caption, weight: .medium))
                             .foregroundColor(themeManager.textSecondary)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
+                            .padding(.horizontal, Spacing.sm)
+                            .padding(.vertical, Spacing.xxs)
                             .background(Capsule().fill(themeManager.fillSecondary))
 
                         Spacer()
 
                         Button {
-                            withAnimation(.easeInOut) {
+                            withAnimation(Motion.quick) {
                                 clearSearchHistory()
                             }
                         } label: {
-                            HStack(spacing: 4) {
+                            HStack(spacing: Spacing.xs) {
                                 Image(systemName: "trash")
-                                    .font(.system(size: 11))
+                                    .font(.system(size: 12))
                                 Text("clear_all".localized)
-                                    .font(.app(.caption))
+                                    .font(.app(size: AppType.caption))
                             }
                             .foregroundColor(themeManager.textSecondary)
                         }
                         .buttonStyle(.plain)
                     }
-                    .padding(.horizontal, 24)
 
-                    FlowLayout(spacing: 10) {
+                    FlowLayout(spacing: Spacing.md) {
                         ForEach(searchHistory, id: \.self) { history in
-                            HStack(spacing: 6) {
+                            HStack(spacing: Spacing.sm) {
                                 Button {
                                     searchKey = history
                                     Task { await performSearch() }
                                 } label: {
-                                    HStack(spacing: 6) {
+                                    HStack(spacing: Spacing.sm) {
                                         Image(systemName: "magnifyingglass")
-                                            .font(.system(size: 11))
+                                            .font(.system(size: 12))
                                             .foregroundColor(themeManager.textSecondary)
                                         Text(history)
-                                            .font(.app(.caption))
+                                            .font(.app(size: AppType.caption))
                                             .foregroundColor(themeManager.textPrimary)
                                             .lineLimit(1)
                                     }
-                                    .padding(.leading, 12)
-                                    .padding(.trailing, 4)
-                                    .padding(.vertical, 8)
+                                    .padding(.leading, Spacing.md)
+                                    .padding(.trailing, Spacing.xs)
+                                    .padding(.vertical, Spacing.sm)
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
 
                                 Button {
-                                    withAnimation(.easeInOut) {
+                                    withAnimation(Motion.quick) {
                                         removeFromHistory(history)
                                     }
                                 } label: {
                                     Image(systemName: "xmark")
-                                        .font(.system(size: 9, weight: .bold))
-                                        .foregroundColor(.secondary.opacity(0.7))
-                                        .padding(6)
+                                        .font(.system(size: 12, weight: .medium))
+                                        .foregroundColor(themeManager.textTertiary)
+                                        .padding(Spacing.xs)
                                         .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
@@ -1098,15 +1096,14 @@ struct SearchView: SwiftUI.View {
                             .background(Capsule().fill(themeManager.fillTertiary))
                         }
                     }
-                    .padding(.horizontal, 24)
                 }
             }
 
             if showSearchSuggestions && !searchSuggestions.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     HStack {
                         Text("search_suggestions".localized)
-                            .font(.app(.subheadline))
+                            .font(.app(size: AppType.footnote, weight: .medium))
                             .foregroundColor(themeManager.textSecondary)
                         Spacer()
                         Button {
@@ -1118,61 +1115,58 @@ struct SearchView: SwiftUI.View {
                         }
                         .buttonStyle(.plain)
                     }
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: Spacing.md) {
                         ForEach(searchSuggestions, id: \.self) { suggestion in
                             Button {
                                 searchKey = suggestion
                                 showSearchSuggestions = false
                                 Task { await performSearch() }
                             } label: {
-                                HStack(spacing: 4) {
+                                HStack(spacing: Spacing.sm) {
                                     Image(systemName: "magnifyingglass")
-                                        .font(.system(size: 11))
+                                        .font(.system(size: 12))
                                         .foregroundColor(themeManager.textSecondary)
                                     Text(suggestion)
-                                        .font(.app(.caption))
+                                        .font(.app(size: AppType.caption))
                                         .foregroundColor(themeManager.textPrimary)
                                         .lineLimit(1)
                                 }
-                                .padding(.leading, 12)
-                                .padding(.trailing, 12)
-                                .padding(.vertical, 8)
+                                .padding(.horizontal, Spacing.md)
+                                .padding(.vertical, Spacing.sm)
                             }
                             .buttonStyle(.plain)
                             .background(Capsule().fill(themeManager.fillTertiary))
                         }
                     }
-                    .padding(.horizontal, 24)
                 }
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 32)
-        .padding(.horizontal, 24)
+        .padding(.vertical, Spacing.xxl)
+        .padding(.horizontal, Spacing.xxl)
     }
 
     func searchErrorView(error: String) -> some SwiftUI.View {
-        VStack(spacing: 24) {
+        VStack(spacing: Spacing.lg) {
+
             ZStack {
                 Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [.red.opacity(0.1), .red.opacity(0.05)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
+                    .fill(themeManager.surfaceSecondary)
+                    .overlay(
+                        Circle()
+                            .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
                     )
-                    .frame(width: 120, height: 120)
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .font(.system(size: 48, weight: .light))
-                    .foregroundColor(.red.opacity(0.8))
+                    .frame(width: 64, height: 64)
+                Image(systemName: "exclamationmark.triangle")
+                    .font(.system(size: AppType.headline, weight: .regular))
+                    .foregroundColor(themeManager.textSecondary)
             }
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.sm) {
                 Text("search_error".localized)
-                    .font(.app(.title))
+                    .font(.app(size: AppType.title))
                     .foregroundColor(themeManager.textPrimary)
                 Text(error)
-                    .font(.app(.body))
+                    .font(.app(size: AppType.body))
                     .foregroundColor(themeManager.textSecondary)
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
@@ -1184,32 +1178,25 @@ struct SearchView: SwiftUI.View {
                     await performSearch()
                 }
             } label: {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.sm) {
                     Image(systemName: "arrow.clockwise")
                         .font(.system(size: 16, weight: .medium))
                     Text("retry".localized)
-                        .font(.app(.subheadline))
+                        .font(.app(size: AppType.callout, weight: .medium))
                 }
-                .foregroundColor(.white)
-                .padding(.horizontal, 24)
-                .padding(.vertical, 16)
+                .foregroundColor(themeManager.onAccent)
+                .padding(.horizontal, Spacing.xxl)
+                .padding(.vertical, Spacing.md)
                 .background(
                     Capsule()
-                        .fill(
-                            LinearGradient(
-                                colors: [.blue, .blue.opacity(0.8)],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
+                        .fill(themeManager.accentColor)
                 )
-                .shadow(color: .blue.opacity(0.3), radius: 8, x: 0, y: 4)
             }
             .buttonStyle(.plain)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 32)
-        .padding(.horizontal, 24)
+        .padding(.vertical, Spacing.xxl)
+        .padding(.horizontal, Spacing.xxl)
     }
 
     var searchResultsGrid: some SwiftUI.View {
@@ -1330,7 +1317,7 @@ struct SearchView: SwiftUI.View {
             let merged = curatedHits + cachedResult.filter { !curatedIds.contains($0.trackId) }
             await MainActor.run {
                 guard term == searchKey.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
-                withAnimation(.spring()) {
+                withAnimation(Motion.base) {
                     searchResult = merged
                     searching = false
                 }
@@ -1340,7 +1327,7 @@ struct SearchView: SwiftUI.View {
             Task { @MainActor in
                 let hits = await fetchLegacyApps(term: term, exclude: excludeIds)
                 if term == searchKey.trimmingCharacters(in: .whitespacesAndNewlines) {
-                    withAnimation(.spring()) {
+                    withAnimation(Motion.base) {
                         legacyResults = hits
                     }
                 }
@@ -1363,7 +1350,7 @@ struct SearchView: SwiftUI.View {
             let curatedIds = Set(curatedHits.map(\.trackId))
             let merged = curatedHits + finalResults.filter { !curatedIds.contains($0.trackId) }
             await MainActor.run {
-                withAnimation(.spring()) {
+                withAnimation(Motion.base) {
                     searchResult = merged
                     searching = false
                     SearchResultCache.shared.set(merged, for: cacheKey)
@@ -1376,7 +1363,7 @@ struct SearchView: SwiftUI.View {
             Task { @MainActor in
                 let hits = await fetchLegacyApps(term: term, exclude: excludeIds)
                 if term == searchKey.trimmingCharacters(in: .whitespacesAndNewlines) {
-                    withAnimation(.spring()) {
+                    withAnimation(Motion.base) {
                         legacyResults = hits
                     }
                 }
@@ -1743,12 +1730,9 @@ struct SearchView: SwiftUI.View {
 
     var versionPickerSheet: some SwiftUI.View {
         ZStack {
-            LinearGradient(
-                colors: [themeManager.backgroundPrimary, themeManager.backgroundSecondary],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+
+            themeManager.backgroundPrimary
+                .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 HStack {
@@ -1758,11 +1742,11 @@ struct SearchView: SwiftUI.View {
                         showVersionPicker = false
                     }
                     .foregroundColor(themeManager.accentColor)
-                    .font(.app(size: 16, weight: .medium))
+                    .font(.app(size: AppType.callout, weight: .medium))
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 24)
-                .padding(.bottom, 10)
+                .padding(.horizontal, Spacing.lg)
+                .padding(.top, Spacing.xxl)
+                .padding(.bottom, Spacing.sm)
 
                 VStack(spacing: 0) {
                     versionPickerAccountIndicator
@@ -1778,10 +1762,10 @@ struct SearchView: SwiftUI.View {
                         versionsListView
                     }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(20), style: .continuous))
-                .themedGlassCard(cornerRadius: AppCorner.r(20))
-                .padding(.horizontal, 16)
-                .padding(.bottom, 16)
+                .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.xl), style: .continuous))
+                .themedGlassCard(cornerRadius: AppCorner.r(Radius.xl))
+                .padding(.horizontal, Spacing.lg)
+                .padding(.bottom, Spacing.lg)
             }
         }
         .presentationDetents([.large])
@@ -1827,87 +1811,72 @@ struct SearchView: SwiftUI.View {
                         url: URL(string: selectedApp?.artworkUrl512 ?? ""),
                         pointSize: CGSize(width: 100, height: 100),
                         contentMode: .fit,
-                        cornerRadius: AppCorner.r(20)
+                        cornerRadius: AppCorner.r(Radius.lg)
                     )
                     .frame(width: 100, height: 100)
-                    .shadow(color: .black.opacity(0.2), radius: 8, x: 0, y: 4)
 
-                    VStack(spacing: 8) {
+                    VStack(spacing: Spacing.sm) {
                         Text(selectedApp?.trackName ?? "APP")
-                            .font(.app(size: 28, weight: .bold))
+                            .font(.app(size: AppType.headline, weight: .semibold))
                             .foregroundColor(themeManager.textPrimary)
                             .multilineTextAlignment(.center)
 
                         Text(selectedApp?.artistName ?? "Unknown Developer")
-                            .font(.app(.body))
+                            .font(.app(size: AppType.body))
                             .foregroundColor(themeManager.textSecondary)
                             .multilineTextAlignment(.center)
                     }
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 24)
+                .padding(.horizontal, Spacing.lg)
+                .padding(.top, Spacing.xxl)
 
                 HStack {
                     Text("version_history".localized)
-                        .font(.app(size: 22, weight: .bold))
+                        .font(.app(size: AppType.title, weight: .semibold))
                         .foregroundColor(themeManager.textPrimary)
 
                     Spacer()
 
                     Text(String(format: "x_versions".localized, String(availableVersions.count)))
-                        .font(.app(.caption2))
+                        .font(.app(size: AppType.caption))
                         .foregroundColor(themeManager.textSecondary)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 8)
+                        .padding(.horizontal, Spacing.sm)
+                        .padding(.vertical, Spacing.xs)
                         .background(
                             Capsule()
-                                .fill(themeManager.accentColor.opacity(0.1))
+                                .fill(themeManager.fillSecondary)
                         )
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 16)
+                .padding(.horizontal, Spacing.lg)
+                .padding(.top, Spacing.lg)
 
                 ForEach(availableVersions, id: \.id) {
                     createModernVersionRow(version: $0)
                 }
             }
-            .padding(.bottom, 24)
+            .padding(.bottom, Spacing.xxl)
         }
     }
     private func createModernVersionRow(version: StoreAppVersion) -> some SwiftUI.View {
-        HStack(spacing: 16) {
-            VStack(alignment: .leading, spacing: 8) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(getVersionNumber(version: version))
-                        .font(.app(size: 17, weight: .bold))
-                        .foregroundColor(themeManager.accentColor)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 2)
-                        .background(
-                            Capsule()
-                                .fill(themeManager.accentColor.opacity(0.1))
-                        )
+        HStack(spacing: Spacing.lg) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text(getVersionNumber(version: version))
+                    .font(.app(size: AppType.callout, weight: .semibold))
+                    .foregroundColor(themeManager.textPrimary)
 
-                    if let date = getVersionDate(version: version) {
-                        Text(date)
-                            .font(.app(size: 17, weight: .bold))
-                            .foregroundColor(themeManager.accentColor)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 2)
-                            .background(
-                                Capsule()
-                                    .fill(themeManager.accentColor.opacity(0.1))
-                            )
-                    }
+                if let date = getVersionDate(version: version) {
+                    Text(date)
+                        .font(.app(size: AppType.footnote))
+                        .foregroundColor(themeManager.textSecondary)
                 }
 
-                HStack(spacing: 8) {
-                    Image(systemName: "number.circle.fill")
-                        .font(.app(.caption2))
-                        .foregroundColor(themeManager.textSecondary)
+                HStack(spacing: Spacing.sm) {
+                    Image(systemName: "number.circle")
+                        .font(.system(size: 12))
+                        .foregroundColor(themeManager.textTertiary)
 
                     Text("ID: \(version.versionId)")
-                        .font(.app(.caption))
+                        .font(.app(size: AppType.caption))
                         .foregroundColor(themeManager.textSecondary)
                 }
             }
@@ -1921,35 +1890,29 @@ struct SearchView: SwiftUI.View {
                     }
                 }
             }) {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.sm) {
                     Image(systemName: "arrow.down.circle.fill")
-                        .font(.app(.caption))
+                        .font(.system(size: 14))
                     Text("download".localized)
-                        .font(.app(size: 11, weight: .medium))
+                        .font(.app(size: AppType.caption, weight: .medium))
                 }
-                .foregroundColor(.white)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
+                .foregroundColor(themeManager.onAccent)
+                .padding(.horizontal, Spacing.lg)
+                .padding(.vertical, Spacing.sm)
                 .background(
-                    LinearGradient(
-                        colors: [themeManager.accentColor, themeManager.accentColor.opacity(0.8)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
+                    Capsule()
+                        .fill(themeManager.accentColor)
                 )
-                .clipShape(Capsule())
-                .shadow(color: themeManager.accentColor.hdrGlow.opacity(0.3), radius: 4, x: 0, y: 2)
             }
             .buttonStyle(PlainButtonStyle())
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 16)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.md)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(16))
-                .fill(themeManager.fillTertiary)
-                .shadow(color: .black.opacity(0.05), radius: 3, x: 0, y: 1)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.inner(Radius.xl, inset: Spacing.xs)))
+                .fill(themeManager.subtleFill(0.05))
         )
-        .padding(.horizontal, 24)
+        .padding(.horizontal, Spacing.lg)
     }
 
     private func getVersionNumber(version: StoreAppVersion) -> String {
@@ -2112,13 +2075,17 @@ struct SearchView: SwiftUI.View {
 
             Spacer()
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 6)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.sm)
         .background(
-            RoundedRectangle(cornerRadius: 6)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.xs))
                 .fill(themeManager.surfaceSecondary)
         )
-        .padding(.horizontal, 16)
+        .overlay(
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.xs))
+                .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
+        )
+        .padding(.horizontal, Spacing.lg)
     }
 
     @MainActor
@@ -2336,11 +2303,11 @@ private struct LegacyStoreAppIcon: View {
                 AsyncImage(url: iconURL) { image in
                     image.resizable().scaledToFill()
                 } placeholder: {
-                    RoundedRectangle(cornerRadius: 9)
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm))
                         .fill(themeManager.fillTertiary)
                 }
             } else {
-                RoundedRectangle(cornerRadius: 9)
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm))
                     .fill(themeManager.fillTertiary)
                     .overlay(
                         Image(systemName: "app.fill")
@@ -2350,7 +2317,7 @@ private struct LegacyStoreAppIcon: View {
             }
         }
         .frame(width: 38, height: 38)
-        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous))
         .task(id: key) {
             guard iconURL == nil,
                   let url = URL(string: "https://itunes.apple.com/lookup?"

@@ -18,32 +18,32 @@ struct SigningIPACard: SwiftUI.View {
             action: onPick
         ) {
             if isLoading {
-                HStack(spacing: 10) {
+                HStack(spacing: Spacing.md) {
                     DoubleHelixIndicator(color: accent, amplitude: 6)
                     Text("sign_loading_ipa".localized)
-                        .font(.app(size: 11))
-                        .foregroundStyle(.secondary)
+                        .font(.app(size: AppType.caption))
+                        .foregroundStyle(themeManager.textSecondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(11)
+                .padding(Spacing.md)
             } else if let selectedIPA {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 8) {
-                        VStack(alignment: .leading, spacing: 3) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text(selectedIPA.displayName)
-                                .font(.app(size: 14, weight: .semibold))
+                                .font(.app(size: AppType.callout, weight: .semibold))
                                 .lineLimit(1)
                             Text(selectedIPA.bundleIdentifier)
-                                .font(.system(size: 10, design: .monospaced))
-                                .foregroundStyle(.secondary)
+                                .font(.system(size: AppType.micro, design: .monospaced))
+                                .foregroundStyle(themeManager.textSecondary)
                                 .lineLimit(1)
                                 .truncationMode(.middle)
-                            HStack(spacing: 8) {
+                            HStack(spacing: Spacing.sm) {
                                 SigningMetaText(title: "sign_version".localized, value: selectedIPA.version)
                                 SigningMetaText(title: "sign_ipa_size".localized, value: selectedIPA.sizeText)
                                 if selectedIPA.isEncrypted {
                                     Label("sign_ipa_encrypted_tag".localized, systemImage: "lock.fill")
-                                        .font(.app(size: 8, weight: .bold))
+                                        .font(.app(size: AppType.micro, weight: .medium))
                                         .foregroundStyle(.red)
                                 }
                             }
@@ -71,16 +71,17 @@ struct SigningIPACard: SwiftUI.View {
                                 ])
                             )
                         } label: {
-                            Image(systemName: "ellipsis.circle.fill")
-                                .font(.system(size: 18))
-                                .foregroundStyle(.secondary)
+                            Image(systemName: "ellipsis")
+                                .font(.system(size: 16, weight: .medium))
+                                .foregroundStyle(themeManager.textSecondary)
+                                .frame(width: 28, height: 28)
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                .padding(11)
+                .padding(Spacing.md)
                 .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
                         .fill(themeManager.subtleFill(colorScheme == .dark ? 0.05 : 0.03))
                 )
             } else {

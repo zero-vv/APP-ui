@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Manuelle Installation gestartet";
 "install_manual_failed" = "❌ Manuelle Installation fehlgeschlagen: ";
 "retry_install" = "Installation erneut versuchen";
-"view_source_code" = "👉 Quellcode anzeigen";
+"view_source_code" = "Quellcode anzeigen";
 "file_size_x" = "Dateigröße: %@";
 "file_saved_to" = "Datei gespeichert unter:";
 "preparing" = "Vorbereitung...";

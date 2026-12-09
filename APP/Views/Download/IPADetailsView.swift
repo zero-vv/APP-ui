@@ -121,7 +121,7 @@ struct IPADetailsView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("done".localized) { dismiss() }
-                        .font(.app(size: 15, weight: .semibold))
+                        .font(.app(size: AppType.callout, weight: .semibold))
                 }
             }
         }
@@ -137,29 +137,29 @@ struct IPADetailsView: View {
     }
 
     private var loadingState: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: Spacing.sm) {
             ProgressView()
-                .scaleEffect(1.1)
                 .tint(themeManager.accentColor)
             Text("analyzing".localized)
-                .font(.app(size: 13))
+                .font(.app(size: AppType.body))
                 .foregroundColor(themeManager.textSecondary)
             Text(ipaURL.lastPathComponent)
-                .font(.system(size: 11, design: .monospaced))
-                .foregroundColor(.secondary.opacity(0.7))
+                .font(.system(size: AppType.caption, design: .monospaced))
+                .foregroundColor(themeManager.textTertiary)
                 .lineLimit(1)
                 .padding(.horizontal, 32)
         }
+        .padding(.vertical, 32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private func errorState(_ message: String, canRetry: Bool) -> some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.sm) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .font(.system(size: 30))
-                .foregroundColor(.orange)
+                .font(.system(size: 32, weight: .regular))
+                .foregroundColor(themeManager.textTertiary)
             Text(message)
-                .font(.app(size: 13))
+                .font(.app(size: AppType.body))
                 .foregroundColor(themeManager.textSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
@@ -168,10 +168,11 @@ struct IPADetailsView: View {
                     SoundEffects.play(.tap)
                     model.load(url: ipaURL)
                 }
-                .font(.app(size: 14, weight: .semibold))
+                .font(.app(size: AppType.callout, weight: .semibold))
                 .buttonStyle(.bordered)
             }
         }
+        .padding(.vertical, 32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
@@ -197,7 +198,7 @@ struct IPADetailsView: View {
 
     private func headerSection(_ details: IPADetails) -> some View {
         Section {
-            HStack(spacing: 14) {
+            HStack(spacing: Spacing.lg) {
                 Group {
                     if let icon = model.icon {
                         Image(uiImage: icon)
@@ -208,38 +209,38 @@ struct IPADetailsView: View {
                             url: storeIconURL,
                             pointSize: CGSize(width: 58, height: 58),
                             contentMode: .fill,
-                            cornerRadius: 13
+                            cornerRadius: AppCorner.r(Radius.md)
                         )
                     } else {
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
                             .fill(themeManager.fillSecondary)
                             .overlay(
                                 Image(systemName: "app.fill")
-                                    .font(.system(size: 22))
+                                    .font(.system(size: AppType.headline))
                                     .foregroundColor(themeManager.textSecondary)
                             )
                     }
                 }
                 .frame(width: 58, height: 58)
-                .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous))
 
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(details.name)
-                        .font(.app(size: 17, weight: .bold))
+                        .font(.app(size: AppType.title, weight: .semibold))
                         .lineLimit(1)
                     Text(details.bundleIdentifier)
-                        .font(.system(size: 11, design: .monospaced))
+                        .font(.system(size: AppType.caption, design: .monospaced))
                         .foregroundColor(themeManager.textSecondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .textSelection(.enabled)
                     Text("\(details.version) (\(details.buildNumber))")
-                        .font(.app(size: 11, weight: .medium))
+                        .font(.app(size: AppType.caption, weight: .medium))
                         .foregroundColor(themeManager.textSecondary)
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.vertical, 4)
+            .padding(.vertical, Spacing.xs)
         }
     }
 
@@ -260,13 +261,13 @@ struct IPADetailsView: View {
             Text("detail_section_basics".localized)
         } footer: {
             if details.isScanning {
-                HStack(spacing: 6) {
+                HStack(spacing: Spacing.sm) {
                     ProgressView()
                         .scaleEffect(0.6)
                         .frame(width: 12, height: 12)
                     Text("detail_scanning".localized(details.scannedFiles, details.scanTotal))
                 }
-                .font(.app(size: 11))
+                .font(.app(size: AppType.caption))
                 .foregroundColor(themeManager.textSecondary)
             }
         }
@@ -276,13 +277,13 @@ struct IPADetailsView: View {
         Section {
             HStack(spacing: 8) {
                 Image(systemName: details.isEncrypted ? "lock.fill" : "lock.open.fill")
-                    .font(.system(size: 13))
+                    .font(.system(size: AppType.body))
                     .foregroundColor(details.isEncrypted ? .orange : .green)
                 Text(details.isEncrypted ? "detail_encrypted".localized : "detail_plain".localized)
-                    .font(.app(size: 13, weight: .medium))
+                    .font(.app(size: AppType.body, weight: .medium))
                 Spacer()
                 Text("\(details.encryptedCount)/\(details.binaryCount)")
-                    .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                    .font(.system(size: AppType.footnote, weight: .semibold, design: .monospaced))
                     .foregroundColor(themeManager.textSecondary)
             }
             if details.hasSCInfo {
@@ -304,10 +305,10 @@ struct IPADetailsView: View {
             if let expiry = details.profileExpiry {
                 HStack {
                     Text("detail_expiry".localized)
-                        .font(.app(size: 13))
+                        .font(.app(size: AppType.body))
                     Spacer()
                     Text(expiry.formatted(date: .abbreviated, time: .omitted))
-                        .font(.app(size: 12, weight: .medium))
+                        .font(.app(size: AppType.footnote, weight: .medium))
                         .foregroundColor(expiry < Date() ? .red : .secondary)
                 }
             }
@@ -317,17 +318,17 @@ struct IPADetailsView: View {
 
             if !details.entitlements.isEmpty {
                 ForEach(details.entitlements) { item in
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(item.key)
-                            .font(.system(size: 10, weight: .medium, design: .monospaced))
+                            .font(.system(size: AppType.micro, weight: .medium, design: .monospaced))
                             .foregroundColor(item.isHighlighted ? themeManager.accentColor : .secondary)
                         Text(item.value)
-                            .font(.system(size: 11, design: .monospaced))
+                            .font(.system(size: AppType.caption, design: .monospaced))
                             .foregroundColor(.primary.opacity(0.8))
                             .lineLimit(4)
                             .textSelection(.enabled)
                     }
-                    .padding(.vertical, 1)
+                    .padding(.vertical, Spacing.xxs)
                 }
             }
         } header: {
@@ -338,18 +339,18 @@ struct IPADetailsView: View {
     private func componentsSection(_ details: IPADetails) -> some View {
         Section {
             ForEach(details.components) { component in
-                HStack(spacing: 9) {
+                HStack(spacing: Spacing.sm) {
                     Image(systemName: component.kind.icon)
-                        .font(.system(size: 12))
+                        .font(.system(size: AppType.footnote))
                         .foregroundColor(themeManager.accentColor.opacity(0.85))
-                        .frame(width: 18)
+                        .frame(width: Spacing.xl)
 
-                    VStack(alignment: .leading, spacing: 1) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(componentTitle(component))
-                            .font(.app(size: 12, weight: .medium))
+                            .font(.app(size: AppType.footnote, weight: .medium))
                             .lineLimit(1)
                         Text(component.kind.title)
-                            .font(.app(size: 9, weight: .medium))
+                            .font(.app(size: AppType.micro, weight: .medium))
                             .foregroundColor(themeManager.textSecondary)
                     }
 
@@ -357,15 +358,15 @@ struct IPADetailsView: View {
 
                     if component.isEncrypted {
                         Image(systemName: "lock.fill")
-                            .font(.system(size: 9))
+                            .font(.system(size: AppType.micro))
                             .foregroundColor(.orange)
                     }
 
                     Text(bytes(component.size))
-                        .font(.system(size: 11, design: .monospaced))
+                        .font(.system(size: AppType.caption, design: .monospaced))
                         .foregroundColor(themeManager.textSecondary)
                 }
-                .padding(.vertical, 1)
+                .padding(.vertical, Spacing.xxs)
             }
         } header: {
             Text("detail_section_components".localized)
@@ -376,7 +377,7 @@ struct IPADetailsView: View {
         Section {
             ForEach(details.linkedLibraries, id: \.self) { library in
                 Text(library)
-                    .font(.system(size: 10, design: .monospaced))
+                    .font(.system(size: AppType.micro, design: .monospaced))
                     .foregroundColor(themeManager.textSecondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
@@ -390,10 +391,10 @@ struct IPADetailsView: View {
     private func infoRow(_ label: String, _ value: String, mono: Bool = false) -> some View {
         HStack {
             Text(label)
-                .font(.app(size: 13))
+                .font(.app(size: AppType.body))
             Spacer()
             Text(value)
-                .font(.app(size: 12, weight: .medium, design: mono ? .monospaced : .default))
+                .font(.app(size: AppType.footnote, weight: .medium, design: mono ? .monospaced : .default))
                 .foregroundColor(themeManager.textSecondary)
                 .lineLimit(1)
                 .truncationMode(.middle)

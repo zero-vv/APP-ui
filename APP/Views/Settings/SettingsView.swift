@@ -23,7 +23,7 @@ private enum SettingsSection: Int, CaseIterable, Identifiable {
         }
     }
 
-    var topSpacing: CGFloat { showsTitle ? 22 : 10 }
+    var topSpacing: CGFloat { showsTitle ? Spacing.xxl : Spacing.md }
 }
 
 struct SettingsView: View {
@@ -72,11 +72,11 @@ struct SettingsView: View {
                         }
 
                         versionFooter
-                            .padding(.top, 22)
+                            .padding(.top, Spacing.xxl)
                     }
-                    .padding(.horizontal, 18)
-                    .padding(.top, 10)
-                    .padding(.bottom, 28)
+                    .padding(.horizontal, Spacing.lg)
+                    .padding(.top, Spacing.md)
+                    .padding(.bottom, Spacing.xxl + Spacing.sm)
                 }
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize)
@@ -133,20 +133,11 @@ struct SettingsView: View {
         Button(action: {
             showAccountSheet = true
         }) {
-            HStack(spacing: 14) {
+            HStack(spacing: 16) {
                 if let account = appStore.selectedAccount {
                     ZStack {
                         Circle()
-                            .fill(
-                                LinearGradient(
-                                    colors: [
-                                        themeManager.accentColor.opacity(0.26),
-                                        themeManager.accentColor.opacity(0.04)
-                                    ],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
+                            .fill(themeManager.accentColor.opacity(0.12))
                             .frame(width: 70, height: 70)
 
                         AccountAvatarButton(size: 58)
@@ -154,60 +145,50 @@ struct SettingsView: View {
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(account.fullName.isEmpty ? account.email : account.fullName)
-                            .font(.app(size: 19, weight: .semibold))
+                            .font(.app(size: AppType.title, weight: .semibold))
                             .foregroundStyle(themeManager.textPrimary)
                             .lineLimit(1)
 
                         if !account.fullName.isEmpty {
                             Text(account.email)
-                                .font(.app(size: 13))
+                                .font(.app(size: AppType.body))
                                 .foregroundStyle(themeManager.textSecondary)
                                 .lineLimit(1)
                         }
 
-                        HStack(spacing: 5) {
+                        HStack(spacing: 6) {
                             Text(flag(country: account.countryCode))
                                 .font(.system(size: 11))
                             Text(countryName(account.countryCode))
-                                .font(.app(size: 11, weight: .medium))
+                                .font(.app(size: AppType.caption, weight: .medium))
                                 .foregroundStyle(themeManager.textSecondary)
                         }
                         .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
+                        .padding(.vertical, 4)
                         .background(Capsule().fill(themeManager.fillTertiary))
                     }
                 } else {
                     ZStack {
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .fill(
-                                LinearGradient(
-                                    colors: [
-                                        themeManager.accentColor.opacity(0.92),
-                                        themeManager.accentColor.opacity(0.60)
-                                    ],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
+                        RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
+                            .fill(themeManager.accentColor)
                             .frame(width: 58, height: 58)
                             .overlay(
-                                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                    .strokeBorder(.white.opacity(0.22), lineWidth: 0.8)
+                                RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
+                                    .strokeBorder(.white.opacity(0.16), lineWidth: Hairline.width)
                             )
-                            .shadow(color: themeManager.accentColor.hdrGlow.opacity(0.3), radius: 8, x: 0, y: 4)
 
                         Image(systemName: "person.fill")
-                            .font(.system(size: 24, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .font(.system(size: 24, weight: .medium))
+                            .foregroundStyle(themeManager.onAccent)
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text("sign_in_apple_id".localized)
-                            .font(.app(size: 19, weight: .semibold))
+                            .font(.app(size: AppType.title, weight: .semibold))
                             .foregroundStyle(themeManager.textPrimary)
 
                         Text("sign_in_apple_id_desc".localized)
-                            .font(.app(size: 12))
+                            .font(.app(size: AppType.footnote))
                             .foregroundStyle(themeManager.textSecondary)
                             .lineLimit(2)
                     }
@@ -216,35 +197,19 @@ struct SettingsView: View {
                 Spacer(minLength: 8)
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.system(size: AppType.caption, weight: .medium))
                     .foregroundStyle(themeManager.textTertiary)
                     .frame(width: 26, height: 26)
                     .background(Circle().fill(themeManager.fillTertiary))
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 16)
-            .background(alignment: .topTrailing) {
-                RadialGradient(
-                    stops: [
-                        .init(color: themeManager.accentColor.opacity(0.22), location: 0),
-                        .init(color: themeManager.accentColor.opacity(0.16), location: 0.42),
-                        .init(color: themeManager.accentColor.opacity(0.06), location: 0.72),
-                        .init(color: themeManager.accentColor.opacity(0), location: 1)
-                    ],
-                    center: .center,
-                    startRadius: 0,
-                    endRadius: 75
-                )
-                .frame(width: 150, height: 150)
-                .offset(x: 46, y: -78)
-                .allowsHitTesting(false)
-            }
-            .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(20), style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: AppCorner.r(20), style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.xl), style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.xl), style: .continuous))
         }
-        .buttonStyle(SettingsRowPressStyle(cornerRadius: AppCorner.r(20), highlight: themeManager.subtleFill(0.05), scales: true))
-        .liquidGlassSurface(cornerRadius: AppCorner.r(20), solid: true, showsRim: !themeManager.isDarkMode)
-        .fluentCardOutline(cornerRadius: AppCorner.r(20), accent: themeManager.accentColor)
+        .buttonStyle(SettingsRowPressStyle(cornerRadius: AppCorner.r(Radius.xl), highlight: themeManager.subtleFill(0.05), scales: true))
+        .liquidGlassSurface(cornerRadius: AppCorner.r(Radius.xl), solid: true, showsRim: !themeManager.isDarkMode)
+        .fluentCardOutline(cornerRadius: AppCorner.r(Radius.xl), accent: themeManager.accentColor)
     }
 
     private func flag(country: String) -> String {
@@ -344,7 +309,7 @@ extension SettingsView {
                 .scaleEffect(0.75)
         case .upToDate:
             Text("update_latest".localized)
-                .font(.app(size: 13))
+                .font(.app(size: AppType.body))
                 .foregroundStyle(themeManager.textSecondary)
         case .available(let version, _):
             HStack(spacing: 4) {
@@ -367,13 +332,13 @@ extension SettingsView {
     private var versionFooter: some View {
         VStack(spacing: 4) {
             Text("APP")
-                .font(.app(size: 12, weight: .semibold))
-                .tracking(1.6)
+                .font(.system(size: AppType.micro, weight: .medium, design: .monospaced))
                 .foregroundStyle(themeManager.textTertiary)
 
             Text("v\(appVersion)")
-                .font(.system(size: 11, design: .monospaced))
+                .font(.system(size: AppType.micro, design: .monospaced))
                 .foregroundStyle(themeManager.textTertiary.opacity(0.75))
+                .monospacedDigit()
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 8)
@@ -392,7 +357,7 @@ extension SettingsView {
                 Spacer(minLength: 8)
 
                 Text(currentFontLabel)
-                    .font(.app(size: 12))
+                    .font(.app(size: AppType.footnote))
                     .foregroundStyle(themeManager.textSecondary)
                     .lineLimit(1)
             }
@@ -437,17 +402,17 @@ extension SettingsView {
                 Spacer(minLength: 8)
 
                 Text(themeManager.customFontFamily ?? "font_system".localized)
-                    .font(.app(size: 12))
+                    .font(.app(size: AppType.footnote))
                     .foregroundStyle(themeManager.textSecondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 10, weight: .bold))
+                    .font(.system(size: 10, weight: .semibold))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(.horizontal, 12)
-            .padding(.vertical, 9)
+            .padding(.vertical, 8)
             .background {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(themeManager.fillTertiary)
@@ -469,7 +434,7 @@ extension SettingsView {
             Text(family.titleKey.localized)
                 .font(.appPreview(family, size: 14, weight: isSelected ? .semibold : .regular))
                 .foregroundStyle(isSelected ? themeManager.onAccent : themeManager.textPrimary)
-                .padding(.horizontal, 14)
+                .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background {
                     Capsule()
@@ -538,7 +503,7 @@ extension SettingsView {
                 .animation(.easeInOut(duration: 0.2), value: soundEffects)
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 13)
+            .padding(.vertical, 12)
         }
     }
 
@@ -558,7 +523,7 @@ extension SettingsView {
 
                 if isSelected {
                     Image(systemName: "checkmark")
-                        .font(.system(size: 8, weight: .bold))
+                        .font(.system(size: 8, weight: .semibold))
                 }
             }
             .foregroundStyle(isSelected ? themeManager.onAccent : themeManager.textPrimary)
@@ -591,9 +556,9 @@ extension SettingsView {
 
                 Text("\(DownloadConnectionSettings.clamp(downloadConnections))")
                     .font(.system(size: 11, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(themeManager.accentColor)
+                    .foregroundStyle(themeManager.accentText)
                     .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
+                    .padding(.vertical, 4)
                     .background(Capsule().fill(themeManager.accentColor.opacity(0.12)))
             }
 
@@ -603,7 +568,7 @@ extension SettingsView {
             )
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.vertical, 12)
     }
 
     private var islandSettingsContent: some View {
@@ -684,7 +649,7 @@ extension SettingsView {
                 .toggleStyle(SoundingToggleStyle())
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.vertical, 12)
     }
 
     private var appearanceCoreCard: some View {
@@ -768,7 +733,7 @@ extension SettingsView {
                         .tint(themeManager.accentColor)
 
                     Text(String(format: "%.1f×", 1 + strength))
-                        .font(.app(size: 11, weight: .medium))
+                        .font(.app(size: AppType.caption, weight: .medium))
                         .foregroundColor(themeManager.textSecondary)
                         .frame(width: 40, alignment: .trailing)
                 }
@@ -793,7 +758,7 @@ extension SettingsView {
                     }
                     SoundEffects.play(.sparkle)
                 } label: {
-                    HStack(spacing: 5) {
+                    HStack(spacing: 6) {
                         Image(systemName: themeSymbol(theme))
                             .font(.system(size: 11, weight: .semibold))
                         Text(theme.displayName)
@@ -803,21 +768,11 @@ extension SettingsView {
                     }
                     .foregroundStyle(isSelected ? themeManager.onAccent : themeManager.textSecondary)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 34)
+                    .frame(height: 36)
                     .background {
                         if isSelected {
-                            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .fill(
-                                    LinearGradient(
-                                        colors: [
-                                            themeManager.accentColor.opacity(0.86).hdrAccent,
-                                            themeManager.accentColor.hdrAccent
-                                        ],
-                                        startPoint: .top,
-                                        endPoint: .bottom
-                                    )
-                                )
-                                .shadow(color: themeManager.accentColor.hdrGlow.opacity(0.32), radius: 5, x: 0, y: 2)
+                            RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
+                                .fill(themeManager.accentColor)
                                 .matchedGeometryEffect(id: "theme-selection", in: themeSelectionNS)
                         }
                     }
@@ -826,9 +781,9 @@ extension SettingsView {
                 .buttonStyle(.plain)
             }
         }
-        .padding(3)
+        .padding(4)
         .background {
-            RoundedRectangle(cornerRadius: 13, style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.control), style: .continuous)
                 .fill(themeManager.fillTertiary.opacity(0.75))
         }
     }
@@ -852,16 +807,16 @@ extension SettingsView {
 
                 Text(String(format: "×%.2f", themeManager.cornerScale))
                     .font(.system(size: 11, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(themeManager.accentColor)
-                    .padding(.horizontal, 7)
-                    .padding(.vertical, 3)
+                    .foregroundStyle(themeManager.accentText)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
                     .background(Capsule().fill(themeManager.accentColor.opacity(0.12)))
             }
 
             cornerCustomControls
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 13)
+        .padding(.vertical, 12)
     }
 
     private var cornerCustomControls: some View {
@@ -919,9 +874,9 @@ extension SettingsView {
                     } label: {
                         HStack(spacing: 4) {
                             Image(systemName: "arrow.counterclockwise")
-                                .font(.system(size: 9, weight: .bold))
+                                .font(.system(size: 9, weight: .semibold))
                             Text("reset".localized)
-                                .font(.app(size: 11, weight: .medium))
+                                .font(.app(size: AppType.caption, weight: .medium))
                         }
                         .foregroundStyle(.red)
                         .padding(.horizontal, 9)
@@ -991,7 +946,7 @@ extension SettingsView {
             .accessibilityLabel(slot.titleKey.localized)
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 9)
+        .padding(.vertical, 8)
     }
 
     private func paletteSwatch(_ color: Color) -> some View {
@@ -1022,19 +977,19 @@ extension SettingsView {
                         .lineLimit(1)
 
                     Text(styleDescription(for: style))
-                        .font(.app(size: 13))
+                        .font(.app(size: AppType.body))
                         .foregroundColor(themeManager.textSecondary)
                         .lineLimit(2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 Image(systemName: "checkmark")
-                    .font(.system(size: 16, weight: .bold))
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundColor(themeManager.accentColor)
                     .opacity(tabBarStyleManager.currentStyle == style ? 1 : 0)
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 14)
+            .padding(.vertical, 12)
             .contentShape(Rectangle())
         }
         .buttonStyle(PlainButtonStyle(), sound: .tick)
@@ -1252,7 +1207,7 @@ extension SettingsView {
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(.horizontal, 16)
@@ -1274,7 +1229,7 @@ extension SettingsView {
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(.horizontal, 16)
@@ -1302,12 +1257,12 @@ extension SettingsView {
                 Spacer()
 
                 Text(languageManager.currentLanguage.nativeName)
-                    .font(.app(size: 13))
+                    .font(.app(size: AppType.body))
                     .foregroundStyle(themeManager.textSecondary)
                     .lineLimit(1)
 
                 Image(systemName: "chevron.up.chevron.down")
-                    .font(.system(size: 10, weight: .bold))
+                    .font(.system(size: 10, weight: .semibold))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(.horizontal, 16)
@@ -1373,7 +1328,7 @@ extension SettingsView {
 
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 20, weight: .bold))
+                        .font(.system(size: 20, weight: .semibold))
                         .symbolRenderingMode(.palette)
                         .foregroundStyle(Color.white, themeManager.accentColor)
                         .overlay(Circle().stroke(Color.white, lineWidth: 1.5))
@@ -1392,47 +1347,19 @@ struct SettingsIconBadge: View {
     var tint: Color
     var size: CGFloat = 30
 
-    private var glyphColor: Color {
-        tint.isLight ? Color(hex: "#0B1220") : Color.white
-    }
-
     var body: some View {
         Image(systemName: systemName)
-            .font(.system(size: size * 0.46, weight: .semibold))
-            .foregroundStyle(glyphColor.hdrGlow)
+            .font(.system(size: size * 0.46, weight: .medium))
+            .foregroundStyle(tint)
             .frame(width: size, height: size)
             .background {
-                RoundedRectangle(cornerRadius: size * 0.31, style: .continuous)
-                    .fill(tint)
-                    .overlay {
-                        RoundedRectangle(cornerRadius: size * 0.31, style: .continuous)
-                            .fill(
-                                LinearGradient(
-                                    colors: [.white.opacity(0.18), .white.opacity(0.02)],
-                                    startPoint: .top,
-                                    endPoint: .bottom
-                                )
-                            )
-                    }
-                    .overlay {
-                        RoundedRectangle(cornerRadius: size * 0.31, style: .continuous)
-                            .fill(
-                                LinearGradient(
-                                    colors: [.clear, HDRColor.boosted(.white, headroom: 1 + HDRColor.strength * 0.6), .clear],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
-                            )
-                            .frame(height: 1.2)
-                            .offset(y: -size * 0.31)
-                            .clipShape(RoundedRectangle(cornerRadius: size * 0.31, style: .continuous))
-                    }
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
+                    .fill(tint.opacity(0.14))
             }
             .overlay {
-                RoundedRectangle(cornerRadius: size * 0.31, style: .continuous)
-                    .strokeBorder(.white.opacity(0.20), lineWidth: 0.6)
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
+                    .strokeBorder(tint.opacity(0.18), lineWidth: Hairline.width)
             }
-            .shadow(color: tint.hdrGlow.opacity(0.4), radius: 5, x: 0, y: 2)
     }
 }
 
@@ -1463,12 +1390,16 @@ struct SettingsSoftBadge: View {
 
     var body: some View {
         Image(systemName: systemName)
-            .font(.system(size: size * 0.5, weight: .semibold))
-            .foregroundStyle(tint.hdrAccent)
+            .font(.system(size: size * 0.5, weight: .medium))
+            .foregroundStyle(tint)
             .frame(width: size, height: size)
             .background {
-                RoundedRectangle(cornerRadius: size * 0.32, style: .continuous)
-                    .fill(tint.hdrGlow.opacity(0.2))
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.xs), style: .continuous)
+                    .fill(tint.opacity(0.14))
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.xs), style: .continuous)
+                    .strokeBorder(tint.opacity(0.18), lineWidth: Hairline.width)
             }
     }
 }
@@ -1572,12 +1503,11 @@ extension SettingsView {
     }
 
     private func settingsSection<Content: View>(_ titleKey: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 9) {
+        VStack(alignment: .leading, spacing: 8) {
             Text(titleKey.localized)
-                .font(.app(size: 12, weight: .semibold))
-                .tracking(0.6)
+                .font(.app(size: AppType.caption, weight: .medium))
                 .foregroundStyle(themeManager.textTertiary)
-                .padding(.leading, 6)
+                .padding(.leading, 4)
 
             content()
         }

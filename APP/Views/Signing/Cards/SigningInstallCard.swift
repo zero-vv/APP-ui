@@ -6,47 +6,38 @@ struct SigningInstallCard: SwiftUI.View {
     @EnvironmentObject private var themeManager: ThemeManager
 
     var body: some SwiftUI.View {
-        VStack(alignment: .leading, spacing: 9) {
-            HStack(spacing: 7) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            HStack(spacing: Spacing.sm) {
                 Image(systemName: icon)
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(color)
                 Text("sign_install_phase_title".localized)
-                    .font(.app(size: 13, weight: .bold))
+                    .font(.app(size: AppType.body, weight: .semibold))
+                    .foregroundStyle(themeManager.textPrimary)
                 Spacer()
                 Text(percent)
-                    .font(.system(size: 11, weight: .bold, design: .monospaced))
+                    .font(.system(size: AppType.caption, weight: .medium, design: .monospaced))
+                    .monospacedDigit()
                     .foregroundStyle(color)
             }
 
-            HStack(spacing: 4) {
+            HStack(alignment: .top, spacing: Spacing.xs) {
                 ForEach(Array(steps.enumerated()), id: \.offset) { index, title in
-                    VStack(spacing: 3) {
-                        ZStack {
-                            Circle()
-                                .fill(index <= step ? color : themeManager.subtleFill(0.08))
-                                .frame(width: 18, height: 18)
-                            if index < step {
-                                Image(systemName: "checkmark")
-                                    .font(.system(size: 8, weight: .bold))
-                                    .foregroundStyle(.white)
-                            } else {
-                                Text("\(index + 1)")
-                                    .font(.system(size: 8, weight: .bold, design: .monospaced))
-                                    .foregroundStyle(index == step ? .white : .secondary)
-                            }
-                        }
+                    VStack(spacing: Spacing.xs) {
+                        stepMark(index: index)
                         Text(title)
-                            .font(.app(size: 7.5, weight: .semibold))
-                            .foregroundStyle(index <= step ? color : .secondary)
+                            .font(.system(size: AppType.micro, weight: index == step ? .medium : .regular))
+                            .foregroundStyle(index <= step ? themeManager.textSecondary : themeManager.textTertiary)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                     }
                     .frame(maxWidth: .infinity)
+
                     if index < steps.count - 1 {
                         Rectangle()
-                            .fill(index < step ? color.opacity(0.5) : themeManager.subtleFill(0.08))
+                            .fill(index < step ? accent.opacity(0.45) : themeManager.hairline(Hairline.opacity))
                             .frame(height: 1)
-                            .offset(y: -7)
+                            .offset(y: 7)
                     }
                 }
             }
@@ -56,19 +47,49 @@ struct SigningInstallCard: SwiftUI.View {
                 .scaleEffect(y: 0.75)
 
             Text(message)
-                .font(.app(size: 9.5))
+                .font(.app(size: AppType.caption))
                 .foregroundStyle(themeManager.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(12)
+        .padding(Spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(14), style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
                 .fill(themeManager.surfacePrimary)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: AppCorner.r(14), style: .continuous)
-                .strokeBorder(color.opacity(0.18), lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
+                .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
         )
+    }
+
+    @ViewBuilder
+    private func stepMark(index: Int) -> some SwiftUI.View {
+        if index == step {
+            ZStack {
+                Circle()
+                    .fill(color)
+                    .frame(width: 20, height: 20)
+                Image(systemName: "checkmark")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(.white)
+            }
+            .frame(height: 20)
+        } else if index < step {
+            Circle()
+                .fill(color.opacity(0.45))
+                .frame(width: 14, height: 14)
+                .overlay {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 7, weight: .semibold))
+                        .foregroundStyle(.white)
+                }
+                .frame(height: 20)
+        } else {
+            Circle()
+                .strokeBorder(themeManager.hairline(0.20), lineWidth: 1)
+                .frame(width: 14, height: 14)
+                .frame(height: 20)
+        }
     }
 
     private var steps: [String] {
@@ -118,8 +139,8 @@ struct SigningInstallCard: SwiftUI.View {
 
     private var icon: String {
         switch phase {
-        case .failed: return "exclamationmark.triangle.fill"
-        case .delivered: return "checkmark.seal.fill"
+        case .failed: return "exclamationmark.triangle"
+        case .delivered: return "checkmark.seal"
         default: return "iphone.arrow.down"
         }
     }

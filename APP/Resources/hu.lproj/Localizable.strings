@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Manuális telepítés elindítva";
 "install_manual_failed" = "❌ Manuális telepítés sikertelen: ";
 "retry_install" = "Telepítés újból";
-"view_source_code" = "👉 Forráskód megtekintése";
+"view_source_code" = "Forráskód megtekintése";
 "file_size_x" = "Fájl mérete: %@";
 "file_saved_to" = "Fájl mentve:";
 "preparing" = "Előkészítés...";

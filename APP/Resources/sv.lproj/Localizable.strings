@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Manuell installation har startats";
 "install_manual_failed" = "❌ Manuell installation misslyckades: ";
 "retry_install" = "Försök installera igen";
-"view_source_code" = "👉 Visa källkod";
+"view_source_code" = "Visa källkod";
 "file_size_x" = "Filstorlek: %@";
 "file_saved_to" = "Fil sparad i:";
 "preparing" = "Förbereder...";

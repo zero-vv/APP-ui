@@ -26,36 +26,37 @@ struct SigningHistoryCard: SwiftUI.View {
                     action: onOpen
                 )
             } else {
-                VStack(spacing: 6) {
+                VStack(spacing: Spacing.sm) {
                     ForEach(records.prefix(3)) { record in
                         Button(action: onOpen) {
-                            HStack(spacing: 8) {
-                                Image(systemName: "app.fill")
-                                    .font(.system(size: 11, weight: .semibold))
+                            HStack(spacing: Spacing.md) {
+                                Image(systemName: "app")
+                                    .font(.system(size: 14, weight: .medium))
                                     .foregroundStyle(accent)
-                                    .frame(width: 26, height: 26)
+                                    .frame(width: 32, height: 32)
                                     .background(
-                                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                        RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                                             .fill(accent.opacity(0.10))
                                     )
-                                VStack(alignment: .leading, spacing: 1) {
+                                VStack(alignment: .leading, spacing: Spacing.xxs) {
                                     Text(record.displayName)
-                                        .font(.app(size: 10.5, weight: .semibold))
+                                        .font(.app(size: AppType.body, weight: .medium))
+                                        .foregroundStyle(themeManager.textPrimary)
                                         .lineLimit(1)
                                     Text(record.bundleId.isEmpty ? record.outputName : record.bundleId)
-                                        .font(.system(size: 8, design: .monospaced))
-                                        .foregroundStyle(.secondary)
+                                        .font(.system(size: AppType.micro, design: .monospaced))
+                                        .foregroundStyle(themeManager.textSecondary)
                                         .lineLimit(1)
                                         .truncationMode(.middle)
                                 }
-                                Spacer(minLength: 4)
+                                Spacer(minLength: Spacing.sm)
                                 Text(record.date.formatted(date: .abbreviated, time: .shortened))
-                                    .font(.system(size: 8, design: .monospaced))
-                                    .foregroundStyle(.tertiary)
+                                    .font(.system(size: AppType.micro, design: .monospaced))
+                                    .foregroundStyle(themeManager.textTertiary)
                             }
-                            .padding(7)
+                            .padding(Spacing.sm)
                             .background(
-                                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                                     .fill(themeManager.subtleFill(0.03))
                             )
                         }
@@ -64,7 +65,7 @@ struct SigningHistoryCard: SwiftUI.View {
                     if records.count > 3 {
                         Button(action: onOpen) {
                             Text("sign_history_view_all".localized)
-                                .font(.app(size: 9.5, weight: .semibold))
+                                .font(.app(size: AppType.caption, weight: .medium))
                                 .foregroundStyle(accent)
                         }
                         .buttonStyle(.plain)

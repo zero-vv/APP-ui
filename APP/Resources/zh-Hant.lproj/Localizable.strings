@@ -288,7 +288,7 @@
 "install_manual_started" = "✅ 手動安裝已啟動";
 "install_manual_failed" = "❌ 手動安裝失敗: ";
 "retry_install" = "重試安裝";
-"view_source_code" = "👉看看源代碼";
+"view_source_code" = "看看源代碼";
 "file_size_x" = "檔案大小: %@";
 "file_saved_to" = "檔案已儲存到:";
 "preparing" = "準備中...";

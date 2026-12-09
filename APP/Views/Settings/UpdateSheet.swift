@@ -30,7 +30,7 @@ struct UpdateSheet: View {
         NavigationView {
             VStack(spacing: 0) {
                 ScrollView {
-                    VStack(spacing: 14) {
+                    VStack(spacing: Spacing.lg) {
                         headerCard
                         changelogCard
                     }
@@ -47,7 +47,7 @@ struct UpdateSheet: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("done".localized) { dismiss() }
-                        .font(.app(size: 14, weight: .semibold))
+                        .font(.app(size: AppType.callout, weight: .semibold))
                 }
             }
         }
@@ -65,61 +65,55 @@ struct UpdateSheet: View {
     }
 
     private var headerCard: some View {
-        GlassSurface(cornerRadius: AppCorner.r(18), blur: 18, saturation: 1.7, tintOpacity: 0.08) {
+        GlassSurface(cornerRadius: AppCorner.r(Radius.lg), blur: 18, saturation: 1.7, tintOpacity: 0.08) {
             HStack(spacing: 12) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(
-                            LinearGradient(
-                                colors: [accent, accent.opacity(0.55)],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.inner(Radius.lg, inset: Spacing.xs)), style: .continuous)
+                        .fill(accent)
                         .frame(width: 44, height: 44)
                     Image(systemName: "arrow.down.app.fill")
-                        .font(.system(size: 19, weight: .bold))
-                        .foregroundStyle(.white)
+                        .font(.system(size: AppType.title, weight: .semibold))
+                        .foregroundStyle(themeManager.onAccent)
                 }
 
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("v\(latest?.version ?? "-")")
-                        .font(.system(size: 22, weight: .bold, design: .rounded))
+                        .font(.system(size: AppType.headline, weight: .semibold, design: .rounded))
                     Text("update_current_version".localized(checker.currentVersion))
-                        .font(.app(size: 11))
+                        .font(.app(size: AppType.caption))
                         .foregroundStyle(themeManager.textSecondary)
                 }
 
                 Spacer(minLength: 4)
 
-                VStack(alignment: .trailing, spacing: 5) {
+                VStack(alignment: .trailing, spacing: Spacing.xs) {
                     Text(EnvironmentDetector.shared.environmentDescription)
-                        .font(.app(size: 10, weight: .semibold))
-                        .foregroundStyle(accent)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(Capsule().fill(accent.opacity(0.15)))
+                        .font(.app(size: AppType.micro, weight: .semibold))
+                        .foregroundStyle(themeManager.onAccent)
+                        .padding(.horizontal, Spacing.sm)
+                        .padding(.vertical, Spacing.xs)
+                        .background(Capsule().fill(accent))
                     if let asset {
                         Text(DownloadByteFormatter.file.string(fromByteCount: asset.size))
-                            .font(.system(size: 10, design: .monospaced))
+                            .font(.system(size: AppType.micro, design: .monospaced))
                             .foregroundStyle(themeManager.textSecondary)
                     }
                 }
             }
-            .padding(14)
+            .padding(Spacing.lg)
         }
     }
 
     private var changelogCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("update_changelog".localized)
-                .font(.app(size: 12, weight: .semibold))
+                .font(.app(size: AppType.footnote, weight: .semibold))
                 .foregroundStyle(themeManager.textSecondary)
 
             ForEach(displayedReleases) { release in
                 VStack(alignment: .leading, spacing: 8) {
                     Text("v\(release.version)")
-                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                        .font(.system(size: AppType.callout, weight: .semibold, design: .rounded))
 
                     if let text = changelogBody(release.body) {
                         Markdown(text)
@@ -127,7 +121,7 @@ struct UpdateSheet: View {
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
                         Text("update_no_notes".localized)
-                            .font(.app(size: 12))
+                            .font(.app(size: AppType.footnote))
                             .foregroundStyle(.tertiary)
                     }
                 }
@@ -140,34 +134,34 @@ struct UpdateSheet: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(18), style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
                 .fill(themeManager.subtleFill(0.05))
         )
     }
 
     private var actionBar: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: Spacing.md) {
             if downloader.isDownloading {
                 HStack {
                     Spacer()
                     UpdateProgressRing(progress: downloader.progressFraction, tint: accent)
                     Spacer()
                 }
-                .padding(.bottom, 2)
+                .padding(.bottom, Spacing.xxs)
             }
 
             Button(action: primaryAction) {
                 HStack(spacing: 8) {
                     Image(systemName: primaryIcon)
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.system(size: AppType.callout, weight: .semibold))
                     Text(primaryTitle)
-                        .font(.app(size: 15, weight: .semibold))
+                        .font(.app(size: AppType.callout, weight: .semibold))
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(themeManager.onAccent)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 13)
+                .padding(.vertical, Spacing.md)
                 .background(
-                    RoundedRectangle(cornerRadius: AppCorner.r(14), style: .continuous)
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.control), style: .continuous)
                         .fill(accent)
                 )
             }
@@ -175,14 +169,14 @@ struct UpdateSheet: View {
 
             if case .failed(let message) = downloader.phase {
                 Text("update_install_failed".localized(message))
-                    .font(.app(size: 11))
+                    .font(.app(size: AppType.caption))
                     .foregroundStyle(.red)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 Text(hintText)
-                    .font(.app(size: 10.5))
+                    .font(.app(size: AppType.micro))
                     .foregroundStyle(themeManager.textSecondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -192,13 +186,13 @@ struct UpdateSheet: View {
                 checker.openReleasesPage()
             } label: {
                 Text("update_view_github".localized)
-                    .font(.app(size: 12, weight: .medium))
+                    .font(.app(size: AppType.footnote, weight: .medium))
                     .foregroundStyle(themeManager.textSecondary)
             }
             .buttonStyle(.plain)
         }
         .padding(16)
-        .themedGlassCard(cornerRadius: 16)
+        .themedGlassCard(cornerRadius: AppCorner.r(Radius.lg))
     }
 
     private var primaryTitle: String {

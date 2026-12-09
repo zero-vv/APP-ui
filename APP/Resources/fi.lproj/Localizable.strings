@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Manuaalinen asennus käynnistetty";
 "install_manual_failed" = "❌ Manuaalinen asennus epäonnistui: ";
 "retry_install" = "Yritä asentaa uudelleen";
-"view_source_code" = "👉 Näytä lähdekoodi";
+"view_source_code" = "Näytä lähdekoodi";
 "file_size_x" = "Tiedoston koko: %@";
 "file_saved_to" = "Tiedosto tallennettu:";
 "preparing" = "Valmistellaan...";

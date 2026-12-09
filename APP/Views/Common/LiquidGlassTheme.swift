@@ -78,16 +78,14 @@ struct GlassBackdropLayer: View {
             ZStack {
                 depthWithLight(dark: dark)
 
-                cloud(themeManager.accentColor, diameter: size.width * 1.05, opacity: strength)
-                    .offset(x: -size.width * 0.34, y: -size.height * 0.20)
-
-                cloud(Color.cyan, diameter: size.width * 0.86, opacity: strength * 0.55)
-                    .offset(x: size.width * 0.40, y: size.height * 0.02)
+                // One tinted wash from the world, kept low so the chrome stays quiet.
+                cloud(themeManager.accentColor, diameter: size.width * 1.15, opacity: strength * 0.55)
+                    .offset(x: -size.width * 0.30, y: -size.height * 0.22)
 
                 cloud(dark ? Color(hex: "#1E5E86") : Color(hex: "#A8CBE2"),
-                      diameter: size.width * 0.78,
-                      opacity: strength * 0.48)
-                    .offset(x: size.width * 0.02, y: size.height * 0.55)
+                      diameter: size.width * 0.92,
+                      opacity: strength * 0.30)
+                    .offset(x: size.width * 0.16, y: size.height * 0.46)
 
                 bottomShade(dark: dark)
             }

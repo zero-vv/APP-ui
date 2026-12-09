@@ -37,12 +37,12 @@ struct GlassSkin {
                         fillTop: .white.opacity(0.075), fillBottom: .white.opacity(0.038),
                         tintAlpha: 0.08, sheen: 0.14, specular: 0.08, shade: 0.24,
                         rimTop: 0.34, rimMid: 0.05, rimBottom: 0.17, rimWidth: 0.8,
-                        shadowOpacity: 0.50, shadowRadius: 24, shadowY: 10, innerGlow: 0)
+                        shadowOpacity: 0.30, shadowRadius: 18, shadowY: 8, innerGlow: 0)
             : GlassSkin(blur: 22, saturation: 1.35, material: .systemThinMaterial,
                         fillTop: .white.opacity(0.56), fillBottom: .white.opacity(0.38),
                         tintAlpha: 0.22, sheen: 0.30, specular: 0.18, shade: 0.05,
                         rimTop: 0.80, rimMid: 0.10, rimBottom: 0.40, rimWidth: 0.8,
-                        shadowOpacity: 0.08, shadowRadius: 20, shadowY: 8, innerGlow: 0)
+                        shadowOpacity: 0.07, shadowRadius: 16, shadowY: 6, innerGlow: 0)
     }
 }
 
@@ -109,48 +109,48 @@ enum GlassStyle: String, CaseIterable, Identifiable {
                             fillTop: .white.opacity(0.105), fillBottom: .white.opacity(0.058),
                             tintAlpha: 0.16, sheen: 0.14, specular: 0.08, shade: 0.22,
                             rimTop: 0.30, rimMid: 0.05, rimBottom: 0.14, rimWidth: 0.7,
-                            shadowOpacity: 0.48, shadowRadius: 24, shadowY: 10, innerGlow: 0)
+                            shadowOpacity: 0.28, shadowRadius: 18, shadowY: 8, innerGlow: 0)
                 : GlassSkin(blur: 34, saturation: 1.20, material: .systemThickMaterial,
                             fillTop: .white.opacity(0.80), fillBottom: .white.opacity(0.62),
                             tintAlpha: 0.42, sheen: 0.30, specular: 0.16, shade: 0.05,
                             rimTop: 0.72, rimMid: 0.10, rimBottom: 0.34, rimWidth: 0.7,
-                            shadowOpacity: 0.07, shadowRadius: 20, shadowY: 8, innerGlow: 0)
+                            shadowOpacity: 0.06, shadowRadius: 16, shadowY: 6, innerGlow: 0)
         case .glossy:
             return dark
                 ? GlassSkin(blur: 20, saturation: 1.60, material: .systemMaterial,
                             fillTop: .white.opacity(0.078), fillBottom: .white.opacity(0.034),
                             tintAlpha: 0.10, sheen: 0.22, specular: 0.26, shade: 0.26,
                             rimTop: 0.42, rimMid: 0.06, rimBottom: 0.20, rimWidth: 0.9,
-                            shadowOpacity: 0.55, shadowRadius: 26, shadowY: 12, innerGlow: 0)
+                            shadowOpacity: 0.30, shadowRadius: 20, shadowY: 8, innerGlow: 0)
                 : GlassSkin(blur: 20, saturation: 1.70, material: .systemMaterial,
                             fillTop: .white.opacity(0.50), fillBottom: .white.opacity(0.30),
                             tintAlpha: 0.26, sheen: 0.46, specular: 0.60, shade: 0.04,
                             rimTop: 0.92, rimMid: 0.14, rimBottom: 0.46, rimWidth: 0.9,
-                            shadowOpacity: 0.12, shadowRadius: 24, shadowY: 10, innerGlow: 0)
+                            shadowOpacity: 0.09, shadowRadius: 18, shadowY: 8, innerGlow: 0)
         case .water:
             return dark
                 ? GlassSkin(blur: 24, saturation: 1.50, material: .systemThinMaterial,
                             fillTop: .white.opacity(0.070), fillBottom: .white.opacity(0.034),
                             tintAlpha: 0.10, sheen: 0.16, specular: 0.10, shade: 0.26,
                             rimTop: 0.34, rimMid: 0.05, rimBottom: 0.18, rimWidth: 0.8,
-                            shadowOpacity: 0.50, shadowRadius: 24, shadowY: 10, innerGlow: 0.45)
+                            shadowOpacity: 0.28, shadowRadius: 18, shadowY: 8, innerGlow: 0.45)
                 : GlassSkin(blur: 24, saturation: 1.50, material: .systemThinMaterial,
                             fillTop: .white.opacity(0.46), fillBottom: .white.opacity(0.28),
                             tintAlpha: 0.24, sheen: 0.30, specular: 0.12, shade: 0.05,
                             rimTop: 0.78, rimMid: 0.10, rimBottom: 0.36, rimWidth: 0.8,
-                            shadowOpacity: 0.09, shadowRadius: 22, shadowY: 9, innerGlow: 0.50)
+                            shadowOpacity: 0.07, shadowRadius: 16, shadowY: 6, innerGlow: 0.50)
         case .clear:
             return dark
                 ? GlassSkin(blur: 18, saturation: 1.40, material: .systemUltraThinMaterial,
                             fillTop: .white.opacity(0.062), fillBottom: Color(hex: "#0E2433").opacity(0.50),
                             tintAlpha: 0.03, sheen: 0.10, specular: 0.07, shade: 0.28,
                             rimTop: 0.44, rimMid: 0.05, rimBottom: 0.22, rimWidth: 0.9,
-                            shadowOpacity: 0.55, shadowRadius: 24, shadowY: 10, innerGlow: 0)
+                            shadowOpacity: 0.30, shadowRadius: 18, shadowY: 8, innerGlow: 0)
                 : GlassSkin(blur: 16, saturation: 1.35, material: .systemUltraThinMaterial,
                             fillTop: .white.opacity(0.28), fillBottom: Color(hex: "#B7D0E0").opacity(0.26),
                             tintAlpha: 0.03, sheen: 0.12, specular: 0.16, shade: 0.10,
                             rimTop: 0.95, rimMid: 0.12, rimBottom: 0.55, rimWidth: 0.9,
-                            shadowOpacity: 0.10, shadowRadius: 20, shadowY: 8, innerGlow: 0)
+                            shadowOpacity: 0.08, shadowRadius: 16, shadowY: 6, innerGlow: 0)
         }
     }
 
@@ -917,6 +917,12 @@ class ThemeManager: ObservableObject, @unchecked Sendable {
         accentColor.isLight ? Color(hex: "#0B1220") : Color.white
     }
 
+    /// Accent tuned for use as ink on the current surface, so a pale accent
+    /// never sits on a pale fill. Nudged toward the text colour, not a new hue.
+    var accentText: Color {
+        blended(accentColor, with: textPrimary, 0.22)
+    }
+
     private static var lastResolvedStyle: UIUserInterfaceStyle = .dark
 
     static func currentInterfaceStyle() -> UIUserInterfaceStyle {
@@ -1166,9 +1172,9 @@ struct ThemePreviewCard: View {
                         .frame(width: 130, height: 220)
                         .overlay(
                             RoundedRectangle(cornerRadius: AppCorner.r(28))
-                                .stroke(isSelected ? themeManager.accentColor : borderColor, lineWidth: isSelected ? 3 : 1.5)
+                                .stroke(isSelected ? themeManager.accentColor : borderColor, lineWidth: isSelected ? 2.5 : 1)
                         )
-                        .shadow(color: isSelected ? themeManager.accentColor.hdrGlow.opacity(0.35) : Color.black.opacity(0.15), radius: isSelected ? 16 : 8, x: 0, y: isSelected ? 8 : 4)
+                        .shadow(color: Color.black.opacity(0.12), radius: 10, x: 0, y: 4)
 
                     VStack(spacing: 0) {
                         statusBar
@@ -1468,9 +1474,9 @@ struct FloatingThemeOption: View {
                         .frame(width: cardSize.width, height: cardSize.height)
                         .overlay(
                             RoundedRectangle(cornerRadius: AppCorner.r(16))
-                                .stroke(isSelected ? ThemeManager.shared.accentColor : Color.clear, lineWidth: 4)
+                                .stroke(isSelected ? ThemeManager.shared.accentColor : Color.clear, lineWidth: 2.5)
                         )
-                        .shadow(color: isSelected ? ThemeManager.shared.accentColor.hdrGlow.opacity(0.4) : Color.black.opacity(0.15), radius: isSelected ? 12 : 6, x: 0, y: 4)
+                        .shadow(color: Color.black.opacity(0.12), radius: 10, x: 0, y: 4)
 
                     VStack(spacing: 8) {
                         HStack {

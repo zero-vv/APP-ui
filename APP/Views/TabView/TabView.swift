@@ -263,7 +263,7 @@ struct TabbarView: View {
                 }
             }
             .padding(.horizontal, 8)
-            .padding(.vertical, 10)
+            .padding(.vertical, 8)
             .frame(height: tabHeight)
             .modifier(SelectionFeedback(trigger: selectedTab))
             .liquidGlassSurface(cornerRadius: config.cornerRadius, live: true, interactive: true, showsRim: !themeManager.isDarkMode, flat: true)
@@ -292,8 +292,8 @@ struct TabbarView: View {
                     }
 
                     Image(systemName: "magnifyingglass")
-                        .font(.system(size: tabHeight * 0.42, weight: .semibold))
-                        .foregroundStyle(selectedTab == .search ? themeManager.onAccent : Color.primary.opacity(0.7))
+                        .font(.system(size: tabHeight * 0.42, weight: .medium))
+                        .foregroundStyle(selectedTab == .search ? themeManager.onAccent : themeManager.textTertiary)
                 }
                 .frame(width: tabHeight, height: tabHeight)
             }
@@ -313,14 +313,13 @@ struct TabbarView: View {
         }) {
             VStack(spacing: 4) {
                 Image(systemName: tab.icon)
-                    .font(.system(size: min(22, height * 0.42), weight: selectedTab == tab ? .semibold : .regular))
+                    .font(.system(size: min(22, height * 0.42), weight: selectedTab == tab ? .medium : .regular))
                     .modifier(TabIconBounce(isActive: selectedTab == tab))
-                    .foregroundStyle(selectedTab == tab ? themeManager.accentColor : .secondary.opacity(0.7))
+                    .foregroundStyle(selectedTab == tab ? themeManager.accentColor : themeManager.textTertiary)
 
                 Text(tab.title)
-                    .font(.app(size: min(11, height * 0.2), weight: selectedTab == tab ? .semibold : .regular))
-                    .foregroundStyle(selectedTab == tab ? themeManager.accentColor : .secondary.opacity(0.7))
-                    .offset(x: 1)
+                    .font(.app(size: min(11, height * 0.2), weight: selectedTab == tab ? .medium : .regular))
+                    .foregroundStyle(selectedTab == tab ? themeManager.accentColor : themeManager.textTertiary)
             }
             .contentShape(Rectangle())
             .frame(maxHeight: .infinity)

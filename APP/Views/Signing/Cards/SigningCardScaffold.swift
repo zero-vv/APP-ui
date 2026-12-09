@@ -26,31 +26,33 @@ struct SigningSectionCard<Content: SwiftUI.View>: SwiftUI.View {
     }
 
     var body: some SwiftUI.View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            HStack(spacing: Spacing.sm) {
                 Image(systemName: icon)
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(themeManager.textSecondary)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(themeManager.textTertiary)
+                    .frame(width: 16)
+
                 Text(title)
-                    .font(.app(size: 10.5, weight: .bold))
-                    .tracking(0.55)
-                    .textCase(.uppercase)
+                    .font(.app(size: AppType.footnote, weight: .medium))
                     .foregroundStyle(themeManager.textSecondary)
+                    .lineLimit(1)
+
                 if let count, count > 0 {
                     Text("\(count)")
-                        .font(.system(size: 8.5, weight: .bold, design: .monospaced))
-                        .foregroundStyle(themeManager.textSecondary)
-                        .padding(.horizontal, 5)
-                        .padding(.vertical, 1.5)
-                        .background(Capsule().fill(themeManager.subtleFill(0.06)))
+                        .font(.system(size: AppType.micro, design: .monospaced))
+                        .monospacedDigit()
+                        .foregroundStyle(themeManager.textTertiary)
                 }
+
                 Spacer()
+
                 if let action {
                     Button(action: action) {
                         Image(systemName: "plus")
-                            .font(.system(size: 10, weight: .bold))
+                            .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(accent)
-                            .frame(width: 24, height: 24)
+                            .frame(width: 28, height: 28)
                             .background(Circle().fill(accent.opacity(0.10)))
                     }
                     .buttonStyle(.plain)
@@ -58,19 +60,19 @@ struct SigningSectionCard<Content: SwiftUI.View>: SwiftUI.View {
             }
 
             Rectangle()
-                .fill(themeManager.subtleFill(0.06))
-                .frame(height: 0.5)
+                .fill(themeManager.hairline(Hairline.opacity))
+                .frame(height: Hairline.width)
 
             content()
         }
-        .padding(13)
+        .padding(Spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
                 .fill(themeManager.surfacePrimary)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous)
-                .strokeBorder(themeManager.subtleFill(0.06), lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
+                .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
         )
     }
 }
@@ -87,33 +89,34 @@ struct SigningEmptyRow: SwiftUI.View {
 
     var body: some SwiftUI.View {
         Button(action: action) {
-            HStack(spacing: 10) {
+            HStack(spacing: Spacing.md) {
                 Image(systemName: icon)
-                    .font(.system(size: 18, weight: .medium))
-                    .foregroundStyle(accent.opacity(0.8))
-                    .frame(width: 34, height: 34)
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundStyle(accent)
+                    .frame(width: 32, height: 32)
                     .background(
-                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                             .fill(accent.opacity(0.10))
                     )
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(title)
-                        .font(.app(size: 12, weight: .semibold))
+                        .font(.app(size: AppType.body, weight: .medium))
                         .foregroundStyle(themeManager.textPrimary)
                     Text(hint)
-                        .font(.app(size: 9))
+                        .font(.app(size: AppType.caption))
                         .foregroundStyle(themeManager.textSecondary)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 4)
+                Spacer(minLength: Spacing.sm)
                 Text(actionTitle)
-                    .font(.app(size: 10, weight: .semibold))
+                    .font(.app(size: AppType.caption, weight: .medium))
                     .foregroundStyle(accent)
+                    .lineLimit(1)
             }
-            .padding(10)
+            .padding(Spacing.md)
             .background(
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                     .fill(themeManager.subtleFill(colorScheme == .dark ? 0.05 : 0.03))
             )
         }
@@ -128,13 +131,14 @@ struct SigningMetaText: SwiftUI.View {
     var warning: Bool = false
 
     var body: some SwiftUI.View {
-        HStack(spacing: 3) {
+        HStack(spacing: Spacing.xs) {
             Text(title)
-                .font(.app(size: 8.5))
-                .foregroundStyle(themeManager.textSecondary)
+                .font(.app(size: AppType.micro))
+                .foregroundStyle(themeManager.textTertiary)
             Text(value)
-                .font(.system(size: 8.5, weight: .medium, design: .monospaced))
-                .foregroundStyle(warning ? .red : .secondary)
+                .font(.system(size: AppType.micro, weight: .medium, design: .monospaced))
+                .monospacedDigit()
+                .foregroundStyle(warning ? Color.red : themeManager.textSecondary)
                 .lineLimit(1)
         }
     }
@@ -148,18 +152,18 @@ struct SigningLabeledField: SwiftUI.View {
     let colorScheme: ColorScheme
 
     var body: some SwiftUI.View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(title)
-                .font(.app(size: 9, weight: .semibold))
+                .font(.app(size: AppType.caption, weight: .medium))
                 .foregroundStyle(themeManager.textSecondary)
             TextField(title, text: $text)
-                .font(.app(size: 12, design: mono ? .monospaced : .default))
+                .font(.app(size: AppType.body, design: mono ? .monospaced : .default))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .padding(.horizontal, 10)
-                .padding(.vertical, 8)
+                .padding(.horizontal, Spacing.md)
+                .padding(.vertical, Spacing.sm)
                 .background(
-                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
                         .fill(themeManager.subtleFill(colorScheme == .dark ? 0.06 : 0.04))
                 )
         }

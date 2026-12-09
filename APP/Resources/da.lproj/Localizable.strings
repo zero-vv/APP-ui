@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Manuel installation startet";
 "install_manual_failed" = "❌ Manuel installation mislykkedes: ";
 "retry_install" = "Prøv at installere igen";
-"view_source_code" = "👉 Se kildekode";
+"view_source_code" = "Se kildekode";
 "file_size_x" = "Filstørrelse: %@";
 "file_saved_to" = "Fil gemt i:";
 "preparing" = "Forbereder...";

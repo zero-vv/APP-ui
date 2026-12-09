@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ התקנה ידנית הופעלה";
 "install_manual_failed" = "❌ ההתקנה הידנית נכשלה: ";
 "retry_install" = "נסה שוב להתקין";
-"view_source_code" = "👉 צפה בקוד מקור";
+"view_source_code" = "צפה בקוד מקור";
 "file_size_x" = "גודל קובץ: %@";
 "file_saved_to" = "הקובץ נשמר ב:";
 "preparing" = "מכין...";

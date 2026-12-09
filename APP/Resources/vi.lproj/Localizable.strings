@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ Đã bắt đầu cài đặt thủ công";
 "install_manual_failed" = "❌ Cài đặt thủ công thất bại: ";
 "retry_install" = "Thử cài đặt lại";
-"view_source_code" = "👉 Xem mã nguồn";
+"view_source_code" = "Xem mã nguồn";
 "file_size_x" = "Kích thước tệp: %@";
 "file_saved_to" = "Đã lưu tệp vào:";
 "preparing" = "Đang chuẩn bị...";

@@ -45,7 +45,7 @@ struct DecryptConsoleView: SwiftUI.View {
     }
 
     var body: some SwiftUI.View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             header
             progressSection
             statsRow
@@ -53,65 +53,77 @@ struct DecryptConsoleView: SwiftUI.View {
             console
             footer
         }
-        .padding(12)
+        .padding(Spacing.lg)
         .background {
             cardBackground
-                .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous))
-                .shadow(color: accentColor.hdrGlow.opacity(outcome == .running ? 0.22 : 0.12), radius: 18, x: 0, y: 8)
+                .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous))
         }
         .overlay(
-            RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous)
-                .strokeBorder(
-                    LinearGradient(
-                        colors: [
-                            accentColor.opacity(0.45),
-                            accentColor.opacity(0.10),
-                            colorScheme == .dark ? Color.white.opacity(0.04) : Color.black.opacity(0.04)
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 1
-                )
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
+                .strokeBorder(consolePrimary.opacity(Hairline.opacity), lineWidth: Hairline.width)
         )
-        .contentShape(RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous))
         .onTapGesture { }
         .onAppear {
-            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) {
-                pulse = true
-            }
-            withAnimation(.linear(duration: 1.5).repeatForever(autoreverses: false)) {
-                sweep = 1.35
-            }
             if outcome == .running {
+                startLiveAnimations()
                 log.isExpanded = true
             }
+        }
+        .onChange(of: isRunning) { running in
+            if running {
+                startLiveAnimations()
+            } else {
+                stopLiveAnimations()
+            }
+        }
+    }
+
+    private var isRunning: Bool { outcome == .running }
+
+    /// Only things that are actually running may animate.
+    private func startLiveAnimations() {
+        withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: true)) {
+            pulse = true
+        }
+        withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: false)) {
+            sweep = 1.35
+        }
+    }
+
+    private func stopLiveAnimations() {
+        withAnimation(nil) {
+            pulse = false
+            sweep = -0.35
         }
     }
 
     private var header: some SwiftUI.View {
         HStack(alignment: .center, spacing: 10) {
             ZStack {
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .fill(LinearGradient(colors: [accentColor.hdrAccent, accentColor.opacity(0.55)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
+                    .fill(accentColor.opacity(0.16))
                     .frame(width: 36, height: 36)
-                    .shadow(color: accentColor.hdrGlow.opacity(0.45), radius: 6, x: 0, y: 2)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
+                            .strokeBorder(accentColor.opacity(0.22), lineWidth: Hairline.width)
+                    }
                 Image(systemName: outcome == .completed ? "checkmark.shield.fill" : "lock.open.fill")
-                    .font(.system(size: 16, weight: .bold))
+                    .font(.system(size: 16, weight: .medium))
                     .symbolSwapTransition()
-                    .foregroundStyle(.white)
+                    .foregroundStyle(accentColor)
                     .repeatingPulse(outcome == .running)
             }
 
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text("dc_console_title".localized)
-                        .font(.app(size: 13, weight: .bold))
-                        .foregroundStyle(.primary)
+                        .font(.app(size: AppType.body, weight: .semibold))
+                        .foregroundStyle(consolePrimary)
                     statusPill
                 }
                 Text("\(appName) · \(bundleIdentifier)")
-                    .font(.system(size: 8.5, design: .monospaced))
+                    .font(.system(size: AppType.micro, design: .monospaced))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
@@ -122,13 +134,14 @@ struct DecryptConsoleView: SwiftUI.View {
             VStack(alignment: .trailing, spacing: 1) {
                 Text(percentText)
                     .numericTextTransition(progress)
-                    .font(.system(size: 20, weight: .heavy, design: .monospaced))
-                    .foregroundStyle(LinearGradient(colors: [accentColor, .cyan], startPoint: .top, endPoint: .bottom))
+                    .font(.system(size: AppType.headline, weight: .semibold, design: .monospaced))
+                    .monospacedDigit()
+                    .foregroundStyle(consolePrimary)
                     .contentTransition(.numericText())
-                    .animation(.snappy, value: percentText)
+                    .animation(Motion.quick, value: percentText)
                 Text("\( "dc_stat_elapsed".localized ) \(elapsedText)")
-                    .font(.system(size: 8, design: .monospaced))
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: AppType.micro, design: .monospaced))
+                    .foregroundStyle(consolePrimary.opacity(0.45))
             }
         }
     }
@@ -138,14 +151,13 @@ struct DecryptConsoleView: SwiftUI.View {
             Circle()
                 .fill(statusColor)
                 .frame(width: 5, height: 5)
-                .shadow(color: statusColor.opacity(0.8), radius: 3)
                 .scaleEffect(pulse && outcome == .running ? 1.35 : 1)
             Text(statusText)
-                .font(.app(size: 8, weight: .semibold))
+                .font(.app(size: AppType.micro, weight: .medium))
                 .foregroundStyle(statusColor)
         }
         .padding(.horizontal, 6)
-        .padding(.vertical, 2.5)
+        .padding(.vertical, 2)
         .background(Capsule().fill(statusColor.opacity(0.12)))
         .overlay(Capsule().strokeBorder(statusColor.opacity(0.22), lineWidth: 0.5))
     }
@@ -158,83 +170,78 @@ struct DecryptConsoleView: SwiftUI.View {
                         .fill(Color.primary.opacity(colorScheme == .dark ? 0.09 : 0.06))
                     if log.total > 0 {
                         Capsule()
-                            .fill(LinearGradient(colors: [accentColor, accentColor.opacity(0.65), .cyan], startPoint: .leading, endPoint: .trailing))
+                            .fill(accentColor)
                             .frame(width: max(6, geometry.size.width * progress))
-                            .shadow(color: accentColor.hdrGlow.opacity(0.55), radius: 5)
-                            .animation(.easeOut(duration: 0.35), value: progress)
+                            .animation(Motion.base, value: progress)
                     } else if outcome == .running {
                         Capsule()
-                            .fill(LinearGradient(colors: [.clear, accentColor, .clear], startPoint: .leading, endPoint: .trailing))
+                            .fill(accentColor.opacity(0.55))
                             .frame(width: geometry.size.width * 0.3)
                             .offset(x: geometry.size.width * sweep - geometry.size.width * 0.3)
-                            .shadow(color: accentColor.hdrGlow.opacity(0.6), radius: 6)
                     }
                 }
             }
-            .frame(height: 7)
+            .frame(height: 6)
 
             HStack {
                 Text(progressCaption)
-                    .font(.system(size: 8.5, weight: .medium, design: .monospaced))
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: AppType.micro, weight: .medium, design: .monospaced))
+                    .foregroundStyle(consolePrimary.opacity(0.5))
                 Spacer()
                 Text(log.total > 0 ? log.summary : "")
-                    .font(.system(size: 8.5, design: .monospaced))
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: AppType.micro, design: .monospaced))
+                    .foregroundStyle(consolePrimary.opacity(0.45))
             }
         }
     }
 
     private var statsRow: some SwiftUI.View {
-        HStack(spacing: 5) {
-            statChip(icon: "checkmark.shield.fill", value: "\(log.decrypted)", title: "dc_stat_decrypted".localized, tint: .green)
-            statChip(icon: "doc.plaintext", value: "\(log.plain)", title: "dc_stat_plain".localized, tint: .cyan)
-            statChip(icon: "exclamationmark.triangle.fill", value: "\(log.failed)", title: "dc_status_failed".localized, tint: .orange)
-            statChip(icon: "square.stack.3d.up.fill", value: log.total > 0 ? "\(log.total)" : "—", title: "dc_stat_total".localized, tint: accentColor)
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+            Text("\(log.decrypted)")
+                .font(.system(size: AppType.headline, weight: .semibold, design: .monospaced))
+                .monospacedDigit()
+                .foregroundStyle(consolePrimary)
+                .contentTransition(.numericText())
+            Text("dc_stat_decrypted".localized)
+                .font(.app(size: AppType.caption))
+                .foregroundStyle(consolePrimary.opacity(0.5))
+                .lineLimit(1)
+
+            Spacer(minLength: Spacing.sm)
+
+            Text(statMeta)
+                .font(.system(size: AppType.micro, design: .monospaced))
+                .monospacedDigit()
+                .foregroundStyle(consolePrimary.opacity(0.45))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
     }
 
-    private func statChip(icon: String, value: String, title: String, tint: Color) -> some SwiftUI.View {
-        VStack(spacing: 2) {
-            HStack(spacing: 3) {
-                Image(systemName: icon)
-                    .font(.system(size: 8, weight: .bold))
-                    .foregroundStyle(tint)
-                Text(value)
-                    .font(.system(size: 13, weight: .bold, design: .monospaced))
-                    .foregroundStyle(.primary)
-                    .contentTransition(.numericText())
-            }
-            Text(title)
-                .font(.app(size: 7.5, weight: .medium))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 5)
-        .background(
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(Color.primary.opacity(colorScheme == .dark ? 0.06 : 0.045))
-        )
+    private var statMeta: String {
+        let plain = "dc_stat_plain".localized
+        let failed = "dc_status_failed".localized
+        let total = "dc_stat_total".localized
+        let totalValue = log.total > 0 ? "\(log.total)" : "—"
+        return "\(plain) \(log.plain) · \(failed) \(log.failed) · \(total) \(totalValue)"
     }
 
     private var phaseRail: some SwiftUI.View {
         ZStack(alignment: .top) {
             GeometryReader { geometry in
                 Rectangle()
-                    .fill(Color.primary.opacity(0.08))
+                    .fill(consolePrimary.opacity(0.10))
                     .frame(height: 1)
                     .padding(.horizontal, 24)
-                    .offset(y: 6)
+                    .offset(y: 7)
             }
             HStack(spacing: 0) {
                 ForEach(Array(phases.enumerated()), id: \.offset) { index, title in
                     VStack(spacing: 3) {
                         phaseCircle(index: index)
                         Text(title)
-                            .font(.system(size: 7.5, weight: .medium, design: .monospaced))
-                            .foregroundStyle(stepColor(index: index).opacity(index == phaseIndex ? 1 : 0.72))
+                            .font(.system(size: AppType.micro, weight: .medium, design: .monospaced))
+                            .foregroundStyle(stepColor(index: index).opacity(index == phaseIndex ? 1 : 0.7))
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                     }
@@ -242,7 +249,7 @@ struct DecryptConsoleView: SwiftUI.View {
                 }
             }
         }
-        .frame(height: 34)
+        .frame(height: 36)
     }
 
     private func phaseCircle(index: Int) -> some SwiftUI.View {
@@ -251,17 +258,17 @@ struct DecryptConsoleView: SwiftUI.View {
             switch state {
             case .done:
                 Circle()
-                    .fill(LinearGradient(colors: [.green, .green.opacity(0.7)], startPoint: .top, endPoint: .bottom))
-                    .frame(width: 15, height: 15)
+                    .fill(Color.green.opacity(0.85))
+                    .frame(width: 14, height: 14)
                 Image(systemName: "checkmark")
-                    .font(.system(size: 7, weight: .black))
+                    .font(.system(size: 8, weight: .semibold))
                     .foregroundStyle(.white)
             case .failed:
                 Circle()
-                    .fill(LinearGradient(colors: [.red, .red.opacity(0.7)], startPoint: .top, endPoint: .bottom))
-                    .frame(width: 15, height: 15)
+                    .fill(Color.red.opacity(0.85))
+                    .frame(width: 14, height: 14)
                 Image(systemName: "xmark")
-                    .font(.system(size: 7, weight: .black))
+                    .font(.system(size: 8, weight: .semibold))
                     .foregroundStyle(.white)
             case .current:
                 Circle()
@@ -271,8 +278,7 @@ struct DecryptConsoleView: SwiftUI.View {
                     .opacity(pulse ? 0.2 : 0.6)
                 Circle()
                     .fill(accentColor)
-                    .frame(width: 15, height: 15)
-                    .shadow(color: accentColor.hdrGlow.opacity(0.6), radius: 4)
+                    .frame(width: 14, height: 14)
                 Circle()
                     .fill(.white)
                     .frame(width: 5, height: 5)
@@ -293,23 +299,23 @@ struct DecryptConsoleView: SwiftUI.View {
                     Circle().fill(Color(red: 1.0, green: 0.74, blue: 0.18)).frame(width: 5, height: 5)
                     Circle().fill(Color(red: 0.16, green: 0.78, blue: 0.35)).frame(width: 5, height: 5)
                 }
-                Text("dc_console_log".localized.uppercased())
-                    .font(.system(size: 7.5, weight: .bold, design: .monospaced))
-                    .tracking(1.1)
+                Text("dc_console_log".localized)
+                    .font(.system(size: AppType.micro, weight: .medium, design: .monospaced))
                     .foregroundStyle(consolePrimary.opacity(0.45))
                 Spacer()
                 Text("\(log.lines.count)")
-                    .font(.system(size: 7.5, design: .monospaced))
+                    .font(.system(size: AppType.micro, design: .monospaced))
+                    .monospacedDigit()
                     .foregroundStyle(consolePrimary.opacity(0.35))
                 Button {
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+                    withAnimation(Motion.base) {
                         log.isExpanded.toggle()
                     }
                 } label: {
                     Image(systemName: log.isExpanded ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 8, weight: .bold))
+                        .font(.system(size: 9, weight: .medium))
                         .foregroundStyle(consolePrimary.opacity(0.55))
-                        .frame(width: 18, height: 18)
+                        .frame(width: 20, height: 20)
                         .background(Circle().fill(consolePrimary.opacity(0.06)))
                 }
                 .buttonStyle(.plain)
@@ -317,9 +323,9 @@ struct DecryptConsoleView: SwiftUI.View {
 
                 Button(action: onCollapse) {
                     Image(systemName: "rectangle.compress.vertical")
-                        .font(.system(size: 9, weight: .bold))
+                        .font(.system(size: 9, weight: .medium))
                         .foregroundStyle(consolePrimary.opacity(0.55))
-                        .frame(width: 18, height: 18)
+                        .frame(width: 20, height: 20)
                         .background(Circle().fill(consolePrimary.opacity(0.06)))
                 }
                 .buttonStyle(.plain)
@@ -339,7 +345,7 @@ struct DecryptConsoleView: SwiftUI.View {
                             LazyVStack(alignment: .leading, spacing: 3) {
                                 if log.lines.isEmpty {
                                     Text("dc_console_waiting".localized)
-                                        .font(.system(size: 9, design: .monospaced))
+                                        .font(.system(size: AppType.micro, design: .monospaced))
                                         .foregroundStyle(consolePrimary.opacity(0.4))
                                 } else {
                                     ForEach(Array(log.lines.suffix(400))) { line in
@@ -376,25 +382,26 @@ struct DecryptConsoleView: SwiftUI.View {
             }
         }
         .background(consoleBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(consolePrimary.opacity(0.08), lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.sm), style: .continuous)
+                .strokeBorder(consolePrimary.opacity(0.08), lineWidth: Hairline.width)
         )
     }
 
     private func logRow(_ line: DecryptLogLine) -> some SwiftUI.View {
         HStack(alignment: .top, spacing: 5) {
             Text(Self.logTimeFormatter.string(from: line.time))
-                .font(.system(size: 7.5, design: .monospaced))
-                .foregroundStyle(consolePrimary.opacity(0.3))
-                .frame(width: 52, alignment: .leading)
-            Text(logSymbol(for: line.level))
-                .font(.system(size: 8, weight: .bold, design: .monospaced))
-                .foregroundStyle(logColor(for: line.level))
-                .frame(width: 9)
-            Text(line.text)
                 .font(.system(size: 9, design: .monospaced))
+                .monospacedDigit()
+                .foregroundStyle(consolePrimary.opacity(0.32))
+                .frame(width: 56, alignment: .leading)
+            Text(logSymbol(for: line.level))
+                .font(.system(size: 9, weight: .semibold, design: .monospaced))
+                .foregroundStyle(logColor(for: line.level))
+                .frame(width: 10)
+            Text(line.text)
+                .font(.system(size: AppType.micro, design: .monospaced))
                 .foregroundStyle(logColor(for: line.level).opacity(0.95))
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
@@ -405,38 +412,34 @@ struct DecryptConsoleView: SwiftUI.View {
         HStack(spacing: 8) {
             if outcome == .running {
                 Button(action: onCancel) {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 6) {
                         Image(systemName: "stop.circle.fill")
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.system(size: 13, weight: .medium))
                         Text("dc_cancel".localized)
-                            .font(.app(size: 9.5, weight: .semibold))
+                            .font(.app(size: AppType.caption, weight: .medium))
                     }
-                    .foregroundStyle(Color.red)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 5)
-                    .background(Capsule().fill(Color.red.opacity(0.12)))
-                    .overlay(Capsule().strokeBorder(Color.red.opacity(0.25), lineWidth: 0.5))
+                    .foregroundStyle(Color.red.opacity(0.9))
+                    .padding(.vertical, 4)
                 }
                 .buttonStyle(.plain)
             } else if outcome == .completed, decryptedURL != nil {
                 Button(action: onShare) {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 6) {
                         Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.system(size: 13, weight: .medium))
                         Text("dc_share_decrypted".localized)
-                            .font(.app(size: 9.5, weight: .semibold))
+                            .font(.app(size: AppType.caption, weight: .semibold))
                     }
-                    .foregroundStyle(accentColor)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 5)
-                    .background(Capsule().fill(accentColor.opacity(0.12)))
-                    .overlay(Capsule().strokeBorder(accentColor.opacity(0.25), lineWidth: 0.5))
+                    .foregroundStyle(Color.white)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(accentColor))
                 }
                 .buttonStyle(.plain)
             }
             Spacer(minLength: 4)
             Text(footerText)
-                .font(.system(size: 8, design: .monospaced))
+                .font(.system(size: AppType.micro, design: .monospaced))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .truncationMode(.tail)
@@ -578,7 +581,7 @@ struct DecryptConsoleView: SwiftUI.View {
     private func logColor(for level: DecryptLogLevel) -> Color {
         switch level {
         case .phase:
-            return colorScheme == .dark ? .cyan : Color(red: 0.0, green: 0.42, blue: 0.52)
+            return accentColor
         case .info:
             return consolePrimary.opacity(0.82)
         case .detail:
@@ -599,27 +602,8 @@ struct DecryptConsoleView: SwiftUI.View {
     }
 
     private var cardBackground: some SwiftUI.View {
-        GlowBackground(
-            baseTop: colorScheme == .dark
-                ? Color(red: 0.085, green: 0.095, blue: 0.12)
-                : Color.white,
-            baseBottom: colorScheme == .dark
-                ? Color(red: 0.045, green: 0.05, blue: 0.07)
-                : Color(red: 0.965, green: 0.975, blue: 0.99),
-            blobs: [
-                GlowBlob(
-                    color: RGBAColor(UIColor(accentColor)).withAlpha(colorScheme == .dark ? 0.16 : 0.10),
-                    centerOffset: CGPoint(x: 130, y: -80),
-                    radius: 85,
-                    blurRadius: 55
-                ),
-                GlowBlob(
-                    color: RGBAColor(UIColor(Color.cyan)).withAlpha(colorScheme == .dark ? 0.08 : 0.05),
-                    centerOffset: CGPoint(x: -120, y: 120),
-                    radius: 70,
-                    blurRadius: 50
-                )
-            ]
-        )
+        (colorScheme == .dark
+            ? Color(red: 0.075, green: 0.082, blue: 0.098)
+            : Color(red: 0.976, green: 0.980, blue: 0.988))
     }
 }

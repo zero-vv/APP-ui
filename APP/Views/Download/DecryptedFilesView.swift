@@ -44,16 +44,18 @@ struct DecryptedFilesView: View {
         NavigationStack {
             List {
                 if items.isEmpty {
-                    VStack(spacing: 10) {
+                    VStack(spacing: Spacing.sm) {
                         Image(systemName: "shippingbox")
-                            .font(.system(size: 34))
-                            .foregroundStyle(.tertiary)
+                            .font(.system(size: 32, weight: .regular))
+                            .foregroundStyle(themeManager.textTertiary)
                         Text("decrypted_files_empty".localized)
-                            .font(.app(.subheadline))
+                            .font(.app(size: AppType.body))
                             .foregroundStyle(themeManager.textSecondary)
+                            .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 40)
+                    .padding(.vertical, 32)
+                    .padding(.horizontal, 32)
                     .listRowBackground(Color.clear)
                 } else {
                     Section {
@@ -71,7 +73,7 @@ struct DecryptedFilesView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("done".localized) { dismiss() }
-                        .font(.app(size: 15, weight: .semibold))
+                        .font(.app(size: AppType.callout, weight: .semibold))
                 }
             }
             .sheet(item: $shareItem) { item in
@@ -112,18 +114,18 @@ struct DecryptedFilesView: View {
     }
 
     private func row(_ item: DecryptedFileItem) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Spacing.md) {
             Image(systemName: item.isPartial ? "exclamationmark.triangle.fill" : "shippingbox.fill")
-                .font(.system(size: 15))
+                .font(.system(size: AppType.callout))
                 .foregroundStyle(item.isPartial ? .orange : themeManager.accentColor)
-                .frame(width: 22)
+                .frame(width: Spacing.xxl)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(item.displayName)
-                    .font(.app(.subheadline))
+                    .font(.app(size: AppType.callout))
                     .lineLimit(1)
                     .truncationMode(.middle)
-                HStack(spacing: 6) {
+                HStack(spacing: Spacing.sm) {
                     Text(item.sizeText)
                     Text("·")
                     Text(item.dateText)
@@ -133,7 +135,7 @@ struct DecryptedFilesView: View {
                             .foregroundStyle(.orange)
                     }
                 }
-                .font(.app(.caption))
+                .font(.app(size: AppType.footnote))
                 .foregroundStyle(themeManager.textSecondary)
             }
 
@@ -144,7 +146,7 @@ struct DecryptedFilesView: View {
                 shareItem = ShareFile(url: item.url)
             } label: {
                 Image(systemName: "square.and.arrow.up")
-                    .font(.system(size: 15, weight: .medium))
+                    .font(.system(size: AppType.callout, weight: .medium))
                     .foregroundStyle(themeManager.accentColor)
             }
             .buttonStyle(.plain)

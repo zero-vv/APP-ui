@@ -32,12 +32,11 @@ struct AppSearchResultCardView: View {
 
     var body: some View {
         Button(action: onTap) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
                 topSection
                 screenshotsSection
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(Spacing.lg)
             .background(Color.clear)
         }
         .buttonStyle(PlainButtonStyle())
@@ -45,7 +44,7 @@ struct AppSearchResultCardView: View {
     }
 
     private var topSection: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Spacing.md) {
             appIconView
             appInfoView
             getButtonView
@@ -59,12 +58,12 @@ struct AppSearchResultCardView: View {
                     url: url,
                     pointSize: CGSize(width: 64, height: 64),
                     contentMode: .fill,
-                    cornerRadius: AppCorner.r(14),
+                    cornerRadius: AppCorner.r(Radius.md),
                     showsBorder: true
                 )
                 .frame(width: 64, height: 64)
             } else {
-                RoundedRectangle(cornerRadius: AppCorner.r(14))
+                RoundedRectangle(cornerRadius: AppCorner.r(Radius.md))
                     .fill(themeManager.fillTertiary)
                     .overlay(
                         Image(systemName: "app.fill")
@@ -77,43 +76,43 @@ struct AppSearchResultCardView: View {
     }
 
     private var appInfoView: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             if let genre = app.primaryGenreName {
-                Text(genre.uppercased())
-                    .font(.app(size: 11, weight: .medium))
+                Text(genre)
+                    .font(.app(size: AppType.caption, weight: .medium))
                     .foregroundColor(themeManager.textSecondary)
                     .lineLimit(1)
             } else {
                 Text(" ")
-                    .font(.app(size: 11, weight: .medium))
+                    .font(.app(size: AppType.caption, weight: .medium))
                     .foregroundColor(.clear)
             }
 
             Text(app.name)
-                .font(.app(size: 17, weight: .semibold))
+                .font(.app(size: AppType.title, weight: .semibold))
                 .foregroundColor(themeManager.textPrimary)
                 .lineLimit(1)
 
             if let developer = app.artistName {
                 Text(developer)
-                    .font(.app(size: 15))
+                    .font(.app(size: AppType.callout))
                     .foregroundColor(themeManager.textSecondary)
                     .lineLimit(1)
             } else {
                 Text(" ")
-                    .font(.app(size: 15))
+                    .font(.app(size: AppType.callout))
                     .foregroundColor(.clear)
             }
 
             if hasRating, let rating = app.averageUserRating {
                 ratingView(rating: rating)
             } else {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xs) {
                     Image(systemName: "star")
-                        .font(.system(size: 12, weight: .semibold))
+                        .font(.system(size: 12, weight: .medium))
                         .foregroundColor(.clear)
                     Text("0.0")
-                        .font(.app(size: 12))
+                        .font(.app(size: AppType.footnote))
                         .foregroundColor(.clear)
                 }
             }
@@ -122,23 +121,23 @@ struct AppSearchResultCardView: View {
     }
 
     private func ratingView(rating: Double) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xs) {
             StarRatingView(rating: rating, size: 12)
 
             Text(ratingText)
-                .font(.app(size: 12))
+                .font(.app(size: AppType.footnote))
                 .foregroundColor(themeManager.textSecondary)
                 .lineLimit(1)
                 .fixedSize()
 
             Text("·")
-                .font(.app(size: 12))
-                .foregroundColor(.secondary.opacity(0.6))
+                .font(.app(size: AppType.footnote))
+                .foregroundColor(themeManager.textTertiary)
                 .lineLimit(1)
                 .fixedSize()
 
             Text(ratingCountText)
-                .font(.app(size: 12))
+                .font(.app(size: AppType.footnote))
                 .foregroundColor(themeManager.textSecondary)
                 .lineLimit(1)
                 .fixedSize()
@@ -146,16 +145,16 @@ struct AppSearchResultCardView: View {
     }
 
     private var getButtonView: some View {
-        VStack(spacing: 2) {
+        VStack(spacing: Spacing.xxs) {
             if onHistory != nil || onGetAction != nil {
-                HStack(spacing: 6) {
+                HStack(spacing: Spacing.sm) {
                     if let onHistory {
                         Button(action: onHistory) {
                             Image(systemName: "clock.arrow.circlepath")
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(themeManager.accentColor)
+                                .font(.system(size: 15, weight: .medium))
+                                .foregroundStyle(themeManager.textSecondary)
                                 .frame(width: 34, height: 32)
-                                .background(Capsule().fill(themeManager.accentColor.opacity(0.1)))
+                                .background(Capsule().fill(themeManager.fillTertiary))
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("testflight_history_builds".localized)
@@ -187,12 +186,12 @@ struct AppSearchResultCardView: View {
     }
 
     private func licenseHintText(isOwned: Bool) -> some View {
-        HStack(spacing: 3) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: isOwned ? "checkmark.circle.fill" : "arrow.down.circle")
-                .font(.system(size: 10))
-                .foregroundColor(isOwned ? .green : .secondary)
+                .font(.system(size: 12))
+                .foregroundColor(isOwned ? themeManager.accentColor : themeManager.textTertiary)
             Text(isOwned ? "status_owned".localized : "status_not_owned".localized)
-                .font(.app(size: 10, weight: .medium))
+                .font(.app(size: AppType.micro, weight: .medium))
                 .foregroundColor(themeManager.textSecondary)
         }
     }
@@ -202,7 +201,7 @@ struct AppSearchResultCardView: View {
         let screenshots = app.screenshotUrls ?? app.ipadScreenshotUrls ?? []
         if !screenshots.isEmpty {
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: 8) {
+                LazyHStack(spacing: Spacing.sm) {
                     ForEach(Array(screenshots.enumerated()), id: \.offset) { _, screenshotURL in
                         if let url = URL(string: screenshotURL) {
                             ArtworkView(
@@ -210,7 +209,7 @@ struct AppSearchResultCardView: View {
                                 pointSize: CGSize(width: screenshotWidth, height: screenshotHeight),
                                 placeholderColor: .clear,
                                 contentMode: .fit,
-                                cornerRadius: 12,
+                                cornerRadius: AppCorner.r(Radius.md),
                                 showsBorder: true,
                                 loadingAnimation: false
                             )
@@ -222,7 +221,6 @@ struct AppSearchResultCardView: View {
                         }
                     }
                 }
-                .padding(.horizontal, 0)
             }
         }
     }
@@ -232,7 +230,7 @@ struct AppSearchResultCardView: View {
     }
 
     private var screenshotHeight: CGFloat {
-        250
+        220
     }
 
     private var buttonTitle: String {

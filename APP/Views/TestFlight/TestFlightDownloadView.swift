@@ -41,7 +41,7 @@ struct TestFlightDownloadView: View {
     private var tfAppsFloatingButton: some View {
         Button {
             SoundEffects.play(.tap)
-            withAnimation(.spring(response: 0.38, dampingFraction: 0.78)) {
+            withAnimation(Motion.base) {
                 showTFAppsWeb = true
             }
         } label: {
@@ -52,7 +52,7 @@ struct TestFlightDownloadView: View {
                 .shadow(color: Color.black.opacity(0.28), radius: 10, y: 4)
         }
         .buttonStyle(.plain)
-        .padding(.trailing, 18)
+        .padding(.trailing, Spacing.lg)
         .padding(.bottom, 88)
     }
 
@@ -79,11 +79,11 @@ struct TestFlightDownloadView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 100, height: 100)
-                            .cornerRadius(12)
+                            .cornerRadius(AppCorner.r(Radius.lg))
                             .shadow(color: Color.black.opacity(0.1), radius: 10, x: 0, y: 5)
 
                         Text("TestFlight")
-                            .font(.app(size: 34, weight: .bold))
+                            .font(.app(size: AppType.headline, weight: .semibold))
                             .foregroundColor(themeManager.textPrimary)
                     }
                     .padding(.top, 24)
@@ -91,7 +91,7 @@ struct TestFlightDownloadView: View {
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text("testflight_email".localized)
-                            .font(.app(.headline))
+                            .font(.app(size: AppType.callout, weight: .semibold))
                             .foregroundColor(themeManager.textPrimary)
                         AppleLoginTextField(
                             text: $appleID,
@@ -112,7 +112,7 @@ struct TestFlightDownloadView: View {
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text("testflight_password".localized)
-                            .font(.app(.headline))
+                            .font(.app(size: AppType.callout, weight: .semibold))
                             .foregroundColor(themeManager.textPrimary)
                         ZStack(alignment: .trailing) {
                             AppleLoginTextField(
@@ -139,7 +139,7 @@ struct TestFlightDownloadView: View {
 
                             Button(action: { showPassword.toggle() }) {
                                 Image(systemName: showPassword ? "eye.slash.fill" : "eye.fill")
-                                    .font(.system(size: 17, weight: .medium))
+                                    .font(.system(size: AppType.title, weight: .medium))
                                     .foregroundColor(themeManager.textSecondary)
                                     .frame(width: 44, height: 52)
                                     .contentShape(Rectangle())
@@ -155,7 +155,7 @@ struct TestFlightDownloadView: View {
                     if manager.requiresCode {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("two_factor_code".localized)
-                                .font(.app(.headline))
+                                .font(.app(size: AppType.callout, weight: .semibold))
                                 .foregroundColor(themeManager.textPrimary)
                             AppleLoginTextField(
                                 text: $code,
@@ -176,7 +176,7 @@ struct TestFlightDownloadView: View {
                             )
                             .frame(height: 52)
                             Text("check_trusted_device".localized)
-                                .font(.app(.caption))
+                                .font(.app(size: AppType.footnote))
                                 .foregroundColor(themeManager.textSecondary)
                         }
                         .padding(.horizontal, 24)
@@ -188,24 +188,17 @@ struct TestFlightDownloadView: View {
                         HStack(spacing: 12) {
                             if manager.isLoggingIn {
                                 ProgressView()
-                                    .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                                    .progressViewStyle(CircularProgressViewStyle(tint: themeManager.onAccent))
                                     .scaleEffect(0.8)
                             }
                             Text(manager.isLoggingIn ? "testflight_logging_in".localized : "testflight_login".localized)
-                                .font(.app(size: 17, weight: .semibold))
+                                .font(.app(size: AppType.title, weight: .semibold))
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
-                        .background(
-                            LinearGradient(
-                                colors: [themeManager.accentColor, themeManager.accentColor.opacity(0.8)],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                        .foregroundColor(.white)
-                        .cornerRadius(16)
-                        .shadow(color: themeManager.accentColor.hdrGlow.opacity(0.3), radius: 8, x: 0, y: 4)
+                        .background(themeManager.accentColor)
+                        .foregroundColor(themeManager.onAccent)
+                        .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous))
                     }
                     .padding(.horizontal, 24)
                     .padding(.bottom, 32)
@@ -213,14 +206,14 @@ struct TestFlightDownloadView: View {
 
                     if manager.isLoggingIn {
                         Text("testflight_logging_in".localized)
-                            .font(.app(size: 12, weight: .medium))
+                            .font(.app(size: AppType.footnote, weight: .medium))
                             .foregroundStyle(themeManager.textSecondary)
                             .padding(.top, -20)
                             .padding(.bottom, 20)
                     } else if let error = manager.error,
                               !error.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                         Text(error)
-                            .font(.app(size: 11))
+                            .font(.app(size: AppType.caption))
                             .foregroundStyle(.red)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 24)
@@ -239,9 +232,9 @@ struct TestFlightDownloadView: View {
             } label: {
                 HStack(spacing: 4) {
                     Image(systemName: "chevron.left")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.system(size: AppType.body, weight: .semibold))
                     Text("back".localized)
-                        .font(.app(size: 14, weight: .medium))
+                        .font(.app(size: AppType.body, weight: .medium))
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
@@ -378,11 +371,11 @@ struct TestFlightDownloadView: View {
             } label: {
                 HStack(spacing: 4) {
                     Text(manager.accountEmail ?? "TestFlight")
-                        .font(.app(size: 13, weight: .semibold))
+                        .font(.app(size: AppType.body, weight: .semibold))
                         .foregroundStyle(themeManager.textSecondary)
                         .lineLimit(1)
                     Image(systemName: "chevron.down")
-                        .font(.system(size: 9, weight: .semibold))
+                        .font(.system(size: AppType.micro, weight: .semibold))
                         .foregroundStyle(themeManager.textSecondary)
                 }
             }
@@ -393,47 +386,47 @@ struct TestFlightDownloadView: View {
                 HStack(spacing: 4) {
                     if manager.preferredRegion.isEmpty {
                         Image(systemName: "globe")
-                            .font(.system(size: 10, weight: .semibold))
+                            .font(.system(size: AppType.micro, weight: .semibold))
                         Text("testflight_region_auto".localized)
-                            .font(.app(size: 11, weight: .semibold))
+                            .font(.app(size: AppType.caption, weight: .semibold))
                             .lineLimit(1)
                     } else {
                         Text(CountryHelpers.flag(country: manager.preferredRegion))
-                            .font(.app(size: 11))
+                            .font(.app(size: AppType.caption))
                         Text(RegionNames.localizedName(for: manager.preferredRegion))
-                            .font(.app(size: 11, weight: .semibold))
+                            .font(.app(size: AppType.caption, weight: .semibold))
                             .lineLimit(1)
                     }
                     Image(systemName: "chevron.down")
-                        .font(.system(size: 8, weight: .semibold))
+                        .font(.system(size: AppType.micro, weight: .semibold))
                 }
-                .foregroundStyle(themeManager.accentColor)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
+                .foregroundStyle(themeManager.onAccent)
+                .padding(.horizontal, Spacing.sm)
+                .padding(.vertical, Spacing.xs)
                 .background(
-                    Capsule().fill(themeManager.accentColor.opacity(0.12))
+                    Capsule().fill(themeManager.accentColor)
                 )
             }
             .buttonStyle(.plain)
             Spacer(minLength: 8)
             Text(String(format: "testflight_catalog_count".localized, manager.apps.count))
-                .font(.app(size: 11, weight: .medium))
+                .font(.app(size: AppType.caption, weight: .medium))
                 .foregroundStyle(themeManager.textSecondary)
         }
         .padding(.horizontal, 16)
-        .padding(.top, 10)
-        .padding(.bottom, 6)
+        .padding(.top, Spacing.sm)
+        .padding(.bottom, Spacing.sm)
     }
 
     private func downloadingCard(_ bundle: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(bundle)
-                    .font(.system(size: 11, design: .monospaced))
+                    .font(.system(size: AppType.caption, design: .monospaced))
                     .lineLimit(1)
                 Spacer(minLength: 8)
                 Text("\(Int(manager.downloadProgress * 100))%")
-                    .font(.app(size: 11, weight: .semibold))
+                    .font(.app(size: AppType.caption, weight: .semibold))
             }
             if let task = UnifiedDownloadManager.shared.downloadRequests.first(where: {
                 $0.bundleIdentifier == bundle && $0.isTestFlight
@@ -449,43 +442,48 @@ struct TestFlightDownloadView: View {
                 ProgressView(value: manager.downloadProgress)
             }
             Text("testflight_downloading".localized)
-                .font(.app(size: 10))
+                .font(.app(size: AppType.micro))
                 .foregroundStyle(themeManager.textSecondary)
         }
-        .padding(14)
+        .padding(Spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous)
-                .fill(themeManager.backgroundSecondary)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
+                .fill(themeManager.surfacePrimary)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
+                .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
         )
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
     }
 
     private var emptyCatalog: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: Spacing.sm) {
             Image(systemName: "paperplane")
-                .font(.system(size: 34, weight: .light))
-                .foregroundStyle(themeManager.textSecondary)
+                .font(.system(size: 32, weight: .regular))
+                .foregroundStyle(themeManager.textTertiary)
             Text("testflight_no_apps".localized)
-                .font(.app(size: 13))
+                .font(.app(size: AppType.body))
                 .foregroundStyle(themeManager.textSecondary)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 44)
+        .padding(.vertical, 32)
+        .padding(.horizontal, 32)
     }
 
     private var catalogActions: some View {
         Group {
             if let url = manager.lastOutput {
-                HStack(spacing: 10) {
+                HStack(spacing: Spacing.md) {
                     Image(systemName: "checkmark.circle.fill")
                         .foregroundStyle(.green)
                     Text(url.lastPathComponent)
-                        .font(.system(size: 11, design: .monospaced))
+                        .font(.system(size: AppType.caption, design: .monospaced))
                         .lineLimit(1)
                         .truncationMode(.middle)
-                    Spacer(minLength: 6)
+                    Spacer(minLength: Spacing.sm)
                     ShareLink(item: url) {
                         Image(systemName: "square.and.arrow.up")
                     }
@@ -493,10 +491,14 @@ struct TestFlightDownloadView: View {
                         SoundEffects.play(.swoosh)
                     })
                 }
-                .padding(14)
+                .padding(Spacing.lg)
                 .background(
-                    RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous)
-                        .fill(themeManager.backgroundSecondary)
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
+                        .fill(themeManager.surfacePrimary)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
+                        .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
                 )
                 .padding(.horizontal, 16)
                 .padding(.top, 20)
@@ -637,54 +639,54 @@ private struct TestFlightBuildsSheet: View {
     }
 
     private var appHeader: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: Spacing.lg) {
             AsyncImage(url: app.iconURL) { phase in
                 if case .success(let image) = phase {
                     image.resizable().scaledToFill()
                 } else {
-                    RoundedRectangle(cornerRadius: AppCorner.r(14))
-                        .fill(themeManager.accentColor.opacity(0.12))
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.md))
+                        .fill(themeManager.subtleFill(0.08))
                         .overlay(
                             Image(systemName: "paperplane.fill")
-                                .font(.system(size: 22, weight: .semibold))
+                                .font(.system(size: AppType.headline, weight: .semibold))
                                 .foregroundStyle(themeManager.accentColor)
                         )
                 }
             }
             .frame(width: 58, height: 58)
-            .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(14), style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous))
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(app.name)
-                    .font(.app(size: 18, weight: .semibold))
+                    .font(.app(size: AppType.title, weight: .semibold))
                     .lineLimit(1)
                 if let developer = app.developerName, !developer.isEmpty {
                     Text(developer)
-                        .font(.app(size: 11))
+                        .font(.app(size: AppType.caption))
                         .foregroundStyle(themeManager.textSecondary)
                         .lineLimit(1)
                 }
                 Text(app.bundle.isEmpty ? (app.appID ?? "") : app.bundle)
-                    .font(.system(size: 10, design: .monospaced))
+                    .font(.system(size: AppType.micro, design: .monospaced))
                     .foregroundStyle(themeManager.textSecondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
 
-            Spacer(minLength: 6)
+            Spacer(minLength: Spacing.sm)
 
-            VStack(alignment: .trailing, spacing: 1) {
+            VStack(alignment: .trailing, spacing: Spacing.xxs) {
                 Text("\(manager.builds.count)")
-                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .font(.system(size: AppType.headline, weight: .semibold, design: .rounded))
                     .foregroundStyle(themeManager.accentColor)
                 Text("testflight_builds_unit".localized)
-                    .font(.app(size: 10, weight: .medium))
+                    .font(.app(size: AppType.micro, weight: .medium))
                     .foregroundStyle(themeManager.textSecondary)
             }
         }
         .padding(16)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(18), style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
                 .fill(themeManager.surfacePrimary)
         )
     }
@@ -692,20 +694,20 @@ private struct TestFlightBuildsSheet: View {
     private var historyHint: some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "info.circle")
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: AppType.footnote, weight: .semibold))
                 .foregroundStyle(.red)
-                .padding(.top, 1)
+                .padding(.top, Spacing.xxs)
 
             Text("testflight_history_limit".localized)
-                .font(.app(size: 11))
+                .font(.app(size: AppType.caption))
                 .foregroundStyle(.red)
                 .fixedSize(horizontal: false, vertical: true)
 
             Spacer(minLength: 0)
         }
-        .padding(12)
+        .padding(Spacing.md)
         .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
                 .fill(themeManager.surfacePrimary.opacity(0.55))
         )
     }
@@ -713,28 +715,29 @@ private struct TestFlightBuildsSheet: View {
     @ViewBuilder
     private var content: some View {
         if manager.isLoadingBuilds && manager.builds.isEmpty {
-            HStack(spacing: 10) {
+            HStack(spacing: Spacing.md) {
                 ProgressView()
                 Text("testflight_history_loading".localized)
-                    .font(.app(size: 13))
+                    .font(.app(size: AppType.body))
                     .foregroundStyle(themeManager.textSecondary)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 40)
+            .padding(.vertical, 32)
         } else if manager.builds.isEmpty {
-            VStack(spacing: 10) {
+            VStack(spacing: Spacing.sm) {
                 Image(systemName: "clock.arrow.circlepath")
-                    .font(.system(size: 40, weight: .light))
-                    .foregroundStyle(themeManager.textSecondary)
+                    .font(.system(size: 32, weight: .regular))
+                    .foregroundStyle(themeManager.textTertiary)
                 Text(manager.buildError ?? "testflight_no_builds".localized)
-                    .font(.app(size: 13))
+                    .font(.app(size: AppType.body))
                     .foregroundStyle(themeManager.textSecondary)
                     .multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 44)
+            .padding(.vertical, 32)
+            .padding(.horizontal, 32)
         } else {
-            VStack(spacing: 10) {
+            VStack(spacing: Spacing.md) {
                 ForEach(manager.builds) { build in
                     buildCard(build)
                 }
@@ -743,37 +746,37 @@ private struct TestFlightBuildsSheet: View {
     }
 
     private func buildCard(_ build: TFBuild) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(build.versionSummary)
-                    .font(.app(size: 18, weight: .bold))
+                    .font(.app(size: AppType.title, weight: .semibold))
                     .lineLimit(1)
 
                 if build.isExpired {
                     Text("testflight_expired".localized)
-                        .font(.app(size: 9, weight: .semibold))
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
+                        .font(.app(size: AppType.micro, weight: .semibold))
+                        .padding(.horizontal, Spacing.sm)
+                        .padding(.vertical, Spacing.xxs)
                         .background(Capsule().fill(Color.secondary.opacity(0.14)))
                         .foregroundStyle(themeManager.textSecondary)
                 } else if let days = build.daysRemaining {
                     Text(days <= 0 ? "tf_expires_today".localized : String(format: "tf_expires_days_fmt".localized, days))
-                        .font(.app(size: 9, weight: .semibold))
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
+                        .font(.app(size: AppType.micro, weight: .semibold))
+                        .padding(.horizontal, Spacing.sm)
+                        .padding(.vertical, Spacing.xxs)
                         .background(Capsule().fill((days <= 7 ? Color.orange : Color.green).opacity(0.14)))
                         .foregroundStyle(days <= 7 ? Color.orange : Color.green)
                 }
                 if downloadedBuildIDs.contains(build.id) {
                     Text("tf_downloaded".localized)
-                        .font(.app(size: 9, weight: .semibold))
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Capsule().fill(themeManager.accentColor.opacity(0.14)))
-                        .foregroundStyle(themeManager.accentColor)
+                        .font(.app(size: AppType.micro, weight: .semibold))
+                        .padding(.horizontal, Spacing.sm)
+                        .padding(.vertical, Spacing.xxs)
+                        .background(Capsule().fill(themeManager.fillSecondary))
+                        .foregroundStyle(themeManager.textSecondary)
                 }
 
-                Spacer(minLength: 6)
+                Spacer(minLength: Spacing.sm)
 
                 if manager.downloadingBuildID == build.id {
                     ProgressView()
@@ -785,7 +788,7 @@ private struct TestFlightBuildsSheet: View {
                         onDownloadStarted?()
                     } label: {
                         Label("testflight_download".localized, systemImage: "arrow.down.circle.fill")
-                            .font(.app(size: 11, weight: .semibold))
+                            .font(.app(size: AppType.caption, weight: .semibold))
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(themeManager.accentColor)
@@ -794,11 +797,11 @@ private struct TestFlightBuildsSheet: View {
                 }
             }
 
-            HStack(spacing: 6) {
+            HStack(spacing: Spacing.sm) {
                 Label("Build \(build.id)", systemImage: "hammer.fill")
                 if !build.platform.isEmpty {
                     Text("·")
-                    Text(build.platform.uppercased())
+                    Text(build.platform)
                 }
                 if let date = build.releaseDate {
                     Text("·")
@@ -809,27 +812,27 @@ private struct TestFlightBuildsSheet: View {
                     Text(ByteCountFormatter.string(fromByteCount: size, countStyle: .file))
                 }
             }
-            .font(.system(size: 10, weight: .medium, design: .monospaced))
+            .font(.system(size: AppType.micro, weight: .medium, design: .monospaced))
             .foregroundStyle(themeManager.textSecondary)
             .lineLimit(1)
 
             if let notes = build.whatsNew, !notes.isEmpty {
                 Divider().overlay(themeManager.borderSecondary)
                 Text(notes)
-                    .font(.app(size: 12))
+                    .font(.app(size: AppType.footnote))
                     .foregroundStyle(themeManager.textSecondary)
                     .lineLimit(5)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(16)
+        .padding(Spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
                 .fill(themeManager.surfacePrimary)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous)
-                .strokeBorder(themeManager.subtleFill(0.05), lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.lg), style: .continuous)
+                .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
         )
     }
 }
@@ -864,7 +867,7 @@ private struct TestFlightRegionSheet: View {
                         manager.setPreferredRegion("")
                         dismiss()
                     } label: {
-                        HStack(spacing: 10) {
+                        HStack(spacing: Spacing.md) {
                             Image(systemName: "globe")
                                 .foregroundStyle(themeManager.accentColor)
                             Text("testflight_region_auto".localized)
@@ -886,13 +889,13 @@ private struct TestFlightRegionSheet: View {
                             manager.setPreferredRegion(code)
                             dismiss()
                         } label: {
-                            HStack(spacing: 10) {
+                            HStack(spacing: Spacing.md) {
                                 Text(CountryHelpers.flag(country: code))
                                 Text(CountryHelpers.countryName(code))
                                     .foregroundStyle(themeManager.textPrimary)
                                 Spacer(minLength: 6)
                                 Text(code)
-                                    .font(.system(size: 11, design: .monospaced))
+                                    .font(.system(size: AppType.caption, design: .monospaced))
                                     .foregroundStyle(themeManager.textSecondary)
                                 if code == manager.preferredRegion {
                                     Image(systemName: "checkmark")
@@ -940,7 +943,7 @@ private struct TestFlightAccountsSheet: View {
                                     dismiss()
                                 }
                             } label: {
-                                HStack(spacing: 10) {
+                                HStack(spacing: Spacing.md) {
                                     Image(systemName: "person.crop.circle")
                                     Text(email)
                                         .lineLimit(1)

@@ -274,7 +274,7 @@
 "install_manual_started" = "✅ تم بدء التثبيت اليدوي";
 "install_manual_failed" = "❌ فشل التثبيت اليدوي: ";
 "retry_install" = "إعادة محاولة التثبيت";
-"view_source_code" = "👉 عرض الكود المصدري";
+"view_source_code" = "عرض الكود المصدري";
 "file_size_x" = "حجم الملف: %@";
 "file_saved_to" = "تم حفظ الملف في:";
 "preparing" = "جارٍ التحضير...";

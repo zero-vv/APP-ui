@@ -13,47 +13,37 @@ struct SigningActionCard: SwiftUI.View {
         canSign || isRunning
     }
 
-    private var fillStyle: AnyShapeStyle {
-        if isEnabled {
-            return AnyShapeStyle(
-                LinearGradient(
-                    colors: [accent, Color.cyan.opacity(0.85)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-            )
-        }
-        return AnyShapeStyle(themeManager.surfacePrimary)
+    private var labelColor: Color {
+        accent.isLight ? Color(hex: "#0B1220") : .white
     }
 
     var body: some SwiftUI.View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.sm) {
             Button(action: onTap) {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.sm) {
                     if isRunning {
                         ProgressView()
                             .progressViewStyle(.circular)
-                            .tint(.white)
+                            .tint(labelColor)
                             .scaleEffect(0.85)
                     } else {
                         Image(systemName: "signature")
-                            .font(.system(size: 15, weight: .bold))
+                            .font(.system(size: 16, weight: .medium))
                     }
                     Text(isRunning ? "sign_running".localized : "sign_start".localized)
-                        .font(.app(size: 15, weight: .bold))
+                        .font(.app(size: AppType.callout, weight: .semibold))
                 }
-                .foregroundStyle(isEnabled ? Color.white : themeManager.textSecondary)
+                .foregroundStyle(isEnabled ? labelColor : themeManager.textSecondary)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
+                .padding(.vertical, Spacing.lg)
                 .background {
-                    RoundedRectangle(cornerRadius: AppCorner.r(14), style: .continuous)
-                        .fill(fillStyle)
-                        .shadow(color: canSign ? accent.hdrGlow.opacity(0.35) : .clear, radius: 10, y: 5)
+                    RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
+                        .fill(isEnabled ? accent : themeManager.surfacePrimary)
                 }
                 .overlay {
                     if !isEnabled {
-                        RoundedRectangle(cornerRadius: AppCorner.r(14), style: .continuous)
-                            .strokeBorder(themeManager.hairline(0.10), lineWidth: 0.5)
+                        RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
+                            .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
                     }
                 }
             }
@@ -63,42 +53,42 @@ struct SigningActionCard: SwiftUI.View {
 
             if !canSign && !isRunning {
                 Text(hint)
-                    .font(.app(size: 9.5))
-                    .foregroundStyle(.secondary)
+                    .font(.app(size: AppType.caption))
+                    .foregroundStyle(themeManager.textTertiary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             if !isRunning {
                 autoInstallRow
-                    .padding(.top, 2)
+                    .padding(.top, Spacing.xxs)
             }
         }
     }
 
     private var autoInstallRow: some SwiftUI.View {
-        VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Toggle(isOn: $autoInstall) {
                 Text("sign_auto_install".localized)
-                    .font(.app(size: 11, weight: .medium))
+                    .font(.app(size: AppType.footnote, weight: .medium))
                     .foregroundStyle(themeManager.textPrimary)
             }
             .tint(accent)
 
             Text("sign_auto_install_hint".localized)
-                .font(.app(size: 8.5))
-                .foregroundStyle(themeManager.textSecondary)
+                .font(.app(size: AppType.caption))
+                .foregroundStyle(themeManager.textTertiary)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 9)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.md)
         .background(
-            RoundedRectangle(cornerRadius: AppCorner.r(12), style: .continuous)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
                 .fill(themeManager.surfacePrimary)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: AppCorner.r(12), style: .continuous)
-                .strokeBorder(themeManager.hairline(0.08), lineWidth: 0.5)
+            RoundedRectangle(cornerRadius: AppCorner.r(Radius.md), style: .continuous)
+                .strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
         )
     }
 }
