@@ -1,0 +1,29 @@
+name: build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Select latest Xcode
+        run: |
+          LATEST=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          echo "using $LATEST"
+          sudo xcode-select -s "$LATEST"
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: build/SourcePackages
+          key: spm-${{ runner.os }}-${{ hashFiles('APP.xcodeproj/project.pbxproj') }}
+      - name: Compile
+        run: make
+      - name: Upload IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: APP-ui-ipa
+          path: APP.ipa
+          archive: false
