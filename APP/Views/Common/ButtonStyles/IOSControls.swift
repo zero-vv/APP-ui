@@ -47,7 +47,6 @@ struct IOSFilledButtonStyle: ButtonStyle {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .fill(Color.black.opacity(configuration.isPressed ? 0.12 : 0))
             }
-            .opacity(configuration.isEnabled ? 1 : 0.4)
             .animation(Motion.press, value: configuration.isPressed)
     }
 }
@@ -77,7 +76,6 @@ struct IOSGrayButtonStyle: ButtonStyle {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .fill(Color.black.opacity(configuration.isPressed ? 0.08 : 0))
             }
-            .opacity(configuration.isEnabled ? 1 : 0.4)
             .animation(Motion.press, value: configuration.isPressed)
     }
 }
