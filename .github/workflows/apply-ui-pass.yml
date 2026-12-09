@@ -6,15 +6,16 @@ permissions:
 jobs:
   apply:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - name: Apply the payload committed in this repo
+      - name: Drop the unsupported isEnabled reference
         run: |
           set -euo pipefail
-          base64 -d fix.b64 | xz -d > /tmp/p.patch
-          wc -c /tmp/p.patch
-          git apply --index /tmp/p.patch
+          F=APP/Views/Common/ButtonStyles/IOSControls.swift
+          grep -n "configuration.isEnabled" "$F" || true
+          sed -i '/configuration.isEnabled/d' "$F"
+          grep -c "isEnabled" "$F" || true
           rm -f fix.b64
           git add -A
           git -c user.name=zero-vv -c user.email=127698695+zero-vv@users.noreply.github.com commit -m "fix(ui): drop ButtonStyle.Configuration.isEnabled"
