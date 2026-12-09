@@ -28,6 +28,17 @@ enum TabEnum: String, CaseIterable, Hashable {
         }
     }
 
+    /// iOS draws the selected tab filled and the rest as outlines.
+    var iconOutline: String {
+        switch self {
+        case .settings:  return "gearshape"
+        case .downloads:  return "arrow.down.circle"
+        case .testflight: return "paperplane"
+        case .sign:       return "signature"
+        case .search:     return "magnifyingglass.circle"
+        }
+    }
+
     @ViewBuilder
     static func view(for tab: TabEnum, themeManager: ThemeManager, tabBarStyleManager: TabBarStyleManager) -> some View {
         switch tab {
@@ -297,7 +308,7 @@ struct TabbarView: View {
                 }
                 .frame(width: tabHeight, height: tabHeight)
             }
-            .buttonStyle(PlainButtonStyle())
+            .buttonStyle(IOSPlainButtonStyle())
         }
     }
 
@@ -312,7 +323,7 @@ struct TabbarView: View {
             }
         }) {
             VStack(spacing: 4) {
-                Image(systemName: tab.icon)
+                Image(systemName: selectedTab == tab ? tab.icon : tab.iconOutline)
                     .font(.system(size: min(22, height * 0.42), weight: selectedTab == tab ? .medium : .regular))
                     .modifier(TabIconBounce(isActive: selectedTab == tab))
                     .foregroundStyle(selectedTab == tab ? themeManager.accentColor : themeManager.textTertiary)
@@ -324,7 +335,7 @@ struct TabbarView: View {
             .contentShape(Rectangle())
             .frame(maxHeight: .infinity)
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(IOSPlainButtonStyle())
     }
 
     private func updateTabBarAppearance() {

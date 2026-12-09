@@ -451,7 +451,7 @@ struct SearchView: SwiftUI.View {
         VStack(spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
-                    .font(.system(size: 18, weight: .medium))
+                    .font(.system(size: 20, weight: .medium))
                     .foregroundColor(themeManager.textSecondary)
                 UIKitTextField(
                     text: $searchKey,
@@ -577,7 +577,7 @@ struct SearchView: SwiftUI.View {
                         .padding(.vertical, 8)
                         .background(Capsule().fill(themeManager.accentColor.opacity(0.1)))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .accessibilityLabel("legacy_apps_delisted".localized)
 
                 Button(action: {
@@ -586,7 +586,7 @@ struct SearchView: SwiftUI.View {
                 }) {
                     HStack(spacing: 5) {
                         Image(systemName: "bag.fill")
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.system(size: 12, weight: .medium))
                         Text("tab_purchased".localized)
                             .font(.app(size: 13, weight: .medium))
                     }
@@ -597,7 +597,7 @@ struct SearchView: SwiftUI.View {
                     .padding(.vertical, 8)
                     .background(Capsule().fill(themeManager.accentColor.opacity(0.1)))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .accessibilityLabel("tab_purchased".localized)
 
             }
@@ -1054,7 +1054,7 @@ struct SearchView: SwiftUI.View {
                             }
                             .foregroundColor(themeManager.textSecondary)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                     }
 
                     FlowLayout(spacing: Spacing.md) {
@@ -1078,7 +1078,7 @@ struct SearchView: SwiftUI.View {
                                     .padding(.vertical, Spacing.sm)
                                     .contentShape(Rectangle())
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(IOSPlainButtonStyle())
 
                                 Button {
                                     withAnimation(Motion.quick) {
@@ -1091,7 +1091,7 @@ struct SearchView: SwiftUI.View {
                                         .padding(Spacing.xs)
                                         .contentShape(Rectangle())
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(IOSPlainButtonStyle())
                             }
                             .background(Capsule().fill(themeManager.fillTertiary))
                         }
@@ -1113,7 +1113,7 @@ struct SearchView: SwiftUI.View {
                                 .font(.system(size: 14))
                                 .foregroundColor(themeManager.textSecondary)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                     }
                     FlowLayout(spacing: Spacing.md) {
                         ForEach(searchSuggestions, id: \.self) { suggestion in
@@ -1134,7 +1134,7 @@ struct SearchView: SwiftUI.View {
                                 .padding(.horizontal, Spacing.md)
                                 .padding(.vertical, Spacing.sm)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(IOSPlainButtonStyle())
                             .background(Capsule().fill(themeManager.fillTertiary))
                         }
                     }
@@ -1180,19 +1180,11 @@ struct SearchView: SwiftUI.View {
             } label: {
                 HStack(spacing: Spacing.sm) {
                     Image(systemName: "arrow.clockwise")
-                        .font(.system(size: 16, weight: .medium))
+                        .font(.system(size: IOSIconSize.standard, weight: .medium))
                     Text("retry".localized)
-                        .font(.app(size: AppType.callout, weight: .medium))
                 }
-                .foregroundColor(themeManager.onAccent)
-                .padding(.horizontal, Spacing.xxl)
-                .padding(.vertical, Spacing.md)
-                .background(
-                    Capsule()
-                        .fill(themeManager.accentColor)
-                )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSFilledButtonStyle(tint: themeManager.accentColor))
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, Spacing.xxl)
@@ -1904,7 +1896,7 @@ struct SearchView: SwiftUI.View {
                         .fill(themeManager.accentColor)
                 )
             }
-            .buttonStyle(PlainButtonStyle())
+            .buttonStyle(IOSPlainButtonStyle())
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.md)
@@ -2149,10 +2141,10 @@ struct SearchView: SwiftUI.View {
                         resolveDirect()
                     } label: {
                         Image(systemName: "arrow.forward.circle.fill")
-                            .font(.system(size: 18))
+                            .font(.system(size: 20))
                             .foregroundColor(themeManager.accentColor)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                     .disabled(directInput.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
                 .padding(12)
@@ -2177,7 +2169,7 @@ struct SearchView: SwiftUI.View {
                                         Image(systemName: "chevron.right").font(.app(.caption)).foregroundColor(themeManager.textSecondary)
                                     }
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(IOSPlainButtonStyle())
                             }
                         }
                     }
@@ -2199,7 +2191,7 @@ struct SearchView: SwiftUI.View {
                                         Image(systemName: "chevron.right").font(.app(.caption)).foregroundColor(themeManager.textSecondary)
                                     }
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(IOSPlainButtonStyle())
                             }
                         }
                     }
@@ -2311,7 +2303,7 @@ private struct LegacyStoreAppIcon: View {
                     .fill(themeManager.fillTertiary)
                     .overlay(
                         Image(systemName: "app.fill")
-                            .font(.system(size: 15, weight: .medium))
+                            .font(.system(size: 16, weight: .medium))
                             .foregroundColor(themeManager.textSecondary)
                     )
             }

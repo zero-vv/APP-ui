@@ -94,7 +94,7 @@ struct SigningHistoryRow: View {
                     )
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
         .contextMenu {
             if !options.isMultiSelecting {
                 Button(action: options.onToggleHidden) {

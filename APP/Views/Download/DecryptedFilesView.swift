@@ -149,7 +149,7 @@ struct DecryptedFilesView: View {
                     .font(.system(size: AppType.callout, weight: .medium))
                     .foregroundStyle(themeManager.accentColor)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSPlainButtonStyle())
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button(role: .destructive) {

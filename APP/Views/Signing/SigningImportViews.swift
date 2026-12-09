@@ -85,7 +85,7 @@ struct SigningIPAPickerSheet: View {
                             } label: {
                                 decryptedRow(item)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(IOSPlainButtonStyle())
                         }
                     }
                 } else if items.isEmpty {
@@ -119,7 +119,7 @@ struct SigningIPAPickerSheet: View {
                             } label: {
                                 row(for: request, path: path)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(IOSPlainButtonStyle())
                         }
                     }
                 }
@@ -346,7 +346,7 @@ struct CertificateImportSheet: View {
                                 .fill(LinearGradient(colors: [themeManager.accentColor.hdrAccent, themeManager.accentColor.opacity(0.72)], startPoint: .topLeading, endPoint: .bottomTrailing))
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                     .disabled(isWorking)
                 }
                 .padding(16)

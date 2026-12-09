@@ -434,7 +434,7 @@ private struct DecryptJobCard: SwiftUI.View {
             )
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
     }
 
     private var actionRow: some SwiftUI.View {

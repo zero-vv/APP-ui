@@ -920,10 +920,10 @@ struct DownloadView: SwiftUI.View {
                     }
                 }) {
                     Image(systemName: themeManager.selectedTheme == .light ? "sun.max.fill" : "moon.fill")
-                        .font(.system(size: 20, weight: .semibold))
+                        .font(.system(size: 20, weight: .medium))
                         .foregroundColor(themeManager.selectedTheme == .light ? .orange : .blue)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             }
         }
         .overlay(
@@ -1222,7 +1222,7 @@ struct DownloadView: SwiftUI.View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
     }
 
     private var decryptedFilesPreview: some SwiftUI.View {
@@ -1250,7 +1250,7 @@ struct DownloadView: SwiftUI.View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
             Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 16, weight: .semibold))
+                .font(.system(size: 16, weight: .medium))
                 .foregroundStyle(Color.green)
                 .background(Circle().fill(themeManager.backgroundPrimary).frame(width: 14, height: 14))
                 .padding(.trailing, Spacing.sm)
@@ -1271,7 +1271,7 @@ struct DownloadView: SwiftUI.View {
             .frame(maxWidth: .infinity, alignment: .leading)
 
             Image(systemName: "lock.open.fill")
-                .font(.system(size: 18, weight: .semibold))
+                .font(.system(size: 20, weight: .medium))
                 .foregroundStyle(.white)
                 .frame(width: 36, height: 36)
                 .background(Circle().fill(themeManager.accentColor))
@@ -1308,7 +1308,7 @@ struct DownloadView: SwiftUI.View {
                 }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
         .padding(.trailing, 18)
         .padding(.bottom, tabBarStyleManager.currentStyle == .floatingCard ? 112 : 24)
     }
@@ -1424,7 +1424,7 @@ struct DownloadView: SwiftUI.View {
                     .font(.app(size: 13, weight: .medium))
                     .foregroundColor(themeManager.textSecondary)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSPlainButtonStyle())
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.vertical, 32)
@@ -1576,7 +1576,7 @@ struct DownloadCardView: SwiftUI.View {
                                     .font(.system(size: 13, weight: .medium))
                                     .foregroundColor(themeManager.accentColor)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(IOSPlainButtonStyle())
                             .accessibilityLabel("dc_share_decrypted".localized)
                         }
                     }
@@ -1644,7 +1644,7 @@ struct DownloadCardView: SwiftUI.View {
         } label: {
             HStack(spacing: Spacing.sm) {
                 Image(systemName: decryptOutcome == .completed ? "checkmark.shield.fill" : "lock.open.fill")
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .symbolSwapTransition()
                     .foregroundStyle(decryptOutcome == .completed ? Color.green : themeManager.accentColor)
 
@@ -1670,7 +1670,7 @@ struct DownloadCardView: SwiftUI.View {
             )
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
         .accessibilityLabel("dc_expand_log".localized)
     }
 
@@ -1719,7 +1719,7 @@ struct DownloadCardView: SwiftUI.View {
         if request.runtime.status != .completed {
             HStack(spacing: 6) {
                 Image(systemName: "bolt.horizontal.circle.fill")
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(themeManager.accentColor.opacity(0.85))
                 Text("download_connections".localized)
                     .font(.app(size: 10.5))
@@ -1740,7 +1740,7 @@ struct DownloadCardView: SwiftUI.View {
                                 Capsule().fill(themeManager.accentColor.opacity(0.15))
                             )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                 } else {
                     Text(connectionDisplay)
                         .font(.system(size: 10.5, weight: .semibold, design: .monospaced))
@@ -1764,7 +1764,7 @@ struct DownloadCardView: SwiftUI.View {
             VStack(alignment: .leading, spacing: 18) {
                 HStack(spacing: 10) {
                     Image(systemName: "bolt.horizontal.fill")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.white)
                         .frame(width: 28, height: 28)
                         .background(Circle().fill(themeManager.accentColor))
@@ -1916,7 +1916,7 @@ struct DownloadCardView: SwiftUI.View {
             .background(decryptFill)
             .clipShape(Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
         .disabled(DecryptCoordinator.shared.isBusy
                   && DecryptCoordinator.shared.activeRequestID != request.id)
     }
@@ -2050,7 +2050,7 @@ struct DownloadCardView: SwiftUI.View {
             } label: {
                 HStack(spacing: Spacing.xs) {
                     Image(systemName: "pause.fill")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: 14, weight: .medium))
                     Text("download_pause".localized)
                         .font(.app(size: AppType.body, weight: .semibold))
                 }
@@ -2061,7 +2061,7 @@ struct DownloadCardView: SwiftUI.View {
                         .fill(themeManager.accentColor.opacity(0.12))
                 )
             }
-            .buttonStyle(ScaleButtonStyle())
+            .buttonStyle(IOSRowButtonStyle())
             .accessibilityLabel("download_pause".localized)
 
         case .paused:
@@ -2071,7 +2071,7 @@ struct DownloadCardView: SwiftUI.View {
             } label: {
                 HStack(spacing: Spacing.xs) {
                     Image(systemName: "play.fill")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: 14, weight: .medium))
                     Text("download_resume".localized)
                         .font(.app(size: AppType.body, weight: .semibold))
                 }
@@ -2082,7 +2082,7 @@ struct DownloadCardView: SwiftUI.View {
                         .fill(themeManager.accentColor.opacity(0.12))
                 )
             }
-            .buttonStyle(ScaleButtonStyle())
+            .buttonStyle(IOSRowButtonStyle())
             .accessibilityLabel("download_resume".localized)
 
         case .waiting:
@@ -2095,7 +2095,7 @@ struct DownloadCardView: SwiftUI.View {
             } label: {
                 HStack(spacing: Spacing.xs) {
                     Image(systemName: "arrow.clockwise")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: 14, weight: .medium))
                     Text("retry".localized)
                         .font(.app(size: AppType.body, weight: .semibold))
                 }
@@ -2106,7 +2106,7 @@ struct DownloadCardView: SwiftUI.View {
                         .fill(Color.orange.opacity(0.12))
                 )
             }
-            .buttonStyle(ScaleButtonStyle())
+            .buttonStyle(IOSRowButtonStyle())
             .accessibilityLabel("retry".localized)
 
         case .completed:
@@ -2125,7 +2125,7 @@ struct DownloadCardView: SwiftUI.View {
                                 .scaleEffect(0.7)
                         } else {
                             Image(systemName: "arrow.down.forward.app.fill")
-                                .font(.system(size: 14, weight: .semibold))
+                                .font(.system(size: 14, weight: .medium))
                         }
                         Text(isInstalling ? "installing".localized : "install".localized)
                             .font(.app(size: AppType.body, weight: .semibold))
@@ -2136,12 +2136,12 @@ struct DownloadCardView: SwiftUI.View {
                     .clipShape(Capsule())
                     .opacity(isInstalling ? 0.85 : 1.0)
                 }
-                .buttonStyle(ScaleButtonStyle())
+                .buttonStyle(IOSRowButtonStyle())
                 .disabled(isInstalling)
                 .accessibilityLabel(isInstalling ? "installing".localized : "install".localized)
             } else {
                 Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 20, weight: .semibold))
+                    .font(.system(size: 20, weight: .medium))
                     .foregroundStyle(.green)
                     .accessibilityLabel("download_completed".localized)
             }
@@ -2152,7 +2152,7 @@ struct DownloadCardView: SwiftUI.View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: Spacing.xs) {
                 Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.green)
 
                 Text("file_saved_to".localized)
@@ -2177,7 +2177,7 @@ struct DownloadCardView: SwiftUI.View {
                         .font(.system(size: 14))
                         .foregroundColor(themeManager.accentColor)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .disabled(request.localFilePath == nil)
                 .opacity(request.localFilePath == nil ? 0 : 1)
                 .accessibilityLabel("detail_action".localized)
@@ -2193,7 +2193,7 @@ struct DownloadCardView: SwiftUI.View {
                     .frame(width: 12, height: 12)
             } else {
                 Image(systemName: "exclamationmark.circle.fill")
-                    .font(.system(size: 11))
+                    .font(.system(size: 12))
                     .foregroundColor(.orange)
             }
 

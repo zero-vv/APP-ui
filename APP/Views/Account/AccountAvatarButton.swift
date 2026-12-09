@@ -19,7 +19,7 @@ struct AccountAvatarButton: View {
                 } label: {
                     avatarView
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             } else {
                 avatarView
             }

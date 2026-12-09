@@ -139,7 +139,7 @@ struct SigningDeviceUDIDSheet: View {
                     )
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             }
 
             Text("sign_device_profile_list_hint".localized)
@@ -186,7 +186,7 @@ struct SigningDeviceUDIDSheet: View {
                         .padding(.vertical, 6)
                         .background(Capsule().fill(themeManager.accentColor.opacity(0.10)))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
 
                 Button {
                     openService()
@@ -198,7 +198,7 @@ struct SigningDeviceUDIDSheet: View {
                         .padding(.vertical, 6)
                         .background(Capsule().fill(LinearGradient(colors: [themeManager.accentColor.hdrAccent, .cyan], startPoint: .leading, endPoint: .trailing)))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
 
                 if !trimmedUDID.isEmpty {
                     Button {
@@ -211,7 +211,7 @@ struct SigningDeviceUDIDSheet: View {
                             .padding(.vertical, 6)
                             .background(Capsule().fill(themeManager.subtleFill(0.06)))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                 }
 
                 Spacer()

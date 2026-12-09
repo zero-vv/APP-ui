@@ -52,7 +52,7 @@ struct ConnectionLimitControl: View {
                                     .fill(current == preset ? accent : themeManager.fillSecondary)
                             )
                     }
-                    .buttonStyle(PlainButtonStyle())
+                    .buttonStyle(IOSPlainButtonStyle())
                 }
             }
 

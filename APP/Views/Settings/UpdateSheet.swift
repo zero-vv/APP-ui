@@ -165,7 +165,7 @@ struct UpdateSheet: View {
                         .fill(accent)
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSPlainButtonStyle())
 
             if case .failed(let message) = downloader.phase {
                 Text("update_install_failed".localized(message))
@@ -189,7 +189,7 @@ struct UpdateSheet: View {
                     .font(.app(size: AppType.footnote, weight: .medium))
                     .foregroundStyle(themeManager.textSecondary)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSPlainButtonStyle())
         }
         .padding(16)
         .themedGlassCard(cornerRadius: AppCorner.r(Radius.lg))

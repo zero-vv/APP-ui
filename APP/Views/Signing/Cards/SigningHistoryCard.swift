@@ -60,7 +60,7 @@ struct SigningHistoryCard: SwiftUI.View {
                                     .fill(themeManager.subtleFill(0.03))
                             )
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                     }
                     if records.count > 3 {
                         Button(action: onOpen) {
@@ -68,7 +68,7 @@ struct SigningHistoryCard: SwiftUI.View {
                                 .font(.app(size: AppType.caption, weight: .medium))
                                 .foregroundStyle(accent)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                     }
                 }
             }

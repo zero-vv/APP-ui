@@ -9,7 +9,7 @@ struct SigningInstallCard: SwiftUI.View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack(spacing: Spacing.sm) {
                 Image(systemName: icon)
-                    .font(.system(size: 15, weight: .medium))
+                    .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(color)
                 Text("sign_install_phase_title".localized)
                     .font(.app(size: AppType.body, weight: .semibold))
@@ -70,7 +70,7 @@ struct SigningInstallCard: SwiftUI.View {
                     .fill(color)
                     .frame(width: 20, height: 20)
                 Image(systemName: "checkmark")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.white)
             }
             .frame(height: 20)
@@ -80,7 +80,7 @@ struct SigningInstallCard: SwiftUI.View {
                 .frame(width: 14, height: 14)
                 .overlay {
                     Image(systemName: "checkmark")
-                        .font(.system(size: 7, weight: .semibold))
+                        .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(.white)
                 }
                 .frame(height: 20)

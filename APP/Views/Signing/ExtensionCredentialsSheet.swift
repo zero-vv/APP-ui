@@ -151,7 +151,7 @@ struct ExtensionCredentialsSheet: View {
                             .font(.app(size: 11, weight: .medium))
                             .foregroundStyle(.red)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                 }
             }
             .padding(.vertical, 4)

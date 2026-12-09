@@ -110,7 +110,7 @@ struct AddAccountView: View {
                                             .frame(width: 44, height: 52)
                                             .contentShape(Rectangle())
                                     }
-                                    .buttonStyle(.plain)
+                                    .buttonStyle(IOSPlainButtonStyle())
                                     .padding(.trailing, 2)
                                     .accessibilityLabel(showPassword ? "hide_password".localized : "show_password".localized)
                                 }

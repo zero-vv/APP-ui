@@ -294,7 +294,7 @@ struct EntitlementSelectionSheet: View {
                             Label("sign_ent_import".localized, systemImage: "square.and.arrow.down")
                                 .font(.app(size: 10.5, weight: .semibold))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                         .foregroundStyle(themeManager.accentColor)
 
                         Button {
@@ -303,7 +303,7 @@ struct EntitlementSelectionSheet: View {
                             Label("sign_ent_export".localized, systemImage: "square.and.arrow.up")
                                 .font(.app(size: 10.5, weight: .semibold))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                         .foregroundStyle(themeManager.textSecondary)
 
                         Spacer()
@@ -425,7 +425,7 @@ struct EntitlementSelectionSheet: View {
                     Label("sign_entitlements_select_all".localized, systemImage: "checkmark.circle")
                         .font(.app(size: 11, weight: .semibold))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .foregroundStyle(themeManager.accentColor)
 
                 Button {
@@ -434,7 +434,7 @@ struct EntitlementSelectionSheet: View {
                     Label("sign_entitlements_clear".localized, systemImage: "circle")
                         .font(.app(size: 11, weight: .semibold))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .foregroundStyle(themeManager.textSecondary)
 
                 Spacer()
@@ -445,7 +445,7 @@ struct EntitlementSelectionSheet: View {
                     Text("sign_entitlements_critical_only".localized)
                         .font(.app(size: 10, weight: .semibold))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .foregroundStyle(.orange)
             }
 

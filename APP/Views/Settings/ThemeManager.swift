@@ -1204,14 +1204,14 @@ struct ThemePreviewCard: View {
                             .frame(width: 24, height: 24)
 
                         Image(systemName: "checkmark")
-                            .font(.system(size: 13, weight: .bold))
+                            .font(.system(size: 13, weight: .medium))
                             .foregroundColor(.white)
                     }
                 }
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(IOSPlainButtonStyle())
         .scaleEffect(isSelected ? 1.03 : 1.0)
         .animation(.spring(response: 0.35, dampingFraction: 0.7), value: isSelected)
     }
@@ -1224,13 +1224,13 @@ struct ThemePreviewCard: View {
             Spacer()
             HStack(spacing: 4) {
                 Image(systemName: "cellularbars")
-                    .font(.system(size: 10, weight: .medium))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundColor(themeTextColor)
                 Image(systemName: "wifi")
-                    .font(.system(size: 10, weight: .medium))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundColor(themeTextColor)
                 Image(systemName: "battery.100")
-                    .font(.system(size: 10, weight: .medium))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundColor(themeTextColor)
             }
         }
@@ -1349,7 +1349,7 @@ struct ThemePreviewCard: View {
             .frame(width: 16, height: 16)
             .overlay(
                 Image(systemName: icon)
-                    .font(.system(size: 9, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundColor(.white)
             )
     }
@@ -1558,7 +1558,7 @@ struct FloatingThemeOption: View {
             .scaleEffect(isSelected ? 1.05 : 1.0)
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(IOSPlainButtonStyle())
     }
 
     private var themeBackgroundColor: Color {

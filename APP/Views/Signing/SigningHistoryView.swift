@@ -378,7 +378,7 @@ struct SigningHistoryView: View {
                 Capsule().strokeBorder(Color.white.opacity(0.10), lineWidth: 0.5)
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
     }
 
     private var summary: some SwiftUI.View {

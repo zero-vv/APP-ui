@@ -47,7 +47,7 @@ struct SigningActionCard: SwiftUI.View {
                     }
                 }
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSPlainButtonStyle())
             .disabled(isRunning)
             .opacity(isRunning ? 0.75 : 1)
 

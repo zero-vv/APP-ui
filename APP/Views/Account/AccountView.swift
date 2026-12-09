@@ -22,7 +22,7 @@ struct AccountView: View {
                         } label: {
                             accountHeaderCard(account: account)
                         }
-                        .buttonStyle(ScaleButtonStyle())
+                        .buttonStyle(IOSRowButtonStyle())
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                         .accessibilityHint("detail_action".localized)

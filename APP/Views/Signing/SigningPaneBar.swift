@@ -116,7 +116,7 @@ struct SigningPaneBar: View {
             }
             .contentShape(Capsule(style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
         .modifier(GlassUnionModifier(id: pane, namespace: glassUnion))
     }
 

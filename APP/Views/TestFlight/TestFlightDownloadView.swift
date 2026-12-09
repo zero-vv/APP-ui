@@ -51,7 +51,7 @@ struct TestFlightDownloadView: View {
                 .frame(width: 54, height: 54)
                 .shadow(color: Color.black.opacity(0.28), radius: 10, y: 4)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
         .padding(.trailing, Spacing.lg)
         .padding(.bottom, 88)
     }
@@ -144,7 +144,7 @@ struct TestFlightDownloadView: View {
                                     .frame(width: 44, height: 52)
                                     .contentShape(Rectangle())
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(IOSPlainButtonStyle())
                             .padding(.trailing, 2)
                             .accessibilityLabel(showPassword ? "hide_password".localized : "show_password".localized)
                         }
@@ -240,7 +240,7 @@ struct TestFlightDownloadView: View {
                 .padding(.vertical, 8)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSPlainButtonStyle())
             .padding(.horizontal, 4)
             .padding(.top, 8)
             .zIndex(1)
@@ -379,7 +379,7 @@ struct TestFlightDownloadView: View {
                         .foregroundStyle(themeManager.textSecondary)
                 }
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSPlainButtonStyle())
             Button {
                 showRegions = true
             } label: {
@@ -407,7 +407,7 @@ struct TestFlightDownloadView: View {
                     Capsule().fill(themeManager.accentColor)
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSPlainButtonStyle())
             Spacer(minLength: 8)
             Text(String(format: "testflight_catalog_count".localized, manager.apps.count))
                 .font(.app(size: AppType.caption, weight: .medium))

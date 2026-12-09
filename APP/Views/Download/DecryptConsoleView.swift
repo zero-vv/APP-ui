@@ -261,14 +261,14 @@ struct DecryptConsoleView: SwiftUI.View {
                     .fill(Color.green.opacity(0.85))
                     .frame(width: 14, height: 14)
                 Image(systemName: "checkmark")
-                    .font(.system(size: 8, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.white)
             case .failed:
                 Circle()
                     .fill(Color.red.opacity(0.85))
                     .frame(width: 14, height: 14)
                 Image(systemName: "xmark")
-                    .font(.system(size: 8, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.white)
             case .current:
                 Circle()
@@ -313,22 +313,22 @@ struct DecryptConsoleView: SwiftUI.View {
                     }
                 } label: {
                     Image(systemName: log.isExpanded ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 9, weight: .medium))
+                        .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(consolePrimary.opacity(0.55))
                         .frame(width: 20, height: 20)
                         .background(Circle().fill(consolePrimary.opacity(0.06)))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSIconButtonStyle(size: 32, showsHighlight: false))
                 .accessibilityLabel(log.isExpanded ? "dc_collapse_log".localized : "dc_expand_log".localized)
 
                 Button(action: onCollapse) {
                     Image(systemName: "rectangle.compress.vertical")
-                        .font(.system(size: 9, weight: .medium))
+                        .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(consolePrimary.opacity(0.55))
                         .frame(width: 20, height: 20)
                         .background(Circle().fill(consolePrimary.opacity(0.06)))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSIconButtonStyle(size: 32, showsHighlight: false))
                 .accessibilityLabel("dc_collapse_log".localized)
             }
             .padding(.horizontal, 10)
@@ -421,7 +421,7 @@ struct DecryptConsoleView: SwiftUI.View {
                     .foregroundStyle(Color.red.opacity(0.9))
                     .padding(.vertical, 4)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             } else if outcome == .completed, decryptedURL != nil {
                 Button(action: onShare) {
                     HStack(spacing: 6) {
@@ -435,7 +435,7 @@ struct DecryptConsoleView: SwiftUI.View {
                     .padding(.vertical, 6)
                     .background(Capsule().fill(accentColor))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             }
             Spacer(minLength: 4)
             Text(footerText)

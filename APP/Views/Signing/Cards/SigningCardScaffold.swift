@@ -55,7 +55,7 @@ struct SigningSectionCard<Content: SwiftUI.View>: SwiftUI.View {
                             .frame(width: 28, height: 28)
                             .background(Circle().fill(accent.opacity(0.10)))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                 }
             }
 
@@ -120,7 +120,7 @@ struct SigningEmptyRow: SwiftUI.View {
                     .fill(themeManager.subtleFill(colorScheme == .dark ? 0.05 : 0.03))
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
     }
 }
 

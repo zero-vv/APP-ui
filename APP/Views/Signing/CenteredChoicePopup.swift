@@ -36,7 +36,7 @@ struct CenteredChoicePopup<Content: SwiftUI.View>: SwiftUI.View {
                             .frame(width: 24, height: 24)
                             .background(Circle().fill(themeManager.subtleFill(0.06)))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                 }
 
                 VStack(spacing: 8) {
@@ -54,7 +54,7 @@ struct CenteredChoicePopup<Content: SwiftUI.View>: SwiftUI.View {
                                 .fill(themeManager.subtleFill(0.05))
                         )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             }
             .padding(16)
             .frame(maxWidth: 330)
@@ -128,6 +128,6 @@ struct CenteredChoiceRow: SwiftUI.View {
             )
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
     }
 }

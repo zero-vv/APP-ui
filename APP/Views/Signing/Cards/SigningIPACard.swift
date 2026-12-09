@@ -76,7 +76,7 @@ struct SigningIPACard: SwiftUI.View {
                                 .foregroundStyle(themeManager.textSecondary)
                                 .frame(width: 28, height: 28)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                     }
                 }
                 .padding(Spacing.md)

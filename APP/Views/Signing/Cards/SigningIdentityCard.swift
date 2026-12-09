@@ -46,7 +46,7 @@ struct SigningIdentityCard: SwiftUI.View {
     private var summaryRow: some SwiftUI.View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "key.horizontal.fill")
-                .font(.system(size: 16, weight: .semibold))
+                .font(.system(size: 16, weight: .medium))
                 .foregroundStyle(accent)
                 .frame(width: 34, height: 34)
                 .background(
@@ -91,22 +91,22 @@ struct SigningIdentityCard: SwiftUI.View {
                         .font(.system(size: 16))
                         .foregroundStyle(accent)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .accessibilityLabel("detail_action".localized)
 
                 Button(action: onShowEntitlements) {
                     Image(systemName: "checkmark.shield.fill")
-                        .font(.system(size: 15))
+                        .font(.system(size: 16))
                         .foregroundStyle(accent)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .accessibilityLabel("sign_entitlements_title".localized)
 
                 Menu {
                     menuContent
                 } label: {
                     Image(systemName: "ellipsis.circle.fill")
-                        .font(.system(size: 18))
+                        .font(.system(size: 20))
                         .foregroundStyle(.secondary)
                 }
             }

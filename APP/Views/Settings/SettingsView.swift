@@ -196,11 +196,7 @@ struct SettingsView: View {
 
                 Spacer(minLength: 8)
 
-                Image(systemName: "chevron.right")
-                    .font(.system(size: AppType.caption, weight: .medium))
-                    .foregroundStyle(themeManager.textTertiary)
-                    .frame(width: 26, height: 26)
-                    .background(Circle().fill(themeManager.fillTertiary))
+                IOSChevron()
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 16)
@@ -302,7 +298,7 @@ extension SettingsView {
         switch updateChecker.state {
         case .idle:
             Image(systemName: "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(.tertiary)
         case .checking:
             ProgressView()
@@ -316,7 +312,7 @@ extension SettingsView {
                 Text("v\(version)")
                     .font(.app(size: 13, weight: .semibold))
                 Image(systemName: "arrow.up.right")
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
             }
             .foregroundStyle(themeManager.accentColor)
         case .failed(let message):
@@ -391,7 +387,7 @@ extension SettingsView {
         } label: {
             HStack(spacing: 10) {
                 Image(systemName: "character.cursor.ibeam")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(themeManager.accentColor)
                     .frame(width: 18)
 
@@ -408,7 +404,7 @@ extension SettingsView {
                     .truncationMode(.middle)
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(.horizontal, 12)
@@ -472,7 +468,7 @@ extension SettingsView {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 10) {
                         Image(systemName: "speaker.fill")
-                            .font(.system(size: 11, weight: .semibold))
+                            .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(themeManager.textSecondary)
 
                         Slider(value: $soundVolume, in: 0...1)
@@ -523,7 +519,7 @@ extension SettingsView {
 
                 if isSelected {
                     Image(systemName: "checkmark")
-                        .font(.system(size: 8, weight: .semibold))
+                        .font(.system(size: 12, weight: .medium))
                 }
             }
             .foregroundStyle(isSelected ? themeManager.onAccent : themeManager.textPrimary)
@@ -760,7 +756,7 @@ extension SettingsView {
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: themeSymbol(theme))
-                            .font(.system(size: 11, weight: .semibold))
+                            .font(.system(size: 12, weight: .medium))
                         Text(theme.displayName)
                             .font(.app(size: 13, weight: .semibold))
                             .lineLimit(1)
@@ -778,7 +774,7 @@ extension SettingsView {
                     }
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             }
         }
         .padding(4)
@@ -838,7 +834,7 @@ extension SettingsView {
             .tint(themeManager.accentColor)
 
             Image(systemName: "app")
-                .font(.system(size: 13, weight: .semibold))
+                .font(.system(size: 13, weight: .medium))
                 .foregroundColor(themeManager.textSecondary)
         }
     }
@@ -874,7 +870,7 @@ extension SettingsView {
                     } label: {
                         HStack(spacing: 4) {
                             Image(systemName: "arrow.counterclockwise")
-                                .font(.system(size: 9, weight: .semibold))
+                                .font(.system(size: 12, weight: .medium))
                             Text("reset".localized)
                                 .font(.app(size: AppType.caption, weight: .medium))
                         }
@@ -984,7 +980,7 @@ extension SettingsView {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 Image(systemName: "checkmark")
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(size: 16, weight: .medium))
                     .foregroundColor(themeManager.accentColor)
                     .opacity(tabBarStyleManager.currentStyle == style ? 1 : 0)
             }
@@ -1054,7 +1050,7 @@ extension SettingsView {
                     )
                     .overlay(
                         Image(systemName: "magnifyingglass")
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(.system(size: 14, weight: .medium))
                             .foregroundStyle(themeManager.textSecondary)
                     )
             }
@@ -1207,7 +1203,7 @@ extension SettingsView {
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(.horizontal, 16)
@@ -1229,7 +1225,7 @@ extension SettingsView {
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(.horizontal, 16)
@@ -1262,7 +1258,7 @@ extension SettingsView {
                     .lineLimit(1)
 
                 Image(systemName: "chevron.up.chevron.down")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(.horizontal, 16)
@@ -1328,7 +1324,7 @@ extension SettingsView {
 
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 20, weight: .semibold))
+                        .font(.system(size: 20, weight: .medium))
                         .symbolRenderingMode(.palette)
                         .foregroundStyle(Color.white, themeManager.accentColor)
                         .overlay(Circle().stroke(Color.white, lineWidth: 1.5))
@@ -1338,7 +1334,7 @@ extension SettingsView {
             .padding(6)
             .contentShape(Rectangle())
         }
-        .buttonStyle(ScaleButtonStyle())
+        .buttonStyle(IOSRowButtonStyle())
     }
 }
 

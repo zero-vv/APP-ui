@@ -109,7 +109,7 @@ struct SourceBrowserView: View {
                             .padding(.vertical, 8)
                             .background(Capsule().fill(themeAccent.opacity(0.12)))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)

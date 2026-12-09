@@ -39,7 +39,7 @@ struct AppSearchResultCardView: View {
             .padding(Spacing.lg)
             .background(Color.clear)
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(IOSPlainButtonStyle())
         .id(app.trackId)
     }
 
@@ -151,12 +151,12 @@ struct AppSearchResultCardView: View {
                     if let onHistory {
                         Button(action: onHistory) {
                             Image(systemName: "clock.arrow.circlepath")
-                                .font(.system(size: 15, weight: .medium))
+                                .font(.system(size: 16, weight: .medium))
                                 .foregroundStyle(themeManager.textSecondary)
                                 .frame(width: 34, height: 32)
                                 .background(Capsule().fill(themeManager.fillTertiary))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                         .accessibilityLabel("testflight_history_builds".localized)
                     }
 
@@ -168,7 +168,7 @@ struct AppSearchResultCardView: View {
                                 Button(action: onGetAction) {
                                     AppStoreOwnedButtonStyle()
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(IOSPlainButtonStyle())
                             } else {
                                 Button(action: onGetAction) {
                                     Text(buttonTitle)

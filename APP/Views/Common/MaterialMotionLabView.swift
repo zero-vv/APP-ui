@@ -172,7 +172,7 @@ struct ContainerTransformDemo: View {
             .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
         .matchedGeometryEffect(id: item.id, in: ns, isSource: selected == nil)
     }
 
@@ -193,7 +193,7 @@ struct ContainerTransformDemo: View {
                         .frame(width: 30, height: 30)
                         .background(.black.opacity(0.18), in: Circle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .padding(12)
             }
             .frame(height: 96)
@@ -310,7 +310,7 @@ struct SharedAxisDemo: View {
                                 .frame(height: 32)
                                 .background(axis == item ? theme.accentColor.opacity(0.16) : Color.clear, in: Capsule())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                     }
                 }
 
@@ -324,7 +324,7 @@ struct SharedAxisDemo: View {
                         .frame(height: 40)
                         .background(theme.accentColor, in: Capsule())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             }
         }
     }
@@ -496,7 +496,7 @@ struct SpringPhysicsDemo: View {
                         .frame(height: 40)
                         .background(theme.accentColor, in: Capsule())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             }
         }
     }
@@ -623,7 +623,7 @@ struct ExpressiveDemo: View {
                                     .strokeBorder(selected == index ? theme.accentColor.opacity(0.4) : Color.clear, lineWidth: 0.5)
                             )
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                     }
                 }
 
@@ -634,7 +634,7 @@ struct ExpressiveDemo: View {
                         .font(.app(size: 13, weight: .medium))
                         .foregroundStyle(theme.accentColor)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 6)
@@ -693,7 +693,7 @@ private struct ZoomTransitionDemo: View {
                 .background(Color(uiColor: .tertiarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .materialZoomSource(id: "zoom-card", in: ns)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSPlainButtonStyle())
         }
     }
 }
@@ -816,7 +816,7 @@ private struct PredictiveBackDemo: View {
                                 .font(.app(size: 12, weight: .medium))
                                 .foregroundStyle(theme.accentColor)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                     }
                 }
             }
@@ -958,7 +958,7 @@ private struct MotionTokensDemo: View {
                                     .fill(selected == curve.id ? theme.accentColor.opacity(0.12) : Color(uiColor: .tertiarySystemGroupedBackground))
                             )
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                     }
                 }
 

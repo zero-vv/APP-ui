@@ -335,7 +335,7 @@ struct SigningConsoleView: SwiftUI.View {
                         .frame(width: 18, height: 18)
                         .background(Circle().fill(consolePrimary.opacity(0.06)))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .accessibilityLabel(session.isExpanded ? "sign_collapse_log".localized : "sign_expand_log".localized)
             }
             .padding(.horizontal, 10)
@@ -442,7 +442,7 @@ struct SigningConsoleView: SwiftUI.View {
                     .background(Capsule().fill(Color.red.opacity(0.12)))
                     .overlay(Capsule().strokeBorder(Color.red.opacity(0.25), lineWidth: 0.5))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             }
             Spacer(minLength: 4)
             Text(footerText)

@@ -412,7 +412,7 @@ struct CertificateDetailSheet: View {
                     .padding(.vertical, 7)
                     .background(Capsule().fill(themeManager.accentColor.opacity(0.12)))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
             }
         }
         .padding(13)

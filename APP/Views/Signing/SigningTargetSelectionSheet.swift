@@ -48,7 +48,7 @@ struct SigningTargetSelectionSheet: View {
                             Label("sign_target_select_all".localized, systemImage: "checkmark.circle")
                                 .font(.app(size: 12, weight: .semibold))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                         .foregroundStyle(themeManager.accentColor)
 
                         Button {
@@ -57,7 +57,7 @@ struct SigningTargetSelectionSheet: View {
                             Label("sign_target_main_only".localized, systemImage: "app")
                                 .font(.app(size: 12, weight: .semibold))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                         .foregroundStyle(themeManager.textSecondary)
                     }
                 }

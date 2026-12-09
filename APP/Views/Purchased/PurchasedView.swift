@@ -61,7 +61,7 @@ struct PurchasedView: View {
                         .font(.system(size: 15))
                         .foregroundColor(themeManager.textSecondary)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .accessibilityLabel("clear".localized)
             }
         }
@@ -143,7 +143,7 @@ struct PurchasedView: View {
                         .padding(.vertical, 6)
                         .background(Capsule().fill(Color.accentColor))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .accessibilityLabel("download".localized)
             }
         }

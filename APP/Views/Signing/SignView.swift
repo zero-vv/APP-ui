@@ -1277,7 +1277,7 @@ struct SignView: SwiftUI.View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 7) {
                 Image(systemName: entry.target.kind.icon)
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(entry.target.kind == .main ? accent : .secondary)
                     .frame(width: 24, height: 24)
                     .background(
@@ -1306,7 +1306,7 @@ struct SignView: SwiftUI.View {
                         .truncationMode(.middle)
                     HStack(spacing: 3) {
                         Image(systemName: entry.usesIndependent ? "doc.on.doc" : "doc")
-                            .font(.system(size: 6.5))
+                            .font(.system(size: 12))
                         Text(entry.usesIndependent
                              ? String(format: "sign_audit_using_independent".localized, entry.profileName)
                              : String(format: "sign_audit_using_main".localized, entry.profileName))
@@ -1406,7 +1406,7 @@ struct SignView: SwiftUI.View {
                     if !uncoveredExtensionTargets.isEmpty {
                         HStack(alignment: .top, spacing: 5) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .font(.system(size: 9))
+                                .font(.system(size: 12))
                                 .foregroundStyle(.orange)
                             Text(String(format: "sign_preflight_extensions_missing".localized, uncoveredExtensionTargets.count))
                                 .font(.app(size: 9))
@@ -1427,7 +1427,7 @@ struct SignView: SwiftUI.View {
                         } label: {
                             HStack(spacing: 5) {
                                 Image(systemName: "wand.and.stars")
-                                    .font(.system(size: 9))
+                                    .font(.system(size: 12))
                                 Text(String(format: "sign_use_profile_id".localized, profile.bundleIDPattern))
                                     .font(.app(size: 9, weight: .semibold))
                                     .multilineTextAlignment(.leading)
@@ -1442,7 +1442,7 @@ struct SignView: SwiftUI.View {
                                     .fill(accent.opacity(0.12))
                             )
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(IOSPlainButtonStyle())
                     }
                 }
                 .padding(.top, 1)
@@ -1588,7 +1588,7 @@ struct SignView: SwiftUI.View {
         VStack(alignment: .leading, spacing: 7) {
             HStack(spacing: 6) {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.orange)
                 Text("sign_preflight_title".localized)
                     .font(.app(size: 12, weight: .bold))
@@ -1608,7 +1608,7 @@ struct SignView: SwiftUI.View {
                 Button(action: fix.action) {
                     HStack(spacing: 4) {
                         Image(systemName: "wand.and.stars")
-                            .font(.system(size: 9, weight: .bold))
+                            .font(.system(size: 12, weight: .medium))
                         Text(fix.title)
                             .font(.app(size: 10, weight: .semibold))
                     }
@@ -1617,7 +1617,7 @@ struct SignView: SwiftUI.View {
                     .padding(.vertical, 5)
                     .background(Capsule().fill(accent.opacity(0.10)))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .padding(.top, 1)
             }
         }
@@ -1645,7 +1645,7 @@ struct SignView: SwiftUI.View {
     private func preflightRow(ok: Bool, text: String) -> some SwiftUI.View {
         HStack(spacing: 5) {
             Image(systemName: ok ? "checkmark.circle.fill" : "xmark.circle.fill")
-                .font(.system(size: 9))
+                .font(.system(size: 12))
                 .foregroundStyle(ok ? .green : .red)
             Text(text)
                 .font(.app(size: 10))
@@ -1724,7 +1724,7 @@ struct SignView: SwiftUI.View {
                             .frame(width: 28, height: 28)
                             .background(Circle().fill(accent.opacity(0.10)))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                 }
             }
 
@@ -1777,7 +1777,7 @@ struct SignView: SwiftUI.View {
                     .fill(themeManager.subtleFill(colorScheme == .dark ? 0.05 : 0.03))
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
     }
 
     private func dateText(_ date: Date) -> String {

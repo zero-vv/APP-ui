@@ -52,7 +52,7 @@ struct SigningExtensionCard: SwiftUI.View {
     private func row(for injection: SigningInjection) -> some SwiftUI.View {
         HStack(spacing: Spacing.md) {
             Image(systemName: injection.isFramework ? "shippingbox" : "link")
-                .font(.system(size: 15, weight: .medium))
+                .font(.system(size: 16, weight: .medium))
                 .foregroundStyle(accent)
                 .frame(width: 32, height: 32)
                 .background(
@@ -82,17 +82,17 @@ struct SigningExtensionCard: SwiftUI.View {
                     } label: {
                         HStack(spacing: Spacing.xxs) {
                             Image(systemName: "scope")
-                                .font(.system(size: 11, weight: .medium))
+                                .font(.system(size: 12, weight: .medium))
                             Text(targetSummary(injection))
                                 .font(.app(size: AppType.caption, weight: .medium))
                                 .lineLimit(1)
                             Image(systemName: "chevron.right")
-                                .font(.system(size: 9, weight: .medium))
+                                .font(.system(size: 12, weight: .medium))
                         }
                         .foregroundStyle(accent)
                         .padding(.vertical, 2)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                 }
             }
 
@@ -121,7 +121,7 @@ struct SigningExtensionCard: SwiftUI.View {
                     .frame(width: 32, height: 32)
                     .contentShape(Circle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(IOSPlainButtonStyle())
             .accessibilityLabel("delete".localized)
         }
         .padding(Spacing.md)

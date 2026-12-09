@@ -187,7 +187,7 @@ struct SigningConfigCard: SwiftUI.View {
         } label: {
             HStack(spacing: 7) {
                 Image(systemName: item.icon)
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(accent.opacity(0.9))
                     .frame(width: 13)
 
@@ -214,7 +214,7 @@ struct SigningConfigCard: SwiftUI.View {
             .padding(.vertical, 4)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
     }
 
     private var credentialsContent: some SwiftUI.View {
@@ -239,7 +239,7 @@ struct SigningConfigCard: SwiftUI.View {
                         .font(.app(size: 10, weight: .medium))
                         .foregroundStyle(accent)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .disabled(!hasProfile)
                 .opacity(hasProfile ? 1 : 0.45)
             }
@@ -394,7 +394,7 @@ struct SigningConfigCard: SwiftUI.View {
         Button(action: onShowExtensionCredentials) {
             HStack(spacing: 10) {
                 Image(systemName: "puzzlepiece.extension.fill")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(accent)
                     .frame(width: 24, height: 24)
 
@@ -420,7 +420,7 @@ struct SigningConfigCard: SwiftUI.View {
                 }
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(themeManager.textTertiary)
             }
             .padding(9)
@@ -430,7 +430,7 @@ struct SigningConfigCard: SwiftUI.View {
             )
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
         .disabled(!hasExtensionTargets)
         .opacity(hasExtensionTargets ? 1 : 0.5)
     }
@@ -439,7 +439,7 @@ struct SigningConfigCard: SwiftUI.View {
         Button(action: onShowDeviceSheet) {
             HStack(spacing: 9) {
                 Image(systemName: "iphone")
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(accent)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("sign_device_title".localized)
@@ -461,14 +461,14 @@ struct SigningConfigCard: SwiftUI.View {
             .padding(.vertical, 2)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
     }
 
     private var entitlementsModeRow: some SwiftUI.View {
         Button(action: onShowEntitlements) {
             HStack(spacing: 9) {
                 Image(systemName: "checkmark.shield.fill")
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(accent)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("sign_ent_mode".localized)
@@ -488,7 +488,7 @@ struct SigningConfigCard: SwiftUI.View {
             .padding(.vertical, 2)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(IOSPlainButtonStyle())
     }
 
     private var appearanceRow: some SwiftUI.View {
@@ -560,12 +560,12 @@ struct SigningConfigCard: SwiftUI.View {
                 PhotosPicker(selection: $photoItem, matching: .images) {
                     chip(icon: "photo", title: "sign_customize_icon_photos".localized)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
 
                 Button(action: onPickIconFromFiles) {
                     chip(icon: "folder", title: "sign_customize_icon_files".localized)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
 
                 if customization.iconData != nil {
                     Button {
@@ -574,7 +574,7 @@ struct SigningConfigCard: SwiftUI.View {
                     } label: {
                         chip(icon: "xmark", title: "sign_customize_icon_clear".localized)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(IOSPlainButtonStyle())
                 }
 
                 Spacer(minLength: 0)

@@ -64,19 +64,12 @@ struct SigningResultCard: SwiftUI.View {
                             Capsule().fill(themeManager.accentColor)
                         )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
 
                 Button(action: onShare) {
                     Label("sign_share".localized, systemImage: "square.and.arrow.up")
-                        .font(.app(size: AppType.caption, weight: .medium))
-                        .foregroundStyle(themeManager.textSecondary)
-                        .padding(.horizontal, Spacing.md)
-                        .padding(.vertical, Spacing.sm)
-                        .overlay(
-                            Capsule().strokeBorder(themeManager.hairline(Hairline.opacity), lineWidth: Hairline.width)
-                        )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSGrayButtonStyle(tint: themeManager.textSecondary, height: 36))
 
                 Spacer()
             }

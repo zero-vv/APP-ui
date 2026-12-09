@@ -101,7 +101,7 @@ struct ActionMenuOverlay: View {
                     .frame(height: 52)
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(IOSPlainButtonStyle())
                 .disabled(!item.isEnabled)
 
                 if item.id != request.items.last?.id {
